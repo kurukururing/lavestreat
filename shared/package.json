@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.js",
+    "./schemas": "./src/schemas/order.js"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   }
 }

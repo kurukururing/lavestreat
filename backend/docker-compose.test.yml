@@ -1,0 +1,14 @@
+# Database uji lokal (TECH_STACK Bagian 12: Docker boleh untuk database uji, bukan deployment).
+# Jalankan: docker compose -f backend/docker-compose.test.yml up -d
+# Tes backend memakai TEST_DATABASE_URL, bawaan ke container ini, jadi data Neon tidak tersentuh.
+services:
+  postgres-test:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lavestreat
+      POSTGRES_PASSWORD: lavestreat
+      POSTGRES_DB: lavestreat_test
+    ports:
+      - '54329:5432'
+    tmpfs:
+      - /var/lib/postgresql/data

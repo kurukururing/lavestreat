@@ -1,10 +1,15 @@
 import path from 'node:path';
 import compression from 'compression';
+import cookieParser from 'cookie-parser';
 import express from 'express';
 import helmet from 'helmet';
 import { AppError } from './lib/errors.js';
+import { httpLogger } from './lib/logger.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { createLimiters } from './middleware/rateLimit.js';
 import { spaFallback } from './middleware/spaFallback.js';
+import { adminRouter } from './modules/admin/routes.js';
+import { publicRouter } from './modules/orders/publicRoutes.js';
 
 /**
  * @param {{ distDir: string, trustProxyHops: number }} options
@@ -14,15 +19,28 @@ export function createApp({ distDir, trustProxyHops }) {
   // Tanpa ini req.ip selalu IP proxy Render, rate limit dan hash IP jadi salah.
   app.set('trust proxy', trustProxyHops);
   app.disable('x-powered-by');
-  // Bawaan helmet: CORP same-origin dan CSP 'self', cocok untuk hasil build Vite (satu origin).
-  app.use(helmet());
+  // requestId (X-Request-Id) dan log tanpa PII (NFR-09).
+  app.use(httpLogger);
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        // Bawaan helmet ('self', CORP same-origin) cocok untuk build Vite satu origin. blob:
+        // dibutuhkan pratinjau foto sebelum unggah dan foto admin yang dimuat sebagai blob.
+        directives: { 'img-src': ["'self'", 'data:', 'blob:'] },
+      },
+    }),
+  );
   // gzip untuk HTML, CSS, JS, dan JSON: bundel 298 KB menjadi ±90 KB (performa ponsel, NFR).
   app.use(compression());
-  // Batas bawaan 100 kb cukup untuk JSON. Batas 16 MB (D-02) untuk foto dipasang di parser
-  // multipart rute foto saja, supaya endpoint publik tidak mengurai JSON raksasa.
+  // Batas bawaan 100 kb cukup untuk JSON. Batas multipart (D-02) dipasang di parser rute foto
+  // saja, supaya endpoint publik tidak mengurai JSON raksasa.
   app.use(express.json());
+  app.use(cookieParser());
 
-  // Rute /api/* didaftarkan di sini oleh modul fitur.
+  // Limiter dibuat per instance agar hitungan tidak bocor antar instance (dan antar tes).
+  const limiters = createLimiters();
+  app.use('/api/public', publicRouter(limiters));
+  app.use('/api/admin', adminRouter(limiters));
 
   app.use('/api', (req, res, next) =>
     next(new AppError(404, 'NOT_FOUND', 'Data yang diminta tidak ditemukan.')),

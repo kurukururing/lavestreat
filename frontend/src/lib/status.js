@@ -1,3 +1,4 @@
+import { TRANSITIONS } from '@lavestreat/shared';
 import { BadgeCheck, CircleX, ClipboardCheck, Clock, Droplets, PackageCheck } from 'lucide-react';
 
 // Warna dan ikon per status (DESIGN 2.3, Figma StatusBadge 6:124). Label dari BR-08 di shared.
@@ -10,17 +11,27 @@ export const STATUS_STYLES = {
   cancelled: { icon: CircleX, className: 'bg-status-cancelled-bg text-status-cancelled-fg' },
 };
 
-/** Aksi maju per status (API ADM-09). `pending_confirmation` maju hanya lewat /confirm. */
-export const NEXT_STATUS = {
-  received: { to: 'processing', label: 'Tandai Diproses' },
-  processing: { to: 'done', label: 'Tandai Selesai' },
-  done: { to: 'completed', label: 'Tandai Diambil/Diantar' },
+// Tombol status diturunkan dari tabel transisi shared agar selalu sama dengan aturan server.
+const rules = Object.entries(TRANSITIONS);
+const NEXT_LABELS = {
+  processing: 'Tandai Diproses',
+  done: 'Tandai Selesai',
+  completed: 'Tandai Diambil/Diantar',
 };
 
-/** Koreksi mundur satu langkah, wajib catatan. Tidak ada mundur ke `pending_confirmation`. */
-export const PREV_STATUS = { processing: 'received', done: 'processing' };
+/** Aksi maju per status (API ADM-09). `pending_confirmation` maju hanya lewat /confirm. */
+export const NEXT_STATUS = Object.fromEntries(
+  rules
+    .filter(([, r]) => r.forward)
+    .map(([status, r]) => [status, { to: r.forward, label: NEXT_LABELS[r.forward] }]),
+);
 
-export const CANCELLABLE = ['pending_confirmation', 'received', 'processing', 'done'];
+/** Koreksi mundur satu langkah, wajib catatan. Tidak ada mundur ke `pending_confirmation`. */
+export const PREV_STATUS = Object.fromEntries(
+  rules.filter(([, r]) => r.backward).map(([status, r]) => [status, r.backward]),
+);
+
+export const CANCELLABLE = rules.filter(([, r]) => r.cancel).map(([status]) => status);
 
 /** Status akhir: tidak ada perubahan status, item, atau foto (AC-02.7, AC-03.3). */
 export const isFinal = (status) => status === 'completed' || status === 'cancelled';

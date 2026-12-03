@@ -13,6 +13,7 @@ import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { QtyStepper } from '@/components/ui/qty-stepper';
 import { Textarea } from '@/components/ui/textarea';
+import { BaselineSuggestion, SourceChip } from '@/features/order-detail/EstimateCard';
 import { CheckFlag, ItemsEditor, ScheduleFields } from '@/features/order-form/OrderFormFields';
 import {
   AREA_LABELS,
@@ -358,19 +359,7 @@ export function NewOrderPage() {
               <span className="text-metric-lg">
                 {estimate.days ? `${estimate.days} hari` : '–'}
               </span>
-              {estimate.days && (
-                <span
-                  className={cn(
-                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold',
-                    estimate.source === 'ai'
-                      ? 'bg-accent text-accent-foreground'
-                      : 'bg-muted text-muted-foreground',
-                  )}
-                >
-                  {estimate.source === 'ai' && <Sparkles className="size-3.5" aria-hidden="true" />}
-                  {estimate.source === 'ai' ? 'AI' : estimate.source}
-                </span>
-              )}
+              <SourceChip source={estimate.days ? estimate.source : null} />
             </p>
             <p className="text-sm text-muted-foreground" aria-live="polite">
               {preview.status === 'loading'
@@ -381,14 +370,11 @@ export function NewOrderPage() {
                     ? `${note ? `${note} ` : ''}Pratinjau tidak menyimpan apa pun.`
                     : 'Pilih item untuk melihat estimasi.'}
             </p>
-            {preview.status === 'error' && preview.baseline && (
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => setEstimate({ days: preview.baseline, source: 'baseline' })}
-              >
-                Gunakan saran baseline: {preview.baseline} hari
-              </Button>
+            {preview.status === 'error' && (
+              <BaselineSuggestion
+                days={preview.baseline}
+                onUse={(days) => setEstimate({ days, source: 'baseline' })}
+              />
             )}
             <div className="flex items-center gap-3 border-t border-border pt-3">
               <QtyStepper

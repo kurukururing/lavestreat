@@ -9,7 +9,7 @@ export const CATALOG = BASE_CATALOG.map((item) => ({ ...item, description: null 
 
 export { SLOTS } from '@lavestreat/shared';
 
-export const MAX_ADVANCE_DAYS = 30;
+export { MAX_ADVANCE_DAYS } from '@lavestreat/shared';
 
 /** Kredensial login mock saja. Back-end asli memakai akun dari `admin:create`. */
 export const MOCK_ADMIN = { username: 'owner', password: 'dummy-owner' };

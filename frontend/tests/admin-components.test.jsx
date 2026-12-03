@@ -172,3 +172,36 @@ test('OrderList memformat jadwal, total, dan tautan detail', () => {
   expect(within(table).getByText('1 Des 2026 · SIANG')).toBeInTheDocument();
   expect(within(table).getByText('Rp45.000')).toBeInTheDocument();
 });
+
+describe('EstimateCard pesanan selesai (BR-13)', () => {
+  test('diterima dan selesai di hari yang sama: 0 hari aktual, sama dengan dasbor', async () => {
+    const { EstimateCard } = await import('../src/features/order-detail/EstimateCard.jsx');
+    render(
+      <EstimateCard
+        order={{
+          status: 'done',
+          received_at: '2026-12-03T02:00:00.000Z',
+          done_at: '2026-12-03T09:00:00.000Z',
+          estimated_days: 2,
+          estimate_source: 'manual',
+        }}
+        estimate={{ days: 2, source: 'manual' }}
+        ai={{ loading: false, error: false, baseline: null }}
+      />,
+    );
+    expect(screen.getByText('0 hari')).toBeInTheDocument();
+  });
+});
+
+describe('tombol status dari tabel transisi shared', () => {
+  test('sama dengan aturan server (ADM-09)', async () => {
+    const { CANCELLABLE, NEXT_STATUS, PREV_STATUS } = await import('../src/lib/status.js');
+    expect(NEXT_STATUS).toEqual({
+      received: { to: 'processing', label: 'Tandai Diproses' },
+      processing: { to: 'done', label: 'Tandai Selesai' },
+      done: { to: 'completed', label: 'Tandai Diambil/Diantar' },
+    });
+    expect(PREV_STATUS).toEqual({ processing: 'received', done: 'processing' });
+    expect(CANCELLABLE).toEqual(['pending_confirmation', 'received', 'processing', 'done']);
+  });
+});

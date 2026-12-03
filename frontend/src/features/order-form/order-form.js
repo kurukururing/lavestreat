@@ -1,4 +1,4 @@
-import { CATALOG, SLOTS } from '@lavestreat/shared';
+import { CATALOG, MAX_ADVANCE_DAYS, SLOTS } from '@lavestreat/shared';
 
 import { addDays, todayJakarta } from '@/lib/format';
 
@@ -24,7 +24,7 @@ export function slotPassed(code, date, now = new Date()) {
 // Form admin belum mendukung produk (FR-09); form publik sudah.
 export const ORDERABLE = CATALOG.filter((c) => c.type === 'service' || c.type === 'addon');
 export const byCode = Object.fromEntries(CATALOG.map((c) => [c.code, c]));
-export const MAX_ADVANCE_DAYS = 30;
+export { MAX_ADVANCE_DAYS };
 /** Kunci sesi hasil pesanan publik, agar ID di halaman konfirmasi tidak hilang saat dimuat ulang. */
 export const LAST_ORDER_KEY = 'lavestreat:last-order';
 export const AREAS = [
@@ -51,7 +51,7 @@ export function validateSchedule(v, now = new Date()) {
   if (!v.scheduled_date) errors.scheduled_date = 'Pilih tanggal.';
   else if (v.scheduled_date < today) errors.scheduled_date = 'Tanggal tidak boleh di masa lalu.';
   else if (v.scheduled_date > addDays(today, MAX_ADVANCE_DAYS))
-    errors.scheduled_date = 'Maksimal 30 hari dari hari ini.';
+    errors.scheduled_date = `Maksimal ${MAX_ADVANCE_DAYS} hari dari hari ini.`;
   if (!v.scheduled_slot) errors.scheduled_slot = 'Pilih slot waktu.';
   else if (slotPassed(v.scheduled_slot, v.scheduled_date, now))
     errors.scheduled_slot = 'Slot ini sudah lewat. Pilih slot lain.';

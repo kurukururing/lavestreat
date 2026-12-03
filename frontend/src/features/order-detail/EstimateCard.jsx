@@ -9,7 +9,22 @@ import { cn } from '@/lib/utils';
 
 const SOURCE_CHIP = { ai: 'AI', manual: 'manual', baseline: 'baseline' };
 
-function SourceChip({ source }) {
+/** Saran baseline saat AI tidak tersedia (API ADM-10/11 `fallback.baseline_days`). */
+export function BaselineSuggestion({ days, onUse }) {
+  if (!days) return null;
+  return (
+    <>
+      <Button type="button" variant="secondary" onClick={() => onUse(days)}>
+        Gunakan saran baseline: {days} hari
+      </Button>
+      <p className="text-xs text-muted-foreground">
+        Baseline hanya saran, tidak otomatis terpakai. Pesanan tetap bisa dikonfirmasi.
+      </p>
+    </>
+  );
+}
+
+export function SourceChip({ source }) {
   if (!source) return null;
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">
@@ -85,18 +100,11 @@ export function EstimateCard({
             />
             <span className="text-sm text-muted-foreground">hari (1–14)</span>
           </div>
-          {ai.error && ai.baseline && (
-            <>
-              <Button
-                variant="secondary"
-                onClick={() => onEstimateChange({ days: ai.baseline, source: 'baseline' })}
-              >
-                Gunakan saran baseline: {ai.baseline} hari
-              </Button>
-              <p className="text-xs text-muted-foreground">
-                Baseline hanya saran, tidak otomatis terpakai. Pesanan tetap bisa dikonfirmasi.
-              </p>
-            </>
+          {ai.error && (
+            <BaselineSuggestion
+              days={ai.baseline}
+              onUse={(days) => onEstimateChange({ days, source: 'baseline' })}
+            />
           )}
           <Button
             variant="secondary"
@@ -136,9 +144,10 @@ function estimateCaption(order, days) {
 }
 
 function FinishedEstimate({ order }) {
+  // BR-13: hari kalender WIB, minimum 0 (sama dengan dasbor).
   const actual = Math.max(
     daysBetween(jakartaDate(order.received_at), jakartaDate(order.done_at)),
-    1,
+    0,
   );
   const diff = (order.estimated_days ?? actual) - actual;
   const chip =

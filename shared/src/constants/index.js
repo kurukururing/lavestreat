@@ -30,3 +30,20 @@ export const SLOTS = [
   { code: 'noon', label: 'SIANG', start: '13:00', end: '16:00' },
   { code: 'evening', label: 'SORE', start: '16:00', end: '19:00' },
 ];
+
+/** AC-01.4: jadwal paling jauh 30 hari ke depan. Dipakai form (klien) dan validasi server. */
+export const MAX_ADVANCE_DAYS = 30;
+
+/**
+ * Transisi status (ARCHITECTURE 4.5, PRD 7.3). `forward` lewat /status, `backward` koreksi mundur
+ * satu langkah (wajib catatan). `pending_confirmation` → `received` hanya lewat /confirm (GAP-06),
+ * dan tidak ada jalan kembali ke sana. Server menegakkan, front-end hanya memilih tombol.
+ */
+export const TRANSITIONS = {
+  pending_confirmation: { forward: null, backward: null, cancel: true },
+  received: { forward: 'processing', backward: null, cancel: true },
+  processing: { forward: 'done', backward: 'received', cancel: true },
+  done: { forward: 'completed', backward: 'processing', cancel: true },
+  completed: { forward: null, backward: null, cancel: false },
+  cancelled: { forward: null, backward: null, cancel: false },
+};

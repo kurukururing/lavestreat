@@ -8,6 +8,21 @@ on:
 jobs:
   js:
     runs-on: ubuntu-latest
+    # Database uji sekali pakai, sama dengan backend/docker-compose.test.yml.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: lavestreat
+          POSTGRES_PASSWORD: lavestreat
+          POSTGRES_DB: lavestreat_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lavestreat" --health-interval 5s --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://lavestreat:lavestreat@localhost:5432/lavestreat_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,7 +34,6 @@ jobs:
       - run: npm run db:generate -w backend
       - run: npm run lint
       - run: npm run test -w frontend
-      # Database uji (Neon branch) ditambahkan saat ada tes yang menyentuh Prisma (W1-17).
       - run: npm run test -w backend
       - run: npm run build -w frontend
 

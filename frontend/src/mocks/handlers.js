@@ -11,6 +11,7 @@ import {
   ORDER_STATUSES,
   STATUS_LABELS,
 } from '@lavestreat/shared';
+import { CANCELLABLE, NEXT_STATUS, PREV_STATUS } from '../lib/status.js';
 import {
   CATALOG,
   MAX_ADVANCE_DAYS,
@@ -335,11 +336,8 @@ async function readBody(request) {
   return request.json().catch(() => ({}));
 }
 
-// ---------- mesin status (salinan tabel API.md ADM-09) ----------
+// ---------- mesin status (tabel transisi dari shared, sama dengan server) ----------
 
-const FORWARD = { received: 'processing', processing: 'done', done: 'completed' };
-const BACKWARD = { processing: 'received', done: 'processing' };
-const CANCELLABLE = ['pending_confirmation', 'received', 'processing', 'done'];
 /** Field body ADM-07 (API.md). `status`, total, `code`, dan timestamp tidak boleh dikirim. */
 const PATCHABLE = [
   'customer_notes',
@@ -744,9 +742,9 @@ const adminHandlers = [
       }
       order.cancel_reason = reason;
       moveStatus(order, 'cancelled', body.note);
-    } else if (FORWARD[order.status] === to) {
+    } else if (NEXT_STATUS[order.status]?.to === to) {
       moveStatus(order, to, body.note);
-    } else if (BACKWARD[order.status] === to) {
+    } else if (PREV_STATUS[order.status] === to) {
       if (!body.note?.trim())
         return validation('note', 'Catatan wajib diisi untuk koreksi status.');
       moveStatus(order, to, body.note);

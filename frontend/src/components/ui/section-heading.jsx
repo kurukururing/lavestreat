@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 
 /**
- * Label kecil bertitik di atas judul bagian portal pembeli (DESIGN v1.3, "• Layanan kami").
+ * Label kecil bertitik di atas judul bagian portal pembeli (contoh "• Layanan kami").
  * `tone="inverse"` untuk permukaan navy atau foto.
  */
 function SectionLabel({ children, tone = 'default', className }) {

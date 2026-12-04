@@ -18,12 +18,12 @@ const SECTIONS = [
   {
     icon: Sparkles,
     title: 'Pihak ketiga',
-    text: 'Bila fitur AI aktif, teks contoh dikirim ke Google Gemini. Bila peta aktif, peramban Anda menghubungi OpenStreetMap.',
+    text: 'Bila fitur AI aktif, sebagian teks pesanan dikirim ke Google Gemini. Bila peta aktif, peramban Anda menghubungi OpenStreetMap.',
   },
   {
     icon: Trash2,
     title: 'Penghapusan',
-    text: 'Seluruh data contoh dihapus berkala oleh tim.',
+    text: 'Data pesanan dihapus berkala oleh tim.',
   },
 ];
 
@@ -44,8 +44,7 @@ export function PrivacyPage() {
             <p className="text-sm text-muted-foreground">Diperbarui 20 Nov 2026</p>
           </div>
           <Alert type="warning" title="Ini prototype">
-            Aplikasi ini adalah prototype tugas Asah 2026 yang memakai data contoh. Jangan
-            memasukkan data pribadi asli.
+            Aplikasi ini adalah prototype tugas Asah 2026. Jangan memasukkan data pribadi asli.
           </Alert>
           <div className="hidden flex-col gap-1 rounded-3xl bg-accent p-4 text-sm lg:flex">
             <p className="font-medium text-brand-900">Ingin data Anda dihapus?</p>

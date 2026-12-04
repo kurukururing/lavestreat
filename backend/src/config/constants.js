@@ -1,4 +1,4 @@
-// Konfigurasi bisnis yang bukan tabel (DATABASE.md 9.2). Ubah di sini, bukan tersebar di kode.
+// Konfigurasi bisnis yang bukan tabel (DATABASE.md 9.2). Semua angka diubah di sini saja.
 export { MAX_ADVANCE_DAYS, SHIPPING, SLOTS } from '@lavestreat/shared';
 
 /** Batas foto (AC-01.7, AC-03.1). Ukuran sebelum kompres. */

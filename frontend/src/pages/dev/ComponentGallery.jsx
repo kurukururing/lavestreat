@@ -16,7 +16,7 @@ import beforeSrc from '@/assets/galeri/diadora-sebelum.webp';
 import afterSrc from '@/assets/galeri/diadora-sesudah.webp';
 import { formatRupiah } from '@/lib/format';
 
-// Data contoh untuk melihat komponen; bukan data pesanan.
+// Isi contoh untuk melihat tampilan komponen.
 const ITEMS = [
   {
     code: 'EASY',

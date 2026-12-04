@@ -17,7 +17,7 @@ const TONE = {
 };
 
 /**
- * Tautan pil dengan panah dalam lingkaran di kanan (gaya tombol portal pembeli v1.3).
+ * Tautan pil dengan panah dalam lingkaran di kanan (tombol utama portal pembeli).
  * `tone`: primary (biru), light (putih, di atas foto), outline (di atas kartu), ghost (garis putih
  * di atas foto/navy). Props lain (`to`, `state`, `aria-label`) diteruskan ke `Link`.
  * @param {{ tone?: keyof typeof TONE, to: string, className?: string }} props

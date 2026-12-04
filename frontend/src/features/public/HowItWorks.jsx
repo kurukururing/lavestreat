@@ -24,7 +24,7 @@ const STEPS = [
   },
 ];
 
-/** Bagian "Cara kerja" tiga langkah (DESIGN v1.3), dipakai di Beranda (PG-1) dan Cara kerja (PG-8). */
+/** Bagian "Cara kerja" tiga langkah, dipakai di Beranda (PG-1) dan Cara kerja (PG-8). */
 export function HowItWorks() {
   return (
     <section aria-labelledby="cara-judul" className="bg-card py-14 lg:py-28">

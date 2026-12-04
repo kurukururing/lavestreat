@@ -32,7 +32,7 @@ const SECTIONS = [
     title: 'Fitur AI',
     points: [
       'Draf pesan perawatan dan isi otomatis dari chat tidak pernah dikirim otomatis. Periksa lalu salin secara manual.',
-      'Hanya tempel teks contoh (dummy) karena teks dikirim ke layanan AI pihak ketiga.',
+      'Jangan tempel data pelanggan asli karena teks dikirim ke layanan AI pihak ketiga.',
     ],
   },
 ];

@@ -36,7 +36,7 @@ function IconLine({ icon: Icon, children }) {
 }
 
 /**
- * Footer portal pembeli (DESIGN v1.3): pita foto workshop dengan wordmark raksasa, lalu kolom
+ * Footer portal pembeli: pita foto workshop dengan wordmark raksasa, lalu kolom
  * tautan dan kontak di navy. `compact` menghilangkan pita foto. Tautan Privasi wajib (SEC-14).
  * @param {{ compact?: boolean }} props
  */
@@ -93,7 +93,7 @@ export function PublicFooter({ compact = false }) {
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-inverse-foreground/15 pt-6 text-xs font-medium">
-          <p className="text-inverse-muted-foreground">© 2026 Lave Streat · data dummy</p>
+          <p className="text-inverse-muted-foreground">© 2026 Lave Streat</p>
           <Link
             to="/privasi"
             className="-my-3.5 inline-flex min-h-11 items-center rounded-sm text-inverse-link outline-none hover:underline focus-visible:focus-ring"

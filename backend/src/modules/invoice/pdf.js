@@ -44,7 +44,7 @@ export function buildInvoicePdf(order, photos, { includeContact }) {
   doc.font('Helvetica-Bold').fontSize(18).text('LAVE STREAT');
   doc.font('Helvetica').fontSize(9).fillColor('#444444');
   doc.text('Cuci dan perawatan sepatu · Sidoarjo dan Surabaya');
-  doc.text('Prototype Asah 2026 · data dummy');
+  doc.text('Prototype Asah 2026');
   doc.moveDown();
 
   doc.fillColor('#000000').font('Helvetica-Bold').fontSize(13).text(`NOTA ${order.code}`);

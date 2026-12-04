@@ -131,11 +131,19 @@ export async function patchOrder(id, { updated_at, ...changes }) {
   if ('estimated_days' in changes && changes.estimated_days != null && !changes.estimate_source) {
     errors.push({ field: 'estimate_source', message: 'Sumber estimasi wajib diisi.' });
   }
+  if ('estimate_source' in changes && !('estimated_days' in changes)) {
+    errors.push({ field: 'estimate_source', message: 'Kirim sumber bersama estimasi hari.' });
+  }
   if (errors.length) throw validationError(...errors);
 
   const data = {};
-  for (const f of ['customer_notes', 'internal_notes', 'estimated_days', 'estimate_source']) {
+  for (const f of ['customer_notes', 'internal_notes']) {
     if (f in changes) data[f] = changes[f] ?? null;
+  }
+  if ('estimated_days' in changes) {
+    data.estimated_days = changes.estimated_days ?? null;
+    // Sumber hanya bermakna bila ada nilai hari; menghapus estimasi ikut mengosongkan sumbernya.
+    data.estimate_source = data.estimated_days == null ? null : changes.estimate_source;
   }
   if (
     ['fulfillment', 'area', 'address_text', 'scheduled_date', 'scheduled_slot'].some(

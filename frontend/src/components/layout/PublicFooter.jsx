@@ -1,9 +1,11 @@
 import { AtSign, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router';
 
+import logoUrl from '@/assets/logo-lave.png';
+import workshopSrc from '@/assets/login-hero.webp';
+import { LazyImage } from '@/components/ui/lazy-image';
 import { Logo } from '@/components/ui/logo';
 import { BUSINESS } from '@/lib/business';
-import { cn } from '@/lib/utils';
 
 const EXPLORE = [
   { label: 'Layanan & tarif', to: '/layanan' },
@@ -13,15 +15,12 @@ const EXPLORE = [
 ];
 
 const link =
-  'rounded-sm text-sm text-inverse-muted-foreground outline-none hover:text-inverse-foreground focus-visible:focus-ring';
+  '-my-2.5 inline-flex min-h-11 items-center rounded-sm text-sm text-inverse-muted-foreground outline-none hover:text-inverse-foreground focus-visible:focus-ring';
 
-// Ponsel (Figma 86:4112): kolom dilebur jadi satu daftar ikon tanpa judul; Jelajahi disembunyikan.
-function Column({ title, className, children }) {
+function Column({ title, children }) {
   return (
-    <div className={cn('contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-2.5', className)}>
-      <h2 className="sr-only font-sans text-xs font-medium tracking-[0.06em] text-inverse-foreground uppercase lg:not-sr-only">
-        {title}
-      </h2>
+    <div className="flex min-w-0 flex-col gap-3">
+      <h2 className="text-sm font-medium text-inverse-foreground">{title}</h2>
       {children}
     </div>
   );
@@ -36,20 +35,41 @@ function IconLine({ icon: Icon, children }) {
   );
 }
 
-/** Footer navy portal pembeli (Figma 89:3795). Tautan Privasi wajib (SEC-14). */
-export function PublicFooter() {
+/**
+ * Footer portal pembeli (DESIGN v1.3): pita foto workshop dengan wordmark raksasa, lalu kolom
+ * tautan dan kontak di navy. `compact` menghilangkan pita foto. Tautan Privasi wajib (SEC-14).
+ * @param {{ compact?: boolean }} props
+ */
+export function PublicFooter({ compact = false }) {
   return (
     <footer className="bg-inverse text-inverse-foreground">
-      <div className="mx-auto flex w-full max-w-312 flex-col gap-3 px-4 py-7 lg:gap-7 lg:px-6 lg:py-12">
-        <div className="flex flex-col gap-3 lg:flex-row lg:gap-12">
-          <div className="flex flex-col gap-3 lg:w-85 lg:shrink-0">
-            <Logo tone="dark" />
-            <p className="text-sm text-inverse-muted-foreground">
-              <span className="lg:hidden">{BUSINESS.taglineShort}</span>
-              <span className="hidden lg:inline">{BUSINESS.tagline}</span>
-            </p>
+      {!compact && (
+        <div className="relative isolate overflow-hidden">
+          <LazyImage
+            src={workshopSrc}
+            alt=""
+            className="absolute inset-0 -z-10 size-full object-cover"
+          />
+          <span className="absolute inset-0 -z-10 bg-inverse/75" aria-hidden="true" />
+          <div
+            className="mx-auto flex w-full max-w-312 items-center gap-3 px-4 py-14 lg:gap-8 lg:px-6 lg:py-28"
+            aria-hidden="true"
+          >
+            <span className="flex size-[13vw] max-h-44 max-w-44 shrink-0 items-center justify-center rounded-full bg-card">
+              <img src={logoUrl} alt="" className="size-3/4 object-contain" />
+            </span>
+            <p className="text-wordmark whitespace-nowrap">Lave Streat</p>
           </div>
-          <Column title="Jelajahi" className="hidden">
+        </div>
+      )}
+
+      <div className="mx-auto flex w-full max-w-312 flex-col gap-10 px-4 pt-12 pb-8 lg:px-6 lg:pt-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,1.6fr)_1fr_1fr_1.3fr] lg:gap-12">
+          <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
+            <Logo tone="dark" />
+            <p className="max-w-85 text-sm text-inverse-muted-foreground">{BUSINESS.tagline}</p>
+          </div>
+          <Column title="Jelajahi">
             <ul className="flex flex-col gap-2.5">
               {EXPLORE.map((item) => (
                 <li key={item.to}>
@@ -60,17 +80,19 @@ export function PublicFooter() {
               ))}
             </ul>
           </Column>
-          <Column title="Lokasi">
-            <IconLine icon={MapPin}>{BUSINESS.address}</IconLine>
-            <IconLine icon={Clock}>{BUSINESS.hours}</IconLine>
-          </Column>
           <Column title="Kontak">
             <IconLine icon={Phone}>WhatsApp {BUSINESS.whatsapp}</IconLine>
             <IconLine icon={Mail}>{BUSINESS.email}</IconLine>
             <IconLine icon={AtSign}>{BUSINESS.instagram}</IconLine>
           </Column>
+          <div className="col-span-2 lg:col-span-1">
+            <Column title="Lokasi">
+              <IconLine icon={MapPin}>{BUSINESS.address}</IconLine>
+              <IconLine icon={Clock}>{BUSINESS.hours}</IconLine>
+            </Column>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-inverse-foreground/15 pt-6 text-xs font-medium">
           <p className="text-inverse-muted-foreground">© 2026 Lave Streat · data dummy</p>
           <Link
             to="/privasi"

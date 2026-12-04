@@ -39,16 +39,13 @@ const photoLabel =
 
 function ResultCard({ slug, name, services }) {
   return (
-    <li
-      data-reveal
-      className="flex flex-col gap-3 rounded-lg border border-border bg-card px-3 pt-3 pb-4 shadow-sm"
-    >
+    <li data-reveal className="flex flex-col gap-3 rounded-3xl bg-card p-2 pb-4">
       <div className="flex gap-2">
         {[
           ['sebelum', 'Sebelum', 'bg-inverse text-inverse-foreground'],
           ['sesudah', 'Sesudah', 'bg-primary text-primary-foreground'],
         ].map(([side, label, tone]) => (
-          <div key={side} className="relative h-50 min-w-0 flex-1 overflow-hidden rounded-md">
+          <div key={side} className="relative h-50 min-w-0 flex-1 overflow-hidden rounded-2xl">
             <LazyImage
               src={photo(slug, side)}
               alt={`${name} ${side} dicuci`}
@@ -61,7 +58,7 @@ function ResultCard({ slug, name, services }) {
           </div>
         ))}
       </div>
-      <div className="flex flex-col gap-1.5 px-1">
+      <div className="flex flex-col gap-1.5 px-2">
         <h3 className="font-heading text-h3 text-brand-900">{name}</h3>
         <ul className="flex flex-wrap gap-1.5" aria-label="Layanan">
           {services.map((s) => (
@@ -88,24 +85,28 @@ export function GalleryPage() {
     <>
       <PageHero
         label="Galeri"
-        title="Hasil kerja kami, sebelum dan sesudah"
+        title={
+          <>
+            Hasil kerja kami, <em className="accent-serif">sebelum dan sesudah</em>
+          </>
+        }
+        image={{
+          src: photo('nb-white-silver', 'sesudah'),
+          alt: 'Sepatu NB White Silver sesudah dicuci',
+        }}
         description="Foto asli dari workshop LAVE STREAT. Geser pembanding untuk melihat perbedaannya."
         facts={[
-          {
-            value: `${RESULTS.length} hasil`,
-            label: 'dokumentasi sebelum–sesudah',
-            tone: 'inverse',
-          },
-          { value: 'Foto asli', label: 'dari workshop kami', tone: 'primary' },
+          { value: `${RESULTS.length} hasil`, label: 'dokumentasi sebelum–sesudah' },
+          { value: 'Foto asli', label: 'dari workshop kami' },
         ]}
       />
-      <BeforeAfterShowcase priority />
+      <BeforeAfterShowcase />
       <InfoSection
         id="galeri-judul"
         eyebrow="Galeri hasil"
         title="Hasil pengerjaan per kategori layanan"
         description="Pilih kategori untuk menyaring hasil. Pada setiap kartu, foto kiri sebelum dan foto kanan sesudah."
-        className="bg-accent"
+        className="bg-background"
       >
         <div
           role="group"
@@ -151,7 +152,7 @@ export function GalleryPage() {
         <p aria-live="polite" className="text-sm text-muted-foreground">
           Menampilkan {shown.length} dari {RESULTS.length} hasil
         </p>
-        <p className="rounded-md bg-accent px-4 py-3 text-sm text-brand-700">
+        <p className="rounded-2xl bg-card px-4 py-3 text-sm text-brand-700">
           Pemesan bisa melihat foto sebelum–sesudah sepatunya sendiri di halaman Lacak setelah
           status Selesai.
         </p>

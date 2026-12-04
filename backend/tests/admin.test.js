@@ -376,6 +376,23 @@ describe('ADM-07 PATCH', () => {
     expect(ok.body.internal_notes).toBe('Tali diganti');
   });
 
+  test('PATCH menghapus estimasi ikut mengosongkan sumbernya', async () => {
+    const o = await publicOrder();
+    const set = await api
+      .patch(`/api/admin/orders/${o.id}`)
+      .send({ updated_at: o.updated_at, estimated_days: 3, estimate_source: 'ai' });
+    expect(set.body).toMatchObject({ estimated_days: 3, estimate_source: 'ai' });
+    const sourceOnly = await api
+      .patch(`/api/admin/orders/${o.id}`)
+      .send({ updated_at: set.body.updated_at, estimate_source: 'manual' });
+    expect(sourceOnly.status).toBe(422);
+    expect(sourceOnly.body.error.details[0].field).toBe('estimate_source');
+    const cleared = await api
+      .patch(`/api/admin/orders/${o.id}`)
+      .send({ updated_at: set.body.updated_at, estimated_days: null });
+    expect(cleared.body).toMatchObject({ estimated_days: null, estimate_source: null });
+  });
+
   test('PATCH dengan updated_at usang: CONFLICT', async () => {
     const o = await publicOrder();
     await api

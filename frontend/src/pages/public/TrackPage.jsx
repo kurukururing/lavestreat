@@ -26,7 +26,7 @@ import { formatDate, formatDateLongWeekday, formatSlot } from '@/lib/format';
 // Pesan AC-01.9: format salah dan tidak ditemukan identik; teks dari server bila ada.
 const NOT_FOUND = 'ID pesanan tidak ditemukan. Periksa kembali.';
 const RATE_LIMITED = 'Terlalu banyak percobaan, coba lagi beberapa menit lagi.';
-const CARD = 'flex flex-col gap-3 rounded-lg border border-border bg-card p-4';
+const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-4';
 
 /** Pesan status di kartu ID pesanan (Figma 90:4937, 90:5065, 90:5203, 90:5339). */
 const STATUS_NOTE = {
@@ -113,7 +113,7 @@ function TrackForm({ initial, onSubmit, error, limited = false, compact = false 
     <form
       onSubmit={submit}
       role="search"
-      className="flex flex-col gap-3 rounded-lg bg-card p-4 shadow-md"
+      className="flex flex-col gap-3 rounded-3xl bg-card p-4 shadow-md"
     >
       <Field
         label="ID pesanan"
@@ -159,7 +159,7 @@ function ContactCard() {
       href={BUSINESS.whatsappUrl}
       target="_blank"
       rel="noreferrer"
-      className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted focus-visible:focus-ring"
+      className="flex items-center gap-3 rounded-3xl border border-border bg-card p-4 transition-colors hover:bg-muted focus-visible:focus-ring"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
         <MessageCircle className="size-5" aria-hidden="true" />
@@ -177,10 +177,7 @@ function EstimateCard({ order }) {
   const pending = order.status === 'pending_confirmation';
   return (
     <section aria-labelledby="judul-estimasi" className={CARD}>
-      <h2
-        id="judul-estimasi"
-        className="text-xs font-medium tracking-[0.06em] text-muted-foreground uppercase"
-      >
+      <h2 id="judul-estimasi" className="text-sm font-medium text-muted-foreground">
         Estimasi selesai
       </h2>
       {order.estimated_days == null ? (
@@ -286,9 +283,7 @@ function TrackResult({ order }) {
         <section aria-labelledby="judul-id" className={CARD}>
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-medium tracking-[0.06em] text-muted-foreground uppercase">
-                ID pesanan
-              </p>
+              <p className="text-sm font-medium text-muted-foreground">ID pesanan</p>
               <h2 id="judul-id" className="font-heading text-h2 break-all text-brand-900">
                 {order.code}
               </h2>
@@ -383,7 +378,7 @@ export function TrackPage() {
         {slow && <ColdStartNotice />}
         {loading && <ResultSkeleton />}
         {serverDown && (
-          <div className="rounded-lg border border-border bg-card">
+          <div className="rounded-3xl border border-border bg-card">
             <ErrorState onRetry={reload} />
           </div>
         )}
@@ -396,7 +391,7 @@ export function TrackPage() {
     <Container className="grid items-start gap-6 pt-6 pb-16 lg:grid-cols-[1fr_400px] lg:gap-8 lg:pt-12 lg:pb-24">
       <section
         aria-labelledby="judul-lacak"
-        className="flex flex-col gap-4 rounded-xl border border-border bg-brand-50 px-4 py-6 lg:p-8"
+        className="flex flex-col gap-4 rounded-3xl border border-border bg-brand-50 px-4 py-6 lg:p-8"
       >
         {!formError && (
           <span className="flex size-12 items-center justify-center rounded-md bg-card text-warning">
@@ -421,7 +416,7 @@ export function TrackPage() {
         <Alert type="info">
           ID ada di halaman konfirmasi setelah memesan, atau dikirim pemilik lewat WhatsApp.
         </Alert>
-        <div className="hidden flex-col gap-1 rounded-lg bg-accent p-4 text-sm lg:flex">
+        <div className="hidden flex-col gap-1 rounded-3xl bg-accent p-4 text-sm lg:flex">
           <p className="font-medium text-brand-900">Di mana ID pesanan saya?</p>
           <p className="text-muted-foreground">
             ID tertera di halaman konfirmasi setelah memesan, contoh LS-7K3M9QW2. Simpan ID ini

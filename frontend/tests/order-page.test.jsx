@@ -56,7 +56,8 @@ describe('Form pemesanan PG-2 dan konfirmasi PG-3', () => {
     // Total dari respons server: Easy Clean 15.000 + antar sendiri 0.
     expect(summary.getAllByText('Rp15.000').length).toBeGreaterThan(0);
     expect(summary.getByText('Rp0')).toBeInTheDocument();
-  });
+    // Alur empat langkah: ±2 detik sendirian, bisa lewat 5 detik saat semua tes paralel.
+  }, 15_000);
 
   test('Lanjutkan tanpa item dan tanpa data wajib ditolak dengan pesan', async () => {
     renderOrder();

@@ -9,10 +9,12 @@ import { cn } from '@/lib/utils';
 export function NotFoundPage() {
   return (
     <Container className="flex justify-center pt-10 pb-16 lg:pt-16 lg:pb-24">
-      <section className="flex w-full max-w-160 flex-col items-center gap-3 rounded-xl border border-border bg-card px-4 py-10 text-center shadow-sm sm:px-10 lg:py-14">
+      <section className="flex w-full max-w-160 flex-col items-center gap-3 rounded-3xl bg-background px-4 py-10 text-center sm:px-10 lg:py-14">
         <MapPin className="size-8 text-warning" aria-hidden="true" />
-        <p className="font-heading text-[2.5rem] leading-12 font-bold text-brand-900">404</p>
-        <h1 className="text-h1 text-brand-900">Halaman tidak ditemukan</h1>
+        <p className="text-display-lg text-brand-700">
+          <span className="accent-serif">404</span>
+        </p>
+        <h1 className="text-h1-lg text-brand-900">Halaman tidak ditemukan</h1>
         <p className="max-w-96 text-base text-muted-foreground">
           Alamat yang Anda buka tidak ada. Kembali ke beranda untuk memesan atau melacak pesanan.
         </p>

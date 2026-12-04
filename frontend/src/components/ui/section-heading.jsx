@@ -1,22 +1,53 @@
 import { cn } from '@/lib/utils';
 
 /**
- * Judul bagian Beranda: eyebrow huruf kapital biru, judul Poppins, keterangan opsional
- * (Figma 149:7441–7443, "CARA KERJA", "LAYANAN & TARIF").
- * @param {{ eyebrow?: string, title: React.ReactNode, description?: React.ReactNode, id?: string }} props
+ * Label kecil bertitik di atas judul bagian portal pembeli (DESIGN v1.3, "• Layanan kami").
+ * `tone="inverse"` untuk permukaan navy atau foto.
  */
-function SectionHeading({ eyebrow, title, description, id, className }) {
+function SectionLabel({ children, tone = 'default', className }) {
   return (
-    <div data-reveal className={cn('flex flex-col gap-2', className)}>
-      {eyebrow && (
-        <p className="text-xs font-medium tracking-[0.06em] text-brand-700 uppercase">{eyebrow}</p>
+    <p
+      className={cn(
+        'inline-flex items-center gap-2 text-sm font-medium',
+        tone === 'inverse' ? 'text-inverse-muted-foreground' : 'text-muted-foreground',
+        className,
       )}
-      <h2 id={id} className="text-h1 text-brand-900 lg:text-h1-lg">
+    >
+      <span
+        className={cn(
+          'size-1.5 rounded-full',
+          tone === 'inverse' ? 'bg-inverse-link' : 'bg-primary',
+        )}
+        aria-hidden="true"
+      />
+      {children}
+    </p>
+  );
+}
+
+/**
+ * Judul bagian portal pembeli: label bertitik, judul (kata aksen lewat `<em className="accent-serif">`),
+ * keterangan opsional. `align="center"` untuk bagian berpusat.
+ * @param {{ eyebrow?: string, title: React.ReactNode, description?: React.ReactNode, id?: string,
+ *   align?: 'start' | 'center' }} props
+ */
+function SectionHeading({ eyebrow, title, description, id, align = 'start', className }) {
+  return (
+    <div
+      data-reveal
+      className={cn(
+        'flex flex-col gap-3',
+        align === 'center' ? 'items-center text-center' : 'items-start',
+        className,
+      )}
+    >
+      {eyebrow && <SectionLabel>{eyebrow}</SectionLabel>}
+      <h2 id={id} className="max-w-160 text-brand-900 text-h1-lg lg:text-h1-xl">
         {title}
       </h2>
-      {description && <p className="text-base text-muted-foreground">{description}</p>}
+      {description && <p className="max-w-140 text-base text-muted-foreground">{description}</p>}
     </div>
   );
 }
 
-export { SectionHeading };
+export { SectionHeading, SectionLabel };

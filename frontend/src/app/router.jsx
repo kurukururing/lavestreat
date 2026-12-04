@@ -147,17 +147,17 @@ export const router = createBrowserRouter([
       {
         path: 'pesan',
         element: <OrderPage />,
-        handle: { title: 'Pesan', stickyBar: 'tall', mobileHeader: 'none' },
+        handle: { title: 'Pesan', stickyBar: 'tall', mobileHeader: 'none', compactFooter: true },
       },
       {
         path: 'pesan/selesai',
         element: <OrderDonePage />,
-        handle: { title: 'Pesanan terkirim', mobileHeader: 'minimal' },
+        handle: { title: 'Pesanan terkirim', mobileHeader: 'minimal', compactFooter: true },
       },
       {
         path: 'lacak',
         element: <TrackPage />,
-        handle: { title: 'Lacak pesanan', mobileHeader: 'order' },
+        handle: { title: 'Lacak pesanan', mobileHeader: 'order', compactFooter: true },
       },
       {
         path: 'privasi',

@@ -5,6 +5,8 @@
 @import '@fontsource/poppins/600.css';
 @import '@fontsource/poppins/700.css';
 @import '@fontsource/poppins/800.css';
+/* Aksen judul portal pembeli (DESIGN 2.6, v1.3): hanya miring 400. */
+@import '@fontsource/instrument-serif/latin-400-italic.css';
 
 /* Kelas .dark perlu varian kustom di Tailwind v4 (bawaan v4 memakai prefers-color-scheme) */
 @custom-variant dark (&:is(.dark *));
@@ -109,6 +111,7 @@
 @theme inline {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Poppins', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -185,6 +188,15 @@
   --text-display-lg--line-height: 3.5rem;
   --text-display-lg--letter-spacing: -0.02em;
   --text-display-lg--font-weight: 800;
+  /* Portal pembeli v1.3: judul hero dan judul bagian di ≥ lg */
+  --text-display-xl: 3.75rem;
+  --text-display-xl--line-height: 4rem;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 600;
+  --text-h1-xl: 2.5rem;
+  --text-h1-xl--line-height: 3rem;
+  --text-h1-xl--letter-spacing: -0.03em;
+  --text-h1-xl--font-weight: 600;
   --text-h1: 1.5rem;
   --text-h1--line-height: 2rem;
   --text-h1--letter-spacing: -0.01em;
@@ -246,6 +258,32 @@
   }
 }
 
+/* Portal pembeli v1.3 (DESIGN 2.6): judul Inter semibold rapat menggantikan Poppins. Lingkup
+   `data-surface="public"` (PublicLayout) menjaga panel admin tetap memakai Poppins. Di luar @layer
+   agar menang atas utilitas Tailwind. */
+[data-surface='public'] :is(h1, h2, h3, .font-heading) {
+  font-family: var(--font-sans);
+}
+[data-surface='public'] :is([class*='text-display'], [class*='text-h1'], [class*='text-h2']) {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+/* Judul kartu 20 px: rapat −0,03em terlalu sempit di ukuran kecil. */
+[data-surface='public'] [class*='text-h2'] {
+  letter-spacing: -0.02em;
+}
+
+/* Kata aksen serif miring di judul: "Sepatu bersih, <em>tanpa keluar rumah</em>". */
+@utility accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  /* Instrument Serif tampak lebih kecil dari Inter pada ukuran yang sama. */
+  font-size: 1.08em;
+  line-height: 1;
+}
+
 /* Ring fokus Figma "Focus/Ring": putih 2 px lalu biru 4 px */
 @utility focus-ring {
   outline: none;
@@ -257,6 +295,21 @@
 /* Gradien navy di bawah teks putih pada foto (Figma "Foto utama", "Unggulan Deep Clean") */
 @utility photo-scrim {
   background-image: linear-gradient(to bottom, rgb(7 43 74 / 0) 35%, rgb(7 43 74 / 0.88));
+}
+
+/* Hero beranda v1.3: navy pekat di kiri bawah (judul putih), foto tetap terlihat di kanan atas. */
+@utility hero-scrim {
+  background-image:
+    linear-gradient(to top, rgb(7 43 74 / 0.92), rgb(7 43 74 / 0.72) 50%, rgb(7 43 74 / 0.15)),
+    linear-gradient(to right, rgb(7 43 74 / 0.45), rgb(7 43 74 / 0));
+}
+
+/* Wordmark raksasa footer portal pembeli: ikut lebar layar agar selalu satu baris. */
+@utility text-wordmark {
+  font-size: clamp(3rem, 13vw, 12.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 600;
 }
 
 /* Muncul saat digulir (useReveal). Hanya elemen yang dilaporkan di luar layar yang disembunyikan,

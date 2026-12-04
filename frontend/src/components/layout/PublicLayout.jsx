@@ -37,9 +37,11 @@ export function PublicLayout() {
   return (
     // Bilah aksi lengket ponsel setinggi ±72 px menutupi footer bila tanpa ruang bawah.
     // `stickyBar: 'tall'`: bilah berisi ringkasan beberapa baris (form pesanan), butuh ruang lebih.
+    // data-surface: lingkup tipografi portal pembeli v1.3 di index.css (admin tidak ikut).
     <div
+      data-surface="public"
       className={cn(
-        'flex min-h-dvh flex-col',
+        'flex min-h-dvh flex-col bg-card',
         handle.stickyBar && (handle.stickyBar === 'tall' ? 'pb-40 lg:pb-0' : 'pb-18 lg:pb-0'),
       )}
     >
@@ -58,7 +60,8 @@ export function PublicLayout() {
           </Suspense>
         </div>
       </main>
-      <PublicFooter />
+      {/* `compactFooter`: halaman transaksi tanpa pita foto wordmark agar tetap fokus. */}
+      <PublicFooter compact={handle.compactFooter} />
     </div>
   );
 }
@@ -92,7 +95,7 @@ export function PageHeader({ crumbs = [], title, description, className, childre
             </ol>
           </nav>
         )}
-        <h1 className="text-h1 text-brand-900 lg:text-h1-lg">{title}</h1>
+        <h1 className="text-h1-lg text-brand-900 lg:text-h1-xl">{title}</h1>
         {description && <p className="text-base text-muted-foreground">{description}</p>}
       </div>
       {children}

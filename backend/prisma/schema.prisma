@@ -15,7 +15,7 @@ datasource db {
   provider = "postgresql"
 }
 
-// ---------- enum (DATABASE.md Bagian 2) ----------
+// Enum (DATABASE.md Bagian 2)
 
 enum CatalogItemType {
   service
@@ -97,7 +97,7 @@ enum PhotoUploader {
   @@map("photo_uploader")
 }
 
-// ---------- tabel (DATABASE.md Bagian 4) ----------
+// Tabel (DATABASE.md Bagian 4)
 
 model CatalogItem {
   code          String          @id

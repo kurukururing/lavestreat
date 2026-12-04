@@ -8,8 +8,8 @@ import { BUSINESS } from '@/lib/business';
 import { cn } from '@/lib/utils';
 
 /**
- * Bagian ajakan (DESIGN v1.3, pengganti form booking referensi: tidak ada form kontak, PG-10):
- * judul + tombol ke `/pesan` dan kartu ongkir serta jam kerja.
+ * Bagian ajakan: judul, tombol ke `/pesan`, dan kartu ongkir serta jam kerja. Sengaja tanpa form
+ * kontak (PG-10).
  */
 export function OrderCta({ className }) {
   return (

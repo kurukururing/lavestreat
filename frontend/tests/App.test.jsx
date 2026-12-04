@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import App from '../src/App.jsx';
 import { server } from '../src/mocks/server.js';
 
-test('beranda tampil dengan keterangan prototype dan tautan Privasi di footer', async () => {
+test('beranda tampil dengan tautan Privasi di footer', async () => {
   let sessionChecked = false;
   server.use(
     http.get('/api/admin/auth/me', () => {
@@ -17,7 +17,6 @@ test('beranda tampil dengan keterangan prototype dan tautan Privasi di footer', 
     await screen.findByRole('heading', { level: 1, name: /Sepatu bersih lagi/ }),
   ).toBeInTheDocument();
   expect(screen.queryByText(/Mode prototype/)).not.toBeInTheDocument();
-  expect(screen.getByText(/data dummy/)).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Privasi' })).toHaveAttribute('href', '/privasi');
   // Pembeli tidak memicu pemeriksaan sesi admin (ADM-03).
   expect(sessionChecked).toBe(false);

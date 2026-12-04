@@ -1,4 +1,4 @@
-// admin:reset — ganti kata sandi akun ADMIN_USERNAME dengan ADMIN_PASSWORD (EC-30).
+// admin:reset: ganti kata sandi akun ADMIN_USERNAME dengan ADMIN_PASSWORD (EC-30).
 import { prisma } from '../src/lib/prisma.js';
 import { hashPassword } from '../src/modules/auth/password.js';
 import { readCredentials } from './admin-credentials.js';

@@ -49,7 +49,7 @@ export function resetMockDb() {
   setSession(false);
 }
 
-// ---------- utilitas ----------
+// Utilitas
 
 const now = () => new Date().toISOString();
 const uuid = () => crypto.randomUUID();
@@ -137,7 +137,7 @@ function withTotals(order) {
   return order;
 }
 
-// ---------- pembentuk pesanan ----------
+// Pembentuk pesanan
 
 function seedOrder(seed, customers) {
   const customer = customers[seed.customer];
@@ -336,7 +336,7 @@ async function readBody(request) {
   return request.json().catch(() => ({}));
 }
 
-// ---------- mesin status (tabel transisi dari shared, sama dengan server) ----------
+// Mesin status, tabel transisinya sama dengan server (dari shared)
 
 /** Field body ADM-07 (API.md). `status`, total, `code`, dan timestamp tidak boleh dikirim. */
 const PATCHABLE = [
@@ -369,7 +369,7 @@ function moveStatus(order, to, note) {
   order.updated_at = at;
 }
 
-// ---------- berkas, nota, dan AI tiruan ----------
+// Berkas, nota, dan AI tiruan
 
 function storeBlob(file) {
   const id = uuid();
@@ -463,7 +463,7 @@ function parseChatText(text) {
   return { fields, uncertain_fields: uncertain, confidence: {}, ambiguous: false };
 }
 
-// ---------- handler ----------
+// Handler
 
 const findOrder = (id) => db.orders.find((o) => o.id === id);
 const notFound = () => error(404, 'NOT_FOUND', 'Data yang diminta tidak ditemukan.');

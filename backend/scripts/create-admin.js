@@ -1,4 +1,4 @@
-// admin:create — buat satu akun pemilik dari ADMIN_USERNAME dan ADMIN_PASSWORD (EC-30, SEC-05).
+// admin:create: buat satu akun pemilik dari ADMIN_USERNAME dan ADMIN_PASSWORD (EC-30, SEC-05).
 import { prisma } from '../src/lib/prisma.js';
 import { hashPassword } from '../src/modules/auth/password.js';
 import { readCredentials } from './admin-credentials.js';

@@ -5,7 +5,7 @@
 @import '@fontsource/poppins/600.css';
 @import '@fontsource/poppins/700.css';
 @import '@fontsource/poppins/800.css';
-/* Aksen judul portal pembeli (DESIGN 2.6, v1.3): hanya miring 400. */
+/* Aksen judul portal pembeli (DESIGN 2.6): hanya miring 400. */
 @import '@fontsource/instrument-serif/latin-400-italic.css';
 
 /* Kelas .dark perlu varian kustom di Tailwind v4 (bawaan v4 memakai prefers-color-scheme) */
@@ -188,7 +188,7 @@
   --text-display-lg--line-height: 3.5rem;
   --text-display-lg--letter-spacing: -0.02em;
   --text-display-lg--font-weight: 800;
-  /* Portal pembeli v1.3: judul hero dan judul bagian di ≥ lg */
+  /* Portal pembeli: judul hero dan judul bagian di ≥ lg */
   --text-display-xl: 3.75rem;
   --text-display-xl--line-height: 4rem;
   --text-display-xl--letter-spacing: -0.03em;
@@ -258,9 +258,9 @@
   }
 }
 
-/* Portal pembeli v1.3 (DESIGN 2.6): judul Inter semibold rapat menggantikan Poppins. Lingkup
-   `data-surface="public"` (PublicLayout) menjaga panel admin tetap memakai Poppins. Di luar @layer
-   agar menang atas utilitas Tailwind. */
+/* Judul portal pembeli memakai Inter semibold yang rapat (DESIGN 2.6). Dibatasi ke
+   `data-surface="public"` supaya panel admin tetap Poppins. Ditaruh di luar @layer supaya
+   mengalahkan utilitas Tailwind. */
 [data-surface='public'] :is(h1, h2, h3, .font-heading) {
   font-family: var(--font-sans);
 }
@@ -297,7 +297,7 @@
   background-image: linear-gradient(to bottom, rgb(7 43 74 / 0) 35%, rgb(7 43 74 / 0.88));
 }
 
-/* Hero beranda v1.3: navy pekat di kiri bawah (judul putih), foto tetap terlihat di kanan atas. */
+/* Hero beranda: navy pekat di kiri bawah (judul putih), foto tetap terlihat di kanan atas. */
 @utility hero-scrim {
   background-image:
     linear-gradient(to top, rgb(7 43 74 / 0.92), rgb(7 43 74 / 0.72) 50%, rgb(7 43 74 / 0.15)),

@@ -5,7 +5,7 @@ import { SectionHeading } from '@/components/ui/section-heading';
 import { cn } from '@/lib/utils';
 
 /**
- * Hero halaman informasi PG-7 sampai PG-10 (DESIGN v1.3): kartu foto lebar dengan breadcrumb, label,
+ * Hero halaman informasi PG-7 sampai PG-10: kartu foto lebar dengan breadcrumb, label,
  * judul, dan keterangan putih di kiri bawah, serta 2–3 fakta di bawah garis.
  * @param {{ label: string, title: React.ReactNode, description: string,
  *   image: { src: string, alt: string }, facts: { value: React.ReactNode, label: string }[] }} props
@@ -60,7 +60,7 @@ export function PageHero({ label, title, description, image, facts }) {
 }
 
 /**
- * Bagian berjudul halaman informasi (DESIGN v1.3).
+ * Bagian berjudul halaman informasi.
  * @param {{ id: string, eyebrow: string, title: string, description?: string }} props
  */
 export function InfoSection({ id, eyebrow, title, description, className, children }) {
@@ -80,7 +80,7 @@ export function InfoSection({ id, eyebrow, title, description, className, childr
   );
 }
 
-/** Kartu ikon bulat + judul + teks (DESIGN v1.3). `children` tampil di bawah teks. */
+/** Kartu ikon bulat + judul + teks `children` tampil di bawah teks. */
 export function IconCard({ icon: Icon, eyebrow, title, text, className, children }) {
   return (
     <li

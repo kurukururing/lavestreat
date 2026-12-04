@@ -239,7 +239,7 @@ export function NewOrderPage() {
               </CardTitle>
             </div>
             <Alert type="warning">
-              Hanya tempel teks contoh (dummy). Teks dikirim ke layanan AI pihak ketiga.
+              Jangan tempel data pelanggan asli. Teks dikirim ke layanan AI pihak ketiga.
             </Alert>
             <Field
               label="Teks chat WhatsApp"

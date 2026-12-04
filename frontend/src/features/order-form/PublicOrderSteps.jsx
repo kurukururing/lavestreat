@@ -32,7 +32,7 @@ import { useCatalog } from '@/hooks/useCatalog';
 import { addDays, formatDateLongWeekday, formatRupiah, todayJakarta } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-/* ---------- Langkah 1: layanan ---------- */
+// Langkah 1: layanan
 
 export function StepItems({ qty, onChange, defaultOpen }) {
   const { price, minPrice } = useCatalog();
@@ -92,7 +92,7 @@ export function StepItems({ qty, onChange, defaultOpen }) {
   );
 }
 
-/* ---------- Langkah 2: metode ---------- */
+// Langkah 2: metode
 
 export function StepMethod({ value, onChange, errors, orderType }) {
   const { shipping } = useCatalog();
@@ -161,7 +161,7 @@ function ErrorText({ children }) {
   );
 }
 
-/* ---------- Langkah 3: data & jadwal ---------- */
+// Langkah 3: data dan jadwal
 
 /**
  * @param {{ value: object, onChange: Function, fulfillment: 'pickup'|'dropoff', errors: Record<string,string>,
@@ -368,7 +368,7 @@ export function StepData({
   );
 }
 
-/* ---------- Langkah 4: ringkasan ---------- */
+// Langkah 4: ringkasan
 
 function ReviewCard({ title, onEdit, editLabel, children }) {
   return (

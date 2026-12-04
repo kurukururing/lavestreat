@@ -1,4 +1,4 @@
-// data:purge — hapus semua data dummy hasil input lalu seed ulang (BR-11, AUDIT D-06).
+// data:purge: kosongkan data hasil input lalu seed ulang (BR-11, AUDIT D-06).
 import { purgeDummyData } from '../prisma/purge.js';
 import { prisma } from '../src/lib/prisma.js';
 

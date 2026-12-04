@@ -44,7 +44,7 @@ function OrderLink({ code, name, inverse = false }) {
 }
 
 /**
- * Kartu layanan berfoto (DESIGN v1.3). `featured`: kartu navy sorotan (Deep Clean, "Paling lengkap").
+ * Kartu layanan berfoto. `featured`: kartu navy sorotan (Deep Clean, "Paling lengkap").
  */
 function ServiceCard({ code, name, src, featured = false, priority = false }) {
   const { price } = useCatalog();
@@ -153,7 +153,7 @@ function PriceList({ title, rows, order = false, className }) {
 }
 
 /**
- * Bagian "Layanan & tarif" (DESIGN v1.3), dipakai di Beranda (PG-1) dan Layanan (PG-7).
+ * Bagian "Layanan & tarif", dipakai di Beranda (PG-1) dan Layanan (PG-7).
  * `priority`: katalog ada di atas lipatan (Layanan), foto sorotan jadi LCP dan dimuat langsung.
  */
 export function ServiceCatalog({ priority = false }) {

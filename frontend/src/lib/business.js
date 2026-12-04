@@ -1,4 +1,4 @@
-// Identitas usaha di footer dan bagian kontak, disalin apa adanya dari Figma Hi-fi (keputusan 22 Nov 2026).
+// Identitas usaha di footer dan bagian kontak, disalin apa adanya dari Figma Hi-fi.
 export const BUSINESS = {
   tagline:
     'Cuci dan perawatan sepatu berbasis reservasi online, antar-jemput di Sidoarjo dan Surabaya.',

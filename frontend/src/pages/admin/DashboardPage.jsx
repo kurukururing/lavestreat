@@ -111,7 +111,7 @@ export function DashboardPage() {
 
   const subtitle =
     range.from && range.to
-      ? `Ringkasan bisnis ${formatDateRange(range.from, range.to)} · data dummy`
+      ? `Ringkasan bisnis ${formatDateRange(range.from, range.to)}`
       : 'Ringkasan bisnis';
 
   return (

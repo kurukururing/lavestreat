@@ -86,7 +86,7 @@ export function LoginPage() {
               ))}
             </ul>
           </div>
-          <p className="text-xs text-sidebar-muted-foreground">Prototype Asah 2026 · data dummy</p>
+          <p className="text-xs text-sidebar-muted-foreground">Prototype Asah 2026</p>
         </div>
       </aside>
 

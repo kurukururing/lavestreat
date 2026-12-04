@@ -37,7 +37,7 @@ export function PublicLayout() {
   return (
     // Bilah aksi lengket ponsel setinggi ±72 px menutupi footer bila tanpa ruang bawah.
     // `stickyBar: 'tall'`: bilah berisi ringkasan beberapa baris (form pesanan), butuh ruang lebih.
-    // data-surface: lingkup tipografi portal pembeli v1.3 di index.css (admin tidak ikut).
+    // data-surface: tipografi khusus portal pembeli di index.css, admin tidak kena.
     <div
       data-surface="public"
       className={cn(

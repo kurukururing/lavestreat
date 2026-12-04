@@ -1,4 +1,4 @@
-// Data dummy untuk mock API (W1-21). Nama dan nomor jelas palsu (AGENTS aturan 7).
+// Data untuk mock API (W1-21). Nama dan nomor sengaja dibuat palsu (AGENTS aturan 7).
 
 import { CATALOG as BASE_CATALOG } from '@lavestreat/shared';
 

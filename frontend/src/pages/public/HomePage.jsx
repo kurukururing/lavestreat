@@ -41,7 +41,7 @@ const FEATURES = [
   },
 ];
 
-// Angka dari Figma Hi-fi (keputusan 22 Nov 2026: tanpa label dummy di UI).
+// Angka dari Figma Hi-fi.
 const STATS = [
   { value: '23', label: 'pesanan terlayani', short: 'pesanan' },
   { value: '5', label: 'jenis treatment', short: 'treatment' },
@@ -107,7 +107,7 @@ function Hero() {
   const { minPrice } = useCatalog();
   return (
     <section aria-labelledby="hero-judul" className="relative bg-card">
-      {/* Foto penuh selebar layar (DESIGN v1.3 PG-1). Hero tidak dianimasikan (LCP). */}
+      {/* Foto penuh selebar layar (PG-1). Hero tidak dianimasikan (LCP). */}
       <div className="relative isolate flex min-h-140 items-end overflow-hidden bg-inverse lg:min-h-170">
         <img
           src={heroSrc}

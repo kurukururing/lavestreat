@@ -37,7 +37,7 @@ import { getAdminOrder } from '../orders/service.js';
 import { multipartFiles } from '../photos/process.js';
 import { deletePhoto, readPhoto, savePhotos, sendJpeg } from '../photos/service.js';
 
-// ---------- skema (API.md Bagian 4–9) ----------
+// Skema (API.md Bagian 4 sampai 9)
 
 const notes = emptyToNull(z.string().trim().max(500, 'Catatan maksimal 500 karakter.').nullish());
 const estimateDays = z
@@ -138,7 +138,7 @@ const cookieOptions = {
 /** @param {ReturnType<import('../../middleware/rateLimit.js').createLimiters>} limiters */
 export function adminRouter(limiters) {
   const router = Router();
-  // `{id}` bukan uuid diperlakukan sebagai tidak ada, bukan galat validasi (dan bukan 500 Prisma).
+  // `{id}` yang bukan uuid langsung dianggap tidak ada (404), supaya Prisma tidak melempar 500.
   for (const name of ['id', 'customerId', 'photoId', 'draftId']) {
     router.param(name, (req, res, next, value) =>
       uuid.safeParse(value).success ? next() : next(notFound()),

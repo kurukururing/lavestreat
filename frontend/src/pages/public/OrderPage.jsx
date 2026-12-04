@@ -337,7 +337,7 @@ export function OrderPage() {
             </span>
           }
         />
-        <div className="lg:rounded-lg lg:border lg:border-border lg:bg-card lg:px-8 lg:py-5">
+        <div className="lg:rounded-3xl lg:border lg:border-border lg:bg-card lg:px-8 lg:py-5">
           <OrderStepper steps={STEPS} current={step} />
         </div>
 
@@ -388,7 +388,7 @@ export function OrderPage() {
           </div>
 
           <aside className="hidden flex-col gap-4 lg:flex" aria-label="Ringkasan pesanan">
-            <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-6 shadow-sm">
+            <div className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 shadow-sm">
               <h2 className="font-heading text-h3 text-brand-900">Ringkasan pesanan</h2>
               <SummaryList>
                 {step < 3 &&
@@ -412,7 +412,7 @@ export function OrderPage() {
               <SummaryDivider />
               {actions}
             </div>
-            <div className="flex flex-col gap-1 rounded-lg bg-brand-50 px-5 py-4 text-sm">
+            <div className="flex flex-col gap-1 rounded-3xl bg-brand-50 px-5 py-4 text-sm">
               <p className="font-medium text-brand-900">Ada pertanyaan?</p>
               <p className="text-muted-foreground">
                 Hubungi LAVE STREAT lewat WhatsApp. Pesanan tidak bisa diubah sendiri setelah

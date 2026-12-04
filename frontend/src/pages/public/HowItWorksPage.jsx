@@ -1,5 +1,6 @@
 import { MessageCircle, Search, Store, Truck } from 'lucide-react';
 
+import heroSrc from '@/assets/beranda/teknisi.webp';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { HowItWorks } from '@/features/public/HowItWorks';
 import { IconCard, InfoSection, PageHero } from '@/features/public/InfoPage';
@@ -46,11 +47,16 @@ export function HowItWorksPage() {
     <>
       <PageHero
         label="Cara kerja"
-        title="Dari pesan sampai sepatu kembali"
+        title={
+          <>
+            Dari pesan <em className="accent-serif">sampai sepatu kembali</em>
+          </>
+        }
+        image={{ src: heroSrc, alt: 'Teknisi workshop Lave Streat tersenyum di depan rak sepatu' }}
         description="Tanpa akun dan tanpa bayar di situs. Pesan, simpan ID pesanan, lalu pantau prosesnya."
         facts={[
-          { value: '3 langkah', label: 'pesan, jemput, pantau', tone: 'inverse' },
-          { value: '09:00–18:00', label: 'setiap hari, WIB', tone: 'primary' },
+          { value: '3 langkah', label: 'pesan, jemput, pantau' },
+          { value: '09:00–18:00', label: 'setiap hari, WIB' },
         ]}
       />
       <HowItWorks />
@@ -59,14 +65,14 @@ export function HowItWorksPage() {
         eyebrow="Status pesanan"
         title="Lima status yang akan Anda lihat"
         description="Status berubah saat pemilik memperbarui pesanan. Buka halaman Lacak dengan ID pesanan untuk melihatnya."
-        className="bg-accent"
+        className="bg-background"
       >
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
           {STATUSES.map((s, i) => (
             <li
               key={s.status}
               data-reveal
-              className="flex flex-col items-start gap-3 rounded-lg border border-border bg-background p-4 lg:p-6"
+              className="flex flex-col items-start gap-3 rounded-3xl bg-card p-5 lg:p-6"
             >
               <p className="text-xs font-medium text-muted-foreground">Langkah {i + 1}</p>
               <StatusBadge

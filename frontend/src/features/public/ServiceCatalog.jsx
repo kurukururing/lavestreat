@@ -1,11 +1,10 @@
-import { Clock, Droplets, Plus, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router';
 
-import deepCleanSrc from '@/assets/beranda/deep-clean.webp';
+import featuredSrc from '@/assets/beranda/hero-sepatu.webp';
 import suedeCleanSrc from '@/assets/beranda/suede-clean.webp';
 import whiteCleanSrc from '@/assets/beranda/white-clean.webp';
 import { Container } from '@/components/layout/PublicLayout';
-import { buttonVariants } from '@/components/ui/button';
 import { LazyImage } from '@/components/ui/lazy-image';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { CatalogError, Money } from '@/features/public/Money';
@@ -22,110 +21,129 @@ const DESC = {
   LEATHER: 'Bahan kulit dengan leather lotion',
 };
 
-/** Tombol "+" bulat ke form pesanan dengan layanan terpilih (Figma "Tambah" 84:3972). */
-function AddLink({ code, name }) {
+/** Tombol panah bulat ke form pesanan dengan layanan terpilih. */
+function OrderLink({ code, name, inverse = false }) {
   return (
     <Link
       to="/pesan"
       state={{ service: code }}
       aria-label={`Pesan ${name}`}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground outline-none hover:bg-border focus-visible:focus-ring"
+      className={cn(
+        'group flex size-12 shrink-0 items-center justify-center rounded-full outline-none focus-visible:focus-ring',
+        inverse
+          ? 'bg-card text-brand-900 hover:bg-accent'
+          : 'bg-primary text-primary-foreground hover:bg-primary-hover',
+      )}
     >
-      <Plus className="size-4.5" aria-hidden="true" />
+      <ArrowUpRight
+        className="size-5 transition-transform duration-200 group-hover:rotate-45"
+        aria-hidden="true"
+      />
     </Link>
   );
 }
 
-/** Baris nama + harga web, atau "Rp / pasang" saja di ponsel. */
-function PriceRow({ code, name }) {
+/**
+ * Kartu layanan berfoto (DESIGN v1.3). `featured`: kartu navy sorotan (Deep Clean, "Paling lengkap").
+ */
+function ServiceCard({ code, name, src, featured = false, priority = false }) {
   const { price } = useCatalog();
-  return (
-    <>
-      <p className="text-xs text-muted-foreground lg:hidden">
-        <Money value={price(code)} /> / pasang
-      </p>
-      <div className="hidden items-center justify-between lg:flex">
-        <p className="font-heading text-h2 text-brand-900">
-          <Money value={price(code)} />
-        </p>
-        <AddLink code={code} name={name} />
-      </div>
-    </>
-  );
-}
-
-function PhotoServiceCard({ code, name, src }) {
-  return (
-    <article
-      data-reveal
-      className="flex flex-col overflow-hidden rounded-lg border border-border bg-card hover:-translate-y-0.5 hover:shadow-md"
-    >
-      <LazyImage src={src} alt="" className="h-27.5 w-full object-cover lg:h-37.5" />
-      <div className="flex flex-1 flex-col gap-0.5 p-3 lg:gap-1.5 lg:px-4.5 lg:py-4">
-        <h3 className="font-sans text-sm font-medium text-brand-900 lg:font-heading lg:text-h3">
-          {name}
-        </h3>
-        <p className="hidden flex-1 text-xs font-medium text-muted-foreground lg:block">
-          {DESC[code]}
-        </p>
-        <PriceRow code={code} name={name} />
-      </div>
-    </article>
-  );
-}
-
-function IconServiceCard({ code, name, icon: Icon, className }) {
   return (
     <article
       data-reveal
       className={cn(
-        'flex flex-col gap-2 rounded-lg border border-border bg-card p-3 lg:gap-2.5 lg:p-5 hover:-translate-y-0.5 hover:shadow-md',
-        className,
+        'flex w-4/5 shrink-0 snap-start flex-col gap-2 rounded-3xl p-2 hover:-translate-y-0.5 hover:shadow-md md:w-auto',
+        featured ? 'bg-inverse text-inverse-foreground' : 'bg-background',
       )}
     >
-      <span className="flex size-9 items-center justify-center rounded-md bg-accent text-primary lg:size-10">
-        <Icon className="size-4.5 lg:size-5" aria-hidden="true" />
-      </span>
-      <div className="flex flex-1 flex-col gap-0.5 lg:gap-2.5">
-        <h3 className="font-sans text-sm font-medium text-brand-900 lg:font-heading lg:text-h3">
+      <div className="relative">
+        <LazyImage
+          src={src}
+          alt=""
+          {...(priority && { loading: 'eager', fetchPriority: 'high' })}
+          className="h-44 w-full rounded-2xl object-cover md:h-52 lg:h-60"
+        />
+        {featured && (
+          <p className="absolute top-3 left-3 rounded-full bg-highlight px-3 py-1.5 text-xs font-medium text-brand-900">
+            Paling lengkap
+          </p>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col gap-1.5 px-3 pt-2 pb-3">
+        <h3 className={cn('text-h2', featured ? 'text-inverse-foreground' : 'text-brand-900')}>
           {name}
         </h3>
-        <p className="hidden flex-1 text-xs font-medium text-muted-foreground lg:block">
+        <p
+          className={cn(
+            'flex-1 text-sm',
+            featured ? 'text-inverse-muted-foreground' : 'text-muted-foreground',
+          )}
+        >
           {DESC[code]}
         </p>
-        <PriceRow code={code} name={name} />
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <p className="flex flex-col">
+            <span className="text-h2">
+              <Money value={price(code)} />
+            </span>
+            <span
+              className={cn(
+                'text-xs',
+                featured ? 'text-inverse-muted-foreground' : 'text-muted-foreground',
+              )}
+            >
+              per pasang
+            </span>
+          </p>
+          <OrderLink code={code} name={name} inverse={featured} />
+        </div>
       </div>
     </article>
   );
 }
 
 /**
- * Daftar harga ringkas (Layanan lain, Add-on, Produk perawatan).
- * @param {{ title: string, rows: { code: string, name: string, note: string, webOnly?: boolean }[] }} props
+ * Daftar harga ringkas (Perawatan lain, Add-on, Produk perawatan). `order`: baris layanan menjadi
+ * tautan ke form dengan layanan terpilih (seluruh baris bisa diklik, area sentuh ≥ 44 px).
+ * @param {{ title: string, order?: boolean, rows: { code: string, name: string, note: string }[] }} props
  */
-function PriceList({ title, rows, className }) {
+function PriceList({ title, rows, order = false, className }) {
   const { price } = useCatalog();
   return (
-    <article
-      data-reveal
-      className={cn('rounded-lg px-4 py-3 font-medium lg:px-5 lg:py-4', className)}
-    >
-      <h3 className="font-sans text-xs tracking-[0.06em] text-brand-700 uppercase">{title}</h3>
-      <dl>
+    <article data-reveal className={cn('rounded-3xl bg-background p-5 lg:p-6', className)}>
+      <h3 className="text-h3 text-brand-900">{title}</h3>
+      <dl className="mt-2">
         {rows.map((r) => (
           <div
             key={r.code}
             className={cn(
-              'flex items-start justify-between gap-3 border-t border-border py-2.5 first-of-type:mt-3',
-              r.webOnly && 'hidden lg:flex',
+              'relative flex items-center justify-between gap-3 border-b border-border py-3 last:border-b-0 last:pb-0',
+              order && 'group',
             )}
           >
             <dt className="min-w-0">
-              <span className="block text-sm text-brand-900">{r.name}</span>
+              {order ? (
+                <Link
+                  to="/pesan"
+                  state={{ service: r.code }}
+                  aria-label={`Pesan ${r.name}`}
+                  className="block rounded-sm text-sm font-medium text-brand-900 outline-none group-hover:text-accent-foreground after:absolute after:inset-0 focus-visible:focus-ring"
+                >
+                  {r.name}
+                </Link>
+              ) : (
+                <span className="block text-sm font-medium text-brand-900">{r.name}</span>
+              )}
               <span className="block text-xs text-muted-foreground">{r.note}</span>
             </dt>
-            <dd className="text-sm whitespace-nowrap text-brand-900">
+            <dd className="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-brand-900">
               <Money value={price(r.code)} />
+              {order && (
+                <ArrowUpRight
+                  className="size-4 text-accent-foreground transition-transform duration-200 group-hover:rotate-45"
+                  aria-hidden="true"
+                />
+              )}
             </dd>
           </div>
         ))}
@@ -135,80 +153,52 @@ function PriceList({ title, rows, className }) {
 }
 
 /**
- * Bagian "Layanan & tarif" (Figma 84:3942), dipakai di Beranda (PG-1) dan Layanan (PG-7).
- * `priority`: katalog ada di atas lipatan (Layanan), foto utama jadi LCP dan dimuat langsung.
+ * Bagian "Layanan & tarif" (DESIGN v1.3), dipakai di Beranda (PG-1) dan Layanan (PG-7).
+ * `priority`: katalog ada di atas lipatan (Layanan), foto sorotan jadi LCP dan dimuat langsung.
  */
 export function ServiceCatalog({ priority = false }) {
-  const { price } = useCatalog();
   return (
-    <section aria-labelledby="layanan-judul" className="py-9 lg:py-22">
-      <Container className="flex flex-col gap-4 lg:gap-10">
-        <div className="flex flex-wrap items-end justify-between gap-2">
+    <section aria-labelledby="layanan-judul" className="bg-card py-14 lg:py-28">
+      <Container className="flex flex-col gap-8 lg:gap-12">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <SectionHeading
             id="layanan-judul"
             eyebrow="Layanan & tarif"
             title="Pilih perawatan sesuai kondisi sepatu"
           />
-          <p className="hidden text-sm text-muted-foreground lg:block">
-            Harga per pasang · estimasi 1–4 hari
+          <p className="max-w-90 text-base text-muted-foreground">
+            Harga per pasang, estimasi 1–4 hari. Ongkir dihitung sekali per pesanan.
           </p>
         </div>
 
         <CatalogError />
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          <article
-            data-reveal
-            className="relative col-span-2 flex h-55 flex-col items-start justify-end gap-1.5 overflow-hidden rounded-lg p-4 lg:h-80 lg:p-6"
-          >
-            <LazyImage
-              src={deepCleanSrc}
-              alt=""
-              {...(priority && { loading: 'eager', fetchPriority: 'high' })}
-              className="absolute inset-0 size-full object-cover"
-            />
-            <span className="absolute inset-0 photo-scrim" aria-hidden="true" />
-            <p className="relative rounded-full bg-highlight px-3 py-1.5 text-xs font-medium text-brand-900">
-              Paling lengkap
-            </p>
-            <h3 className="relative font-heading text-h2 text-inverse-foreground lg:text-h1-lg">
-              Deep Clean
-            </h3>
-            <p className="relative hidden text-sm text-inverse-muted-foreground lg:block">
-              {DESC.DEEP}
-            </p>
-            <div className="relative flex w-full items-center justify-between gap-3">
-              <p className="text-base font-medium text-inverse-foreground lg:font-heading lg:text-h2">
-                <Money value={price('DEEP')} /> / pasang
-              </p>
-              <Link
-                to="/pesan"
-                state={{ service: 'DEEP' }}
-                aria-label="Pesan Deep Clean"
-                className={buttonVariants()}
-              >
-                <Plus aria-hidden="true" />
-                Pesan
-              </Link>
-            </div>
-          </article>
-          <PhotoServiceCard code="WHITE" name="White Clean" src={whiteCleanSrc} />
-          <PhotoServiceCard code="SUEDE" name="Suede Clean" src={suedeCleanSrc} />
-          <IconServiceCard code="EASY" name="Easy Clean" icon={Droplets} />
-          <IconServiceCard code="MEDIUM" name="Medium Clean" icon={Droplets} />
-          <IconServiceCard code="LEATHER" name="Leather Clean" icon={Sparkles} />
-          <IconServiceCard code="EXPRESS" name="Express Clean" icon={Clock} className="lg:hidden" />
+        {/* Ponsel: kartu digeser horizontal agar katalog tidak sepanjang tiga foto penuh. */}
+        <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:gap-6">
+          <ServiceCard code="WHITE" name="White Clean" src={whiteCleanSrc} />
+          <ServiceCard
+            code="DEEP"
+            name="Deep Clean"
+            src={featuredSrc}
+            featured
+            priority={priority}
+          />
+          <ServiceCard code="SUEDE" name="Suede Clean" src={suedeCleanSrc} />
+        </div>
+        <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
           <PriceList
-            title="Layanan lain"
-            className="col-span-2 border border-border bg-accent lg:col-span-1 lg:border-0"
+            title="Perawatan lain"
+            order
             rows={[
+              { code: 'EASY', name: 'Easy Clean', note: DESC.EASY },
+              { code: 'MEDIUM', name: 'Medium Clean', note: DESC.MEDIUM },
+              { code: 'LEATHER', name: 'Leather Clean', note: DESC.LEATHER },
+              { code: 'EXPRESS', name: 'Express Clean', note: 'Selesai 1 hari' },
               { code: 'BOOTS', name: 'Boots Clean', note: 'Sepatu boots' },
               { code: 'KIDS', name: 'Kids Shoes', note: 'Sepatu anak' },
-              { code: 'EXPRESS', name: 'Express Clean', note: 'Selesai 1 hari', webOnly: true },
             ]}
           />
           <PriceList
             title="Add-on (per pasang)"
-            className="col-span-2 border border-border bg-accent lg:bg-card"
             rows={[
               { code: 'UNYELLOWING', name: 'Unyellowing Treat', note: '+2 hari kerja' },
               {
@@ -220,7 +210,6 @@ export function ServiceCatalog({ priority = false }) {
           />
           <PriceList
             title="Produk perawatan"
-            className="col-span-2 border border-border bg-accent lg:bg-card"
             rows={[
               { code: 'SHOE_CLEANER', name: 'Shoe Cleaner', note: 'Botol 100 ml' },
               { code: 'SHOE_REFRESHER', name: 'Shoe Refresher', note: 'Botol 100 ml' },

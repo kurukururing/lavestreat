@@ -15,6 +15,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Logo } from '@/components/ui/logo';
+import { ArrowLink } from '@/features/public/ArrowLink';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { PUBLIC_NAV } from '@/lib/business';
 import { cn } from '@/lib/utils';
@@ -51,7 +52,7 @@ export function PublicHeader({ mobile = 'default', title }) {
     <header
       data-scrolled={scrolled}
       className={cn(
-        'sticky top-0 z-40 border-b border-border bg-card transition-shadow duration-200 data-[scrolled=true]:shadow-sm',
+        'sticky top-0 z-40 border-b border-transparent bg-card transition-[box-shadow,border-color] duration-200 data-[scrolled=true]:border-border data-[scrolled=true]:shadow-sm',
         mobile === 'none' && 'hidden lg:block',
       )}
     >
@@ -82,7 +83,7 @@ export function PublicHeader({ mobile = 'default', title }) {
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5 rounded-full bg-muted p-1">
+          <ul className="flex items-center gap-1">
             {PUBLIC_NAV.map((item) => {
               const active = isActive(item.to);
               return (
@@ -91,13 +92,17 @@ export function PublicHeader({ mobile = 'default', title }) {
                     to={item.to}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors outline-none focus-visible:focus-ring',
-                      active
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-muted-foreground hover:bg-card hover:text-foreground',
+                      'relative flex h-11 items-center rounded-full px-3.5 text-sm font-medium transition-colors outline-none focus-visible:focus-ring',
+                      active ? 'text-brand-900' : 'text-muted-foreground hover:text-brand-900',
                     )}
                   >
                     {item.label}
+                    {active && (
+                      <span
+                        className="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary"
+                        aria-hidden="true"
+                      />
+                    )}
                   </Link>
                 </li>
               );
@@ -105,15 +110,12 @@ export function PublicHeader({ mobile = 'default', title }) {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <Link to="/lacak" className={buttonVariants({ variant: 'ghost' })}>
+        <div className="hidden items-center gap-1 lg:flex">
+          <Link to="/lacak" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             <Search aria-hidden="true" />
             Lacak
           </Link>
-          <Link to="/pesan" className={buttonVariants()}>
-            <Truck aria-hidden="true" />
-            Pesan Sekarang
-          </Link>
+          <ArrowLink to="/pesan">Pesan Sekarang</ArrowLink>
         </div>
 
         {mobile === 'order' && (

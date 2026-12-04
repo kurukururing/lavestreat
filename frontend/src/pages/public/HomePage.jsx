@@ -1,31 +1,21 @@
 import { useState } from 'react';
-import {
-  BadgeCheck,
-  CircleCheck,
-  Clock,
-  Droplets,
-  MapPin,
-  Search,
-  Sparkles,
-  Tag,
-  Truck,
-} from 'lucide-react';
+import { BadgeCheck, Droplets, Search, Sparkles, Truck } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 
-import heroSrc from '@/assets/beranda/hero-sepatu.webp';
+import heroSrc from '@/assets/beranda/deep-clean.webp';
 import teknisiSrc from '@/assets/beranda/teknisi.webp';
 import { Container } from '@/components/layout/PublicLayout';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { LazyImage } from '@/components/ui/lazy-image';
-import { SectionHeading } from '@/components/ui/section-heading';
+import { SectionHeading, SectionLabel } from '@/components/ui/section-heading';
 import { StickyActionBar } from '@/components/ui/sticky-action-bar';
+import { ArrowLink } from '@/features/public/ArrowLink';
 import { BeforeAfterShowcase } from '@/features/public/BeforeAfterShowcase';
 import { HowItWorks } from '@/features/public/HowItWorks';
 import { Money } from '@/features/public/Money';
 import { OrderCta } from '@/features/public/OrderCta';
 import { ServiceCatalog } from '@/features/public/ServiceCatalog';
-import { ShippingHours } from '@/features/public/ShippingHours';
 import { useCatalog } from '@/hooks/useCatalog';
 
 const FEATURES = [
@@ -78,7 +68,7 @@ function QuickTrack() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="flex w-full flex-col gap-2.5 rounded-lg border border-border bg-card p-4 shadow-md lg:px-5 lg:py-4.5"
+      className="flex w-full flex-col gap-3 rounded-3xl border border-border bg-card p-4 shadow-md lg:border-0 lg:p-5 lg:shadow-lg"
     >
       <label htmlFor="lacak-cepat" className="text-sm font-medium text-brand-900">
         Sudah pesan? Lacak dengan ID<span className="hidden lg:inline"> pesanan</span>
@@ -114,98 +104,78 @@ function QuickTrack() {
 }
 
 function Hero() {
-  const { minPrice, shipping } = useCatalog();
+  const { minPrice } = useCatalog();
   return (
-    <section
-      aria-labelledby="hero-judul"
-      className="bg-accent lg:bg-linear-to-b lg:from-accent lg:to-background"
-    >
-      <Container className="flex flex-col gap-4.5 py-7 lg:flex-row lg:items-center lg:gap-14 lg:py-16">
-        <div className="flex min-w-0 flex-1 flex-col items-start gap-4.5 lg:gap-6">
-          <p className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-xs font-medium text-accent-foreground lg:bg-accent">
-            <MapPin className="size-3.5" aria-hidden="true" />
-            <span className="hidden lg:inline">Jasa cuci sepatu · </span>Sidoarjo & Surabaya
-          </p>
-          <h1
-            id="hero-judul"
-            className="font-heading text-display text-brand-900 lg:text-display-lg"
-          >
-            Sepatu bersih lagi, tanpa keluar rumah.
-          </h1>
-          <p className="text-base text-muted-foreground">
-            <span className="lg:hidden">
-              Pesan dari ponsel, kurir menjemput, pantau status dan foto hasilnya dengan ID pesanan.
-            </span>
-            <span className="hidden lg:inline">
+    <section aria-labelledby="hero-judul" className="relative bg-card">
+      {/* Foto penuh selebar layar (DESIGN v1.3 PG-1). Hero tidak dianimasikan (LCP). */}
+      <div className="relative isolate flex min-h-140 items-end overflow-hidden bg-inverse lg:min-h-170">
+        <img
+          src={heroSrc}
+          alt="Tangan teknisi mencuci sepatu kanvas putih di baskom berbusa"
+          fetchPriority="high"
+          className="absolute inset-0 -z-10 size-full object-cover object-[30%_50%]"
+        />
+        <span className="absolute inset-0 -z-10 hero-scrim" aria-hidden="true" />
+        <Container className="flex flex-col gap-8 pt-24 pb-8 lg:flex-row lg:items-end lg:justify-between lg:pb-14">
+          <div className="flex max-w-170 flex-col items-start gap-5">
+            <SectionLabel tone="inverse">Jasa cuci sepatu · Sidoarjo & Surabaya</SectionLabel>
+            <h1 id="hero-judul" className="text-display text-inverse-foreground lg:text-display-xl">
+              Sepatu bersih lagi,{' '}
+              <em className="accent-serif text-inverse-link">tanpa keluar rumah.</em>
+            </h1>
+            <p className="max-w-130 text-base text-inverse-muted-foreground lg:text-lg">
               Pesan dari ponsel, kurir menjemput, dan Anda bisa memantau status serta foto hasilnya
               cukup dengan ID pesanan.
-            </span>
-          </p>
-          <div className="hidden gap-3 lg:flex">
-            <Link to="/pesan" className={buttonVariants({ className: 'shadow-glow' })}>
-              <Truck aria-hidden="true" />
-              Pesan Sekarang
-            </Link>
-            <Link to="/layanan" className={buttonVariants({ variant: 'secondary' })}>
-              <Tag aria-hidden="true" />
-              Lihat tarif
-            </Link>
-          </div>
-          <QuickTrack />
-        </div>
-
-        <div className="flex flex-col gap-4.5 lg:flex-row lg:gap-3">
-          <div className="relative flex h-52.5 items-end overflow-hidden rounded-lg p-4 lg:h-109 lg:w-85 lg:rounded-xl lg:p-5">
-            <img
-              src={heroSrc}
-              alt="Sepatu kets putih biru di atas alas, dikelilingi percikan air"
-              fetchPriority="high"
-              className="absolute inset-0 size-full object-cover"
-            />
-            <span className="absolute inset-0 photo-scrim" aria-hidden="true" />
-            <p className="relative flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-xs font-medium text-brand-900">
-              <CircleCheck className="size-3.5 text-primary" aria-hidden="true" />
-              100% dikerjakan manual
             </p>
+            <div className="hidden flex-wrap gap-3 lg:flex">
+              <ArrowLink to="/pesan">Pesan Sekarang</ArrowLink>
+              <ArrowLink to="/layanan" tone="ghost">
+                Lihat tarif
+              </ArrowLink>
+            </div>
+            <dl className="mt-2 grid w-full grid-cols-3 gap-3 border-t border-inverse-foreground/20 pt-5 lg:flex lg:w-auto lg:gap-x-8">
+              {[
+                [STATS[0].value, STATS[0].label],
+                ['1–4 hari', 'estimasi pengerjaan'],
+                [<Money key="m" value={minPrice} />, 'harga mulai per pasang'],
+              ].map(([value, label]) => (
+                <div key={label} className="flex flex-col-reverse">
+                  <dt className="text-xs text-inverse-muted-foreground">{label}</dt>
+                  <dd className="text-h3 text-inverse-foreground lg:text-h2">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <ul className="grid grid-cols-2 gap-3 lg:flex lg:w-52 lg:flex-col">
-            <li className="flex h-30.5 flex-col gap-2.5 rounded-lg bg-inverse p-4 lg:h-34.25 lg:justify-between lg:gap-0 lg:p-4.5">
-              <Clock className="size-5 text-highlight lg:size-5.5" aria-hidden="true" />
-              <p className="flex flex-col">
-                <span className="font-heading text-h2 text-inverse-foreground">1–4 hari</span>
-                <span className="text-xs font-medium text-inverse-muted-foreground">
-                  estimasi pengerjaan
-                </span>
-              </p>
-            </li>
-            <li className="flex flex-col gap-2.5 rounded-lg bg-primary p-4 text-primary-foreground lg:h-34.25 lg:justify-between lg:gap-0 lg:p-4.5">
-              <Sparkles className="size-5 lg:size-5.5" aria-hidden="true" />
-              <p className="flex flex-col">
-                <span className="font-heading text-h2">
-                  <span className="hidden lg:inline">Mulai </span>
-                  <Money value={minPrice} />
-                </span>
-                <span className="text-xs font-medium">
-                  <span className="lg:hidden">harga mulai, </span>per pasang
-                </span>
-              </p>
-            </li>
-            <li className="hidden h-34.25 flex-col justify-between rounded-lg border border-border bg-card p-4.5 lg:flex">
-              <Truck className="size-5.5 text-primary" aria-hidden="true" />
-              <p className="flex flex-col">
-                <span className="font-heading text-h2 text-brand-900">Dijemput kurir</span>
-                <span className="text-xs font-medium text-muted-foreground">
-                  Sidoarjo <Money value={shipping('sidoarjo')} /> · Surabaya{' '}
-                  <Money value={shipping('surabaya')} />
-                </span>
-              </p>
-            </li>
-          </ul>
-          <div className="rounded-lg border border-border bg-card px-4 py-1.5 lg:hidden">
-            <h2 className="sr-only">Ongkir dan jam kerja</h2>
-            <ShippingHours compact />
+        </Container>
+      </div>
+      {/* Satu form saja (id unik): di ponsel di bawah foto, di ≥ lg melayang di kanan bawah hero. */}
+      <div className="lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-14">
+        <Container className="py-5 lg:flex lg:justify-end lg:py-0">
+          <div className="lg:pointer-events-auto lg:w-90">
+            <QuickTrack />
           </div>
-        </div>
+        </Container>
+      </div>
+    </section>
+  );
+}
+
+/** Strip keunggulan di bawah hero (pengganti strip logo media referensi, tanpa klaim pihak ketiga). */
+function FeatureStrip() {
+  return (
+    <section aria-label="Keunggulan singkat" className="border-y border-border bg-card">
+      <Container>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-3 py-5 lg:flex lg:justify-between lg:py-7">
+          {FEATURES.map((f) => (
+            <li
+              key={f.title}
+              className="flex items-center gap-2.5 text-sm font-medium text-brand-900 lg:text-base"
+            >
+              <f.icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+              {f.title}
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -213,33 +183,22 @@ function Hero() {
 
 function WhyUs() {
   return (
-    <section aria-labelledby="kenapa-judul" className="bg-accent py-9 lg:py-22">
-      <Container className="flex flex-col gap-4 lg:gap-10">
-        <SectionHeading
-          id="kenapa-judul"
-          eyebrow="Kenapa LAVE STREAT"
-          title="Dikerjakan tangan, bukan mesin"
-        />
-        <div className="flex flex-col gap-4 lg:flex-row">
-          <div
-            data-reveal
-            className="hidden h-115 w-72 shrink-0 flex-col justify-between rounded-xl bg-inverse p-7 lg:flex"
-          >
-            <p className="text-sm font-medium text-inverse-muted-foreground">
-              Angka kami sejauh ini
-            </p>
-            {STATS.map((s) => (
-              <p key={s.label} className="flex flex-col">
-                <span className="font-heading text-display-lg text-inverse-foreground">
-                  {s.value}
-                </span>
-                <span className="text-sm text-inverse-muted-foreground">{s.label}</span>
-              </p>
-            ))}
-          </div>
+    <section aria-labelledby="kenapa-judul" className="bg-background py-14 lg:py-28">
+      <Container className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="flex flex-col gap-8">
+          <SectionHeading
+            id="kenapa-judul"
+            eyebrow="Kenapa LAVE STREAT"
+            title={
+              <>
+                Dikerjakan tangan, <em className="accent-serif text-brand-700">bukan mesin</em>
+              </>
+            }
+            description="Setiap pasang dicuci manual oleh teknisi kami dengan cairan yang cocok untuk bahannya."
+          />
           <figure
             data-reveal
-            className="relative flex h-60 items-end overflow-hidden rounded-lg p-4 lg:h-115 lg:w-95 lg:shrink-0 lg:rounded-xl lg:p-5"
+            className="relative flex h-80 items-end overflow-hidden rounded-3xl p-5 lg:h-110"
           >
             <LazyImage
               src={teknisiSrc}
@@ -247,40 +206,37 @@ function WhyUs() {
               className="absolute inset-0 size-full object-cover"
             />
             <span className="absolute inset-0 photo-scrim" aria-hidden="true" />
-            <figcaption className="relative hidden text-sm font-medium text-inverse-foreground lg:block">
-              Teknisi workshop Lave Streat
+            <figcaption className="relative flex w-full items-end justify-between gap-4 text-inverse-foreground">
+              <span className="text-sm font-medium">Teknisi workshop Lave Streat</span>
+              <span className="flex gap-4">
+                {STATS.slice(1).map((s) => (
+                  <span key={s.label} className="flex flex-col text-right">
+                    <span className="text-h2">{s.value}</span>
+                    <span className="text-xs text-inverse-muted-foreground">{s.short}</span>
+                  </span>
+                ))}
+              </span>
             </figcaption>
-            <ul className="relative flex w-full gap-2 lg:hidden">
-              {STATS.map((s) => (
-                <li
-                  key={s.label}
-                  className="flex min-w-0 flex-1 flex-col rounded-md bg-card px-2.5 py-2"
-                >
-                  <span className="font-heading text-h2 text-brand-900">{s.value}</span>
-                  <span className="text-xs font-medium text-muted-foreground">{s.short}</span>
-                </li>
-              ))}
-            </ul>
           </figure>
-          <ul className="grid flex-1 grid-cols-2 gap-3 lg:gap-4">
-            {FEATURES.map((f) => (
-              <li
-                key={f.title}
-                data-reveal
-                className="flex flex-col gap-2.5 rounded-lg bg-background p-3.5 lg:h-55.5 lg:p-5"
-              >
-                <span className="flex size-9 items-center justify-center rounded-md bg-card text-primary lg:size-11">
-                  <f.icon className="size-4.5 lg:size-5.5" aria-hidden="true" />
-                </span>
-                <span className="hidden flex-1 lg:block" aria-hidden="true" />
-                <h3 className="font-sans text-sm font-medium text-brand-900 lg:font-heading lg:text-h3">
-                  {f.title}
-                </h3>
-                <p className="hidden text-sm text-muted-foreground lg:block">{f.text}</p>
-              </li>
-            ))}
-          </ul>
         </div>
+        <ol className="flex flex-col self-center">
+          {FEATURES.map((f, i) => (
+            <li
+              key={f.title}
+              data-reveal
+              className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 border-b border-border py-6 first:pt-0 last:border-b-0 sm:grid-cols-[auto_minmax(0,14rem)_1fr] lg:py-8"
+            >
+              <span className="row-span-2 flex size-12 items-center justify-center rounded-full bg-card text-primary shadow-xs sm:row-span-1">
+                <f.icon className="size-5.5" aria-hidden="true" />
+              </span>
+              <h3 className="self-center text-h3 text-brand-900 lg:text-h2">
+                <span className="sr-only">{i + 1}. </span>
+                {f.title}
+              </h3>
+              <p className="self-center text-sm text-muted-foreground lg:text-base">{f.text}</p>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   );
@@ -291,10 +247,11 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <HowItWorks />
+      <FeatureStrip />
       <ServiceCatalog />
-      <BeforeAfterShowcase />
       <WhyUs />
+      <HowItWorks />
+      <BeforeAfterShowcase />
       <OrderCta />
       <StickyActionBar className="flex-row">
         <Link to="/lacak" className={buttonVariants({ variant: 'secondary', className: 'w-29' })}>

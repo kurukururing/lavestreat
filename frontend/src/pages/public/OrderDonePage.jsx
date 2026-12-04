@@ -34,7 +34,7 @@ export function OrderDonePage() {
     <Container className="grid items-start gap-6 pt-8 pb-16 lg:grid-cols-[1fr_440px] lg:gap-8 lg:pt-12 lg:pb-24">
       <section
         aria-labelledby="judul-terkirim"
-        className="flex flex-col items-center gap-4 rounded-xl border border-border bg-brand-50 px-4 py-10 text-center sm:px-4 lg:py-12"
+        className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-brand-50 px-4 py-10 text-center sm:px-4 lg:py-12"
       >
         <span className="flex size-16 items-center justify-center rounded-full bg-success-bg text-success">
           <CircleCheck className="size-8" aria-hidden="true" />
@@ -46,11 +46,9 @@ export function OrderDonePage() {
           Pemilik akan memeriksa dan mengonfirmasi pesanan Anda.
         </p>
 
-        <div className="mt-2 w-full rounded-lg bg-card text-left shadow-md">
+        <div className="mt-2 w-full rounded-2xl bg-card text-left shadow-md">
           <div className="flex flex-col items-center gap-3 px-4 pt-5 pb-6">
-            <p className="text-xs font-medium tracking-[0.06em] text-muted-foreground uppercase">
-              ID pesanan
-            </p>
+            <p className="text-sm font-medium text-muted-foreground">ID pesanan</p>
             <p className="font-heading text-[2rem] leading-10 font-bold tracking-tight break-all text-brand-900">
               {order.code}
             </p>
@@ -75,7 +73,7 @@ export function OrderDonePage() {
       <div className="flex flex-col gap-3">
         <section
           aria-labelledby="judul-ringkasan"
-          className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4"
+          className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-4"
         >
           <h2 id="judul-ringkasan" className="font-heading text-h3 text-brand-900">
             Ringkasan

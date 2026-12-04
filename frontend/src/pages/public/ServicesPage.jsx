@@ -1,5 +1,6 @@
 import { BadgeCheck, CircleCheck, Clock, Droplets, Package, Sparkles } from 'lucide-react';
 
+import heroSrc from '@/assets/beranda/white-clean.webp';
 import { IconCard, InfoSection, PageHero } from '@/features/public/InfoPage';
 import { Money } from '@/features/public/Money';
 import { OrderCta } from '@/features/public/OrderCta';
@@ -47,11 +48,19 @@ export function ServicesPage() {
     <>
       <PageHero
         label="Layanan & tarif"
-        title="Perawatan untuk setiap jenis sepatu"
+        title={
+          <>
+            Perawatan untuk <em className="accent-serif">setiap jenis sepatu</em>
+          </>
+        }
+        image={{
+          src: heroSrc,
+          alt: 'Sepatu kanvas putih di atas handuk di meja kayu dekat jendela',
+        }}
         description="Semua harga per pasang. Ongkir dihitung sekali per pesanan; antar sendiri ke outlet tanpa ongkir."
         facts={[
-          { value: <Money value={minPrice} />, label: 'harga mulai per pasang', tone: 'inverse' },
-          { value: '1–4 hari', label: 'estimasi pengerjaan', tone: 'primary' },
+          { value: <Money value={minPrice} />, label: 'harga mulai per pasang' },
+          { value: '1–4 hari', label: 'estimasi pengerjaan' },
           {
             value:
               serviceCount === undefined ? (
@@ -60,16 +69,15 @@ export function ServicesPage() {
                 `${serviceCount ?? '—'} layanan`
               ),
             label: 'plus add-on dan produk',
-            tone: 'card',
           },
         ]}
       />
-      <ServiceCatalog priority />
+      <ServiceCatalog />
       <InfoSection
         id="panduan-judul"
         eyebrow="Panduan"
         title="Bingung memilih? Mulai dari kondisi sepatu"
-        className="bg-accent"
+        className="bg-background"
       >
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {GUIDE.map((g) => (

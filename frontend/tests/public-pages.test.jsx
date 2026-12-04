@@ -55,6 +55,13 @@ describe('Beranda (PG-1)', () => {
     expect(router.state.location.state).toEqual({ service: 'WHITE' });
   });
 
+  test('baris "Perawatan lain" membawa kode layanan ke form', () => {
+    const router = renderHome();
+    fireEvent.click(screen.getByRole('link', { name: 'Pesan Easy Clean' }));
+    expect(router.state.location.pathname).toBe('/pesan');
+    expect(router.state.location.state).toEqual({ service: 'EASY' });
+  });
+
   test('memilih sepatu lain mengganti foto pembanding', () => {
     renderHome();
     fireEvent.click(screen.getAllByRole('button', { name: /Koi Putih Pink/ })[0]);

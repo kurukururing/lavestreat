@@ -47,7 +47,7 @@ export function PrivacyPage() {
             Aplikasi ini adalah prototype tugas Asah 2026 yang memakai data contoh. Jangan
             memasukkan data pribadi asli.
           </Alert>
-          <div className="hidden flex-col gap-1 rounded-lg bg-accent p-4 text-sm lg:flex">
+          <div className="hidden flex-col gap-1 rounded-3xl bg-accent p-4 text-sm lg:flex">
             <p className="font-medium text-brand-900">Ingin data Anda dihapus?</p>
             <p className="text-muted-foreground">
               Hubungi LAVE STREAT lewat WhatsApp dan sebutkan ID pesanan Anda.
@@ -58,7 +58,7 @@ export function PrivacyPage() {
           {SECTIONS.map(({ icon: Icon, title, text }) => (
             <section
               key={title}
-              className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 lg:p-5"
+              className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-4 lg:p-5"
             >
               <h2 className="flex items-center gap-3 font-heading text-h3 text-brand-900">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">

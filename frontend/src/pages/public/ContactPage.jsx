@@ -1,5 +1,6 @@
 import { AtSign, Clock, Mail, MapPin, MessageCircle, Store, Truck } from 'lucide-react';
 
+import heroSrc from '@/assets/login-hero.webp';
 import { buttonVariants } from '@/components/ui/button';
 import { IconCard, InfoSection, PageHero } from '@/features/public/InfoPage';
 import { CatalogError, ShippingFee } from '@/features/public/Money';
@@ -34,18 +35,26 @@ export function ContactPage() {
     <>
       <PageHero
         label="Kontak"
-        title="Hubungi LAVE STREAT"
+        title={
+          <>
+            Hubungi <em className="accent-serif">LAVE STREAT</em>
+          </>
+        }
+        image={{
+          src: heroSrc,
+          alt: 'Sepatu biru putih di meja kayu workshop, dikelilingi sikat dan sabun sepatu',
+        }}
         description="Pertanyaan, perubahan, atau pembatalan pesanan dilayani lewat WhatsApp pada jam kerja."
         facts={[
-          { value: '09:00–18:00', label: 'setiap hari, WIB', tone: 'inverse' },
-          { value: '2 kota', label: 'Sidoarjo & Surabaya', tone: 'primary' },
+          { value: '09:00–18:00', label: 'setiap hari, WIB' },
+          { value: '2 kota', label: 'Sidoarjo & Surabaya' },
         ]}
       />
       <InfoSection
         id="saluran-judul"
         eyebrow="Saluran"
         title="Pilih cara menghubungi kami"
-        className="bg-accent"
+        className="bg-background"
       >
         <ul className="grid gap-3 lg:grid-cols-3 lg:gap-6">
           <IconCard
@@ -89,11 +98,11 @@ export function ContactPage() {
         <CatalogError />
         <ul
           data-reveal
-          className="grid gap-5 rounded-lg border border-border bg-card p-4 shadow-sm lg:grid-cols-2 lg:gap-x-12 lg:p-6"
+          className="grid gap-6 rounded-3xl bg-background p-5 lg:grid-cols-2 lg:gap-x-12 lg:p-8"
         >
           {LOCATION.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex gap-3.5">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent text-primary">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card text-accent-foreground">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <p className="flex min-w-0 flex-col gap-0.5 text-sm">

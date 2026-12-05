@@ -30,7 +30,7 @@ export function useCatalog() {
   // Halaman baru setelah galat ikut mencoba lagi; `load` menolak permintaan ganda.
   useEffect(load, []);
 
-  const items = data?.items ?? [];
+  const items = data?.data?.items ?? [];
   const services = items.filter((i) => i.type === 'service');
   const ready = (value) => (data ? value : error ? null : undefined);
   const price = (code) => ready(items.find((i) => i.code === code)?.price_idr ?? null);
@@ -48,6 +48,6 @@ export function useCatalog() {
     minPrice: ready(Math.min(...services.map((i) => i.price_idr))),
     serviceCount: ready(services.length),
     /** Ongkir per area (BR-03), contoh `shipping('sidoarjo')`. */
-    shipping: (area) => ready(data?.shipping[area] ?? null),
+    shipping: (area) => ready(data?.data?.shipping?.[area] ?? null),
   };
 }

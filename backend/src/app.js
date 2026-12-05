@@ -6,7 +6,7 @@ import { AppError } from './lib/errors.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { spaFallback } from './middleware/spaFallback.js';
 import authRouter from './modules/auth/auth.router.js';
-import invoiceRouter from './modules/invoice/invoice.router.js';
+import catalogRouter from './modules/catalog/catalog.router.js';
 
 /**
  * @param {{ distDir: string, trustProxyHops: number }} options
@@ -26,7 +26,7 @@ export function createApp({ distDir, trustProxyHops }) {
 
   // Rute /api/* didaftarkan di sini oleh modul fitur.
   app.use('/api/admin/auth', authRouter);
-  app.use('/api/public/orders', invoiceRouter);
+  app.use('/api/public', catalogRouter);
 
   app.use('/api', (req, res, next) =>
     next(new AppError(404, 'NOT_FOUND', 'Data yang diminta tidak ditemukan.')),

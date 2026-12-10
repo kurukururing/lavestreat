@@ -400,6 +400,7 @@ Salin `.env.example` ke `backend/.env` (back-end + skrip) dan ke `ai-service/.en
 | --- | --- | --- |
 | `PORT` | `8000` | Port FastAPI |
 | `AI_INTERNAL_KEY` | _sama dengan back-end_ | Memverifikasi panggilan dari back-end |
+| `ML_ESTIMATOR_URL` | _URL `/predict` tim Gen AI_ | Model estimasi durasi. Kosong atau mati: Express memakai baseline |
 | `GEMINI_API_KEY` | _API key_ | Kunci Google Gemini |
 | `GEMINI_MODEL` | _nama model_ | Model Gemini yang dipakai |
 | `DOCS_ENABLED` | `false` | `true` untuk mengaktifkan `/docs` (Swagger) |

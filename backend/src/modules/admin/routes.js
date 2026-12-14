@@ -289,9 +289,13 @@ export function adminRouter(limiters) {
   router.post('/orders/:id/aftercare', async (req, res) => {
     res.status(201).json(await createAftercareDraft(req.params.id));
   });
-  router.patch('/aftercare/:draftId', validate({ body: aftercarePatchSchema }), async (req, res) => {
-    res.json(await markAftercareCopied(req.params.draftId, req.valid.body));
-  });
+  router.patch(
+    '/aftercare/:draftId',
+    validate({ body: aftercarePatchSchema }),
+    async (req, res) => {
+      res.json(await markAftercareCopied(req.params.draftId, req.valid.body));
+    },
+  );
 
   // ADM-21
   router.get('/dashboard', validate({ query: dashboardQuery }), async (req, res) => {

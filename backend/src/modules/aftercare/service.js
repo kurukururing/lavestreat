@@ -39,9 +39,7 @@ export async function createAftercareDraft(orderId) {
 
   const primary = selectPrimaryService(order.items);
   const firstName = order.customer_name_snapshot.trim().split(/\s+/)[0] || 'Pelanggan';
-  const addonNames = order.items
-    .filter((i) => i.item_type === 'addon')
-    .map((i) => i.name_snapshot);
+  const addonNames = order.items.filter((i) => i.item_type === 'addon').map((i) => i.name_snapshot);
 
   const apiRes = await postAi(
     '/aftercare',
@@ -57,12 +55,7 @@ export async function createAftercareDraft(orderId) {
     aftercareApiSchema,
   );
   if (!apiRes) {
-    throw new AppError(
-      503,
-      'AI_UNAVAILABLE',
-      'Layanan AI tidak tersedia. Coba lagi nanti.',
-      [],
-    );
+    throw new AppError(503, 'AI_UNAVAILABLE', 'Layanan AI tidak tersedia. Coba lagi nanti.', []);
   }
 
   const draft = await prisma.aftercareMessage.create({

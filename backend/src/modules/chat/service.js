@@ -78,7 +78,9 @@ function mapItems(data, text) {
   }
 
   const ambiguous = Boolean(
-    data.primary_catalog_code && !primary && ['REPAINT', 'REGLUE'].includes(data.primary_catalog_code),
+    data.primary_catalog_code &&
+    !primary &&
+    ['REPAINT', 'REGLUE'].includes(data.primary_catalog_code),
   );
   return { items, ambiguous };
 }

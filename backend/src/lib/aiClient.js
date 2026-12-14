@@ -62,7 +62,10 @@ export async function postAi(pathname, payload, schema) {
     return schema.parse(await res.json());
   } catch (err) {
     logger.warn(
-      { endpoint: pathname, reason: err?.name === 'TimeoutError' ? 'timeout' : String(err?.message) },
+      {
+        endpoint: pathname,
+        reason: err?.name === 'TimeoutError' ? 'timeout' : String(err?.message),
+      },
       'layanan AI gagal',
     );
     return null;

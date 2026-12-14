@@ -194,7 +194,13 @@ describe('estimasi AI (ADM-10, ADM-11, AUDIT D-04)', () => {
     return fetchMock;
   };
   const aiOk = (days) => async () =>
-    Response.json({ estimated_days: days, model: 'gb_v1', train_baseline_days: 2.5 });
+    Response.json({
+      model_name: 'Linear Regression',
+      raw_estimated_days: days,
+      ai_estimate_days: days,
+      estimated_days: days,
+      estimate_source: 'ai',
+    });
 
   test('ADM-10: simpan nilai mentah, kembalikan saran berbatas dan updated_at baru', async () => {
     const fetchMock = stubAi(aiOk(4));
@@ -204,7 +210,7 @@ describe('estimasi AI (ADM-10, ADM-11, AUDIT D-04)', () => {
     expect(res.body).toEqual({
       ai_estimate_days: 4,
       suggested_days: 1,
-      model: 'gb_v1',
+      model: 'Linear Regression',
       updated_at: expect.any(String),
     });
     expect(res.body.updated_at).not.toBe(order.updated_at.toISOString());
@@ -212,15 +218,19 @@ describe('estimasi AI (ADM-10, ADM-11, AUDIT D-04)', () => {
     expect(saved).toMatchObject({ ai_estimate_days: 4, estimated_days: null });
 
     const [url, init] = fetchMock.mock.calls[0];
-    expect(String(url)).toBe('http://ai.test/predict/duration');
+    expect(String(url)).toBe('http://ai.test/predict');
     expect(init.headers['X-Internal-Key']).toBe('test-internal-key');
     const sent = JSON.parse(init.body);
     expect(sent).toEqual({
-      services: ['EXPRESS'],
-      addons: [],
+      primary_catalog_code: 'EXPRESS',
+      est_days_hint: 1,
+      total_pairs: 2,
+      addon_count: 0,
       fulfillment: 'pickup',
-      order_date: order.scheduled_date.toISOString().slice(0, 10),
-      pairs: 2,
+      shoe_material: 'canvas',
+      dirt_level: 'sedang',
+      active_queue_count: 0,
+      order_timestamp: order.scheduled_date.toISOString().slice(0, 10),
     });
     // SEC-09: tidak ada data pribadi di fitur.
     expect(init.body).not.toMatch(/Budi|0812|\+62|Contoh/);
@@ -292,7 +302,11 @@ describe('estimasi AI (ADM-10, ADM-11, AUDIT D-04)', () => {
       fulfillment: 'dropoff',
       scheduled_date: '2026-12-10',
     });
-    expect(ok.body).toEqual({ ai_estimate_days: 5, suggested_days: 2, model: 'gb_v1' });
+    expect(ok.body).toEqual({
+      ai_estimate_days: 5,
+      suggested_days: 2,
+      model: 'Linear Regression',
+    });
     expect(await prisma.order.count()).toBe(0);
     // Metode dan tanggal belum diisi di form: tetap dihitung (default antar sendiri, hari ini WIB).
     const partial = await api
@@ -312,6 +326,111 @@ describe('estimasi AI (ADM-10, ADM-11, AUDIT D-04)', () => {
       field: 'items',
       message: 'Pilih minimal satu layanan atau produk',
     });
+  });
+});
+
+describe('ekstraksi chat WhatsApp & aftercare (ADM-16, ADM-17, ADM-18)', () => {
+  const stubAi = (impl) => {
+    const fetchMock = vi.fn(impl);
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  };
+
+  test('ADM-18: parse-chat memetakan respons /extract-chat dan menandai field belum pasti', async () => {
+    const fetchMock = stubAi(async () =>
+      Response.json({
+        prompt_mode: 'few_shot',
+        model: 'gemini-3.5-flash-lite',
+        latency_sec: 0.8,
+        data: {
+          customer_name: 'Budi',
+          phone_number: '081234567890',
+          shoe_item: '2 pasang sepatu suede',
+          shoe_material: 'suede',
+          primary_catalog_code: 'DEEP',
+          addon_names: ['Unyellowing Treat'],
+          delivery_method: 'pickup',
+          target_date: null,
+          extra_notes: 'Dijemput di Sidoarjo pagi',
+        },
+      }),
+    );
+
+    const res = await api.post('/api/admin/orders/parse-chat').send({
+      text: 'Halo kak, mau cuci 2 pasang suede plus unyellowing, jemput Sidoarjo pagi atas nama Budi 081234567890',
+    });
+    expect(res.status).toBe(200);
+    expect(String(fetchMock.mock.calls[0][0])).toBe('http://ai.test/extract-chat');
+    expect(res.body).toEqual({
+      fields: {
+        customer: { name: 'Budi', phone: '+6281234567890' },
+        items: [
+          { catalog_code: 'SUEDE', qty: 2 },
+          { catalog_code: 'UNYELLOWING', qty: 2 },
+        ],
+        fulfillment: 'pickup',
+        area: 'sidoarjo',
+        scheduled_date: null,
+        scheduled_slot: 'morning',
+        customer_notes: 'Dijemput di Sidoarjo pagi · Bahan: suede',
+      },
+      uncertain_fields: ['scheduled_date'],
+      confidence: {},
+      ambiguous: false,
+    });
+  });
+
+  test('ADM-18: teks kosong 422, API AI gagal 503', async () => {
+    expect((await api.post('/api/admin/orders/parse-chat').send({ text: '   ' })).status).toBe(422);
+    stubAi(async () => new Response('down', { status: 502 }));
+    const fail = await api.post('/api/admin/orders/parse-chat').send({ text: 'Cuci sepatu' });
+    expect(fail.status).toBe(503);
+    expect(fail.body.error.code).toBe('AI_UNAVAILABLE');
+  });
+
+  test('ADM-16 & ADM-17: buat draf aftercare (nama depan saja), batas 5 draf, dan tandai disalin', async () => {
+    const order = await newOrder();
+    // Belum Selesai ditolak 422
+    expect((await api.post(`/api/admin/orders/${order.id}/aftercare`)).status).toBe(422);
+
+    await setStatus(order, 'done');
+    const fetchMock = stubAi(async () =>
+      Response.json({
+        order_code: order.code,
+        message: 'Halo Budi, sepatu Anda sudah bersih!',
+        source: 'genai',
+      }),
+    );
+
+    const created = await api.post(`/api/admin/orders/${order.id}/aftercare`);
+    expect(created.status).toBe(201);
+    expect(created.body).toMatchObject({
+      order_id: order.id,
+      content: 'Halo Budi, sepatu Anda sudah bersih!',
+      model_name: 'genai',
+      copied_at: null,
+    });
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(String(url)).toBe('http://ai.test/aftercare');
+    const sent = JSON.parse(init.body);
+    expect(sent.customer_name).toBe('Budi');
+    expect(sent.order_code).toBe(order.code);
+    expect(sent.addon_names).toEqual(['Unyellowing Treat']);
+
+    const patched = await api
+      .patch(`/api/admin/aftercare/${created.body.id}`)
+      .send({ copied: true, content: 'Halo Budi, pesan diedit!' });
+    expect(patched.status).toBe(200);
+    expect(patched.body.content).toBe('Halo Budi, pesan diedit!');
+    expect(patched.body.copied_at).toEqual(expect.any(String));
+
+    // Buat 4 draf lagi hingga batas 5, lalu ke-6 ditolak 422
+    for (let i = 0; i < 4; i++) {
+      expect((await api.post(`/api/admin/orders/${order.id}/aftercare`)).status).toBe(201);
+    }
+    const over = await api.post(`/api/admin/orders/${order.id}/aftercare`);
+    expect(over.status).toBe(422);
+    expect(over.body.error.details[0].field).toBe('aftercare');
   });
 });
 

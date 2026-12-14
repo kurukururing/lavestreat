@@ -19,7 +19,9 @@ import { jakartaDate } from '../../lib/time.js';
 import { validate } from '../../middleware/validate.js';
 import { originCheck, requireAdmin } from '../auth/middleware.js';
 import { login } from '../auth/service.js';
+import { createAftercareDraft, markAftercareCopied } from '../aftercare/service.js';
 import { loadCatalog } from '../catalog/service.js';
+import { parseChatOrder } from '../chat/service.js';
 import { getCustomer, listCustomers } from '../customers/service.js';
 import { getDashboard } from '../dashboard/service.js';
 import { estimateItems, estimateOrder } from '../estimate/service.js';
@@ -114,6 +116,24 @@ const previewSchema = z.object({
   scheduled_date: fulfillmentFields.scheduled_date.optional(),
 });
 
+const parseChatSchema = z.object({
+  text: z
+    .string({ error: 'Teks chat 1 sampai 2000 karakter.' })
+    .trim()
+    .min(1, 'Teks chat 1 sampai 2000 karakter.')
+    .max(2000, 'Teks chat 1 sampai 2000 karakter.'),
+});
+
+const aftercarePatchSchema = z.object({
+  copied: z.literal(true, { error: 'Nilai copied harus true.' }),
+  content: z
+    .string()
+    .trim()
+    .min(1, 'Isi draf 1 sampai 1000 karakter.')
+    .max(1000, 'Isi draf 1 sampai 1000 karakter.')
+    .optional(),
+});
+
 const dashboardQuery = z
   .object({
     from: z.iso.date({ error: 'Tanggal awal tidak valid.' }),
@@ -187,6 +207,11 @@ export function adminRouter(limiters) {
     );
   });
 
+  // ADM-18: ekstraksi chat WhatsApp ke form pesanan, tidak menyimpan apa pun.
+  router.post('/orders/parse-chat', validate({ body: parseChatSchema }), async (req, res) => {
+    res.json(await parseChatOrder(req.valid.body.text));
+  });
+
   // ADM-04
   router.get('/orders', validate({ query: listQuery }), async (req, res) => {
     const { page, page_size } = req.valid.query;
@@ -258,6 +283,14 @@ export function adminRouter(limiters) {
     });
     if (warnings.length) res.set('X-Invoice-Warning', warnings.join(','));
     res.send(pdf);
+  });
+
+  // ADM-16, ADM-17: draf pesan after-care
+  router.post('/orders/:id/aftercare', async (req, res) => {
+    res.status(201).json(await createAftercareDraft(req.params.id));
+  });
+  router.patch('/aftercare/:draftId', validate({ body: aftercarePatchSchema }), async (req, res) => {
+    res.json(await markAftercareCopied(req.params.draftId, req.valid.body));
   });
 
   // ADM-21

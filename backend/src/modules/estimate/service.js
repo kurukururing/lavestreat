@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ESTIMATE_MAX_DAYS, ESTIMATE_MIN_DAYS } from '../../config/constants.js';
-import { env } from '../../config/env.js';
+import { postAi, selectPrimaryService } from '../../lib/aiClient.js';
 import { AppError, fieldError, invalidTransition, notFound } from '../../lib/errors.js';
 import { logger } from '../../lib/logger.js';
 import { fromDbDate } from '../../lib/time.js';
@@ -23,51 +23,48 @@ export function applyCaps(rawDays, codes) {
 }
 
 /**
- * Fitur PRD 13.4 dari item pesanan (layanan, add-on, metode, tanggal, jumlah pasang).
- * @param {{ items: {catalog_code: string, item_type: string, qty: number}[],
- *   fulfillment: string, date: string }} input
+ * Bangun payload `POST /predict` untuk API Vercel dari item pesanan (tanpa PII, SEC-09).
+ * @param {{ items: {catalog_code: string, item_type: string, qty: number, est_days_hint?: number | null}[],
+ *   fulfillment: string, date: string, activeQueueCount?: number }} input
  */
-export function buildFeatures({ items, fulfillment, date }) {
+export function buildFeatures({ items, fulfillment, date, activeQueueCount = 0 }) {
   const services = items.filter((i) => i.item_type === 'service');
+  const addons = items.filter((i) => i.item_type === 'addon');
+  const primary = selectPrimaryService(items);
+  const totalPairs = services.reduce((sum, i) => sum + i.qty, 0);
   return {
-    services: services.map((i) => i.catalog_code),
-    addons: items.filter((i) => i.item_type === 'addon').map((i) => i.catalog_code),
+    primary_catalog_code: primary.code,
+    est_days_hint: clampDays(primary.hint),
+    total_pairs: Math.min(Math.max(totalPairs, 1), 30),
+    addon_count: Math.min(addons.length, 10),
     fulfillment,
-    order_date: date,
-    pairs: services.reduce((sum, i) => sum + i.qty, 0),
+    shoe_material: primary.material,
+    dirt_level: 'sedang',
+    active_queue_count: Math.min(Math.max(activeQueueCount, 0), 200),
+    order_timestamp: date ?? null,
   };
 }
 
 const aiResponse = z.object({
+  model_name: z.string().min(1).max(100),
+  ai_estimate_days: z.number().optional(),
   estimated_days: z.number(),
-  model: z.string().min(1).max(100),
 });
 
 /**
- * POST /predict/duration dengan X-Internal-Key dan batas waktu AI_TIMEOUT_MS (AC-04.4).
+ * POST /predict ke API Vercel dengan batas waktu AI_TIMEOUT_MS (AC-04.4).
  * Gagal, timeout, atau nilai di luar 1–14 mengembalikan null.
  * @returns {Promise<{ days: number, model: string } | null>}
  */
 export async function predictDuration(features) {
-  try {
-    const res = await fetch(new URL('/predict/duration', env.AI_SERVICE_URL), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Internal-Key': env.AI_INTERNAL_KEY },
-      body: JSON.stringify(features),
-      signal: AbortSignal.timeout(env.AI_TIMEOUT_MS),
-    });
-    if (!res.ok) throw new Error(`status ${res.status}`);
-    const body = aiResponse.parse(await res.json());
-    const days = Math.round(body.estimated_days);
-    if (days < ESTIMATE_MIN_DAYS || days > ESTIMATE_MAX_DAYS) throw new Error('di luar rentang');
-    return { days, model: body.model };
-  } catch (err) {
-    logger.warn(
-      { reason: err?.name === 'TimeoutError' ? 'timeout' : String(err?.message) },
-      'layanan AI gagal',
-    );
+  const body = await postAi('/predict', features, aiResponse);
+  if (!body) return null;
+  const days = Math.round(body.ai_estimate_days ?? body.estimated_days);
+  if (days < ESTIMATE_MIN_DAYS || days > ESTIMATE_MAX_DAYS) {
+    logger.warn({ endpoint: '/predict', reason: 'di luar rentang' }, 'layanan AI gagal');
     return null;
   }
+  return { days, model: body.model_name };
 }
 
 /**
@@ -117,9 +114,13 @@ export function aiUnavailable(baseline) {
  * @returns {Promise<{ ai_estimate_days: number, suggested_days: number, model: string }>}
  */
 export async function estimateItems({ items, fulfillment, date }) {
-  const features = buildFeatures({ items, fulfillment, date });
+  const serviceCodes = items.filter((i) => i.item_type === 'service').map((i) => i.catalog_code);
+  const activeQueueCount = await prisma.order.count({
+    where: { status: { in: ['received', 'processing'] } },
+  });
+  const features = buildFeatures({ items, fulfillment, date, activeQueueCount });
   const result = await predictDuration(features);
-  if (!result) throw aiUnavailable(await baselineDays(features.services));
+  if (!result) throw aiUnavailable(await baselineDays(serviceCodes));
   return {
     ai_estimate_days: result.days,
     suggested_days: applyCaps(

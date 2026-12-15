@@ -91,7 +91,8 @@ export function CustomerDetailPage() {
             <p className="text-sm text-muted-foreground">Belum ada pesanan.</p>
           ) : (
             <>
-              <table className="hidden w-full text-sm md:table">
+              {/* Kolom kanan di 1024–1279 px hanya ±380 px: tabel 4 kolom terpotong, jadi pakai daftar. */}
+              <table className="hidden w-full text-sm md:table lg:max-xl:hidden">
                 <thead>
                   <tr className="h-10 bg-accent text-left text-xs font-medium tracking-[0.06em] text-brand-900 uppercase">
                     <th scope="col" className="rounded-l-md px-3 font-medium">
@@ -114,7 +115,7 @@ export function CustomerDetailPage() {
                       <td className="px-3">
                         <Link
                           to={`/admin/pesanan/${o.id}`}
-                          className="rounded-sm font-medium text-accent-foreground outline-none hover:underline focus-visible:focus-ring"
+                          className="inline-flex min-h-11 items-center rounded-sm font-medium text-accent-foreground outline-none hover:underline focus-visible:focus-ring"
                         >
                           {o.code}
                         </Link>
@@ -128,7 +129,7 @@ export function CustomerDetailPage() {
                   ))}
                 </tbody>
               </table>
-              <ul className="flex flex-col divide-y divide-border md:hidden">
+              <ul className="flex flex-col divide-y divide-border md:hidden lg:max-xl:flex">
                 {orders.map((o) => (
                   <li key={o.id}>
                     <Link

@@ -27,11 +27,7 @@ export const byCode = Object.fromEntries(CATALOG.map((c) => [c.code, c]));
 export { MAX_ADVANCE_DAYS };
 /** Kunci sesi hasil pesanan publik, agar ID di halaman konfirmasi tidak hilang saat dimuat ulang. */
 export const LAST_ORDER_KEY = 'lavestreat:last-order';
-export const AREAS = [
-  { value: 'sidoarjo', label: 'Sidoarjo' },
-  { value: 'surabaya', label: 'Surabaya' },
-];
-export const AREA_LABELS = Object.fromEntries(AREAS.map((a) => [a.value, a.label]));
+export { AREAS, AREA_LABELS } from '@lavestreat/shared';
 
 export const catalogName = (code) => byCode[code]?.name ?? code;
 

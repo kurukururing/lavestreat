@@ -1,5 +1,6 @@
 import sharp from 'sharp';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+import { hasMultipleOrders } from '../src/modules/chat/service.js';
 import { applyCaps } from '../src/modules/estimate/service.js';
 import { fakeJpeg, jpegWithGps, pngImage } from './helpers/images.js';
 import {
@@ -194,13 +195,7 @@ describe('estimasi AI (ADM-10, ADM-11, AUDIT D-04)', () => {
     return fetchMock;
   };
   const aiOk = (days) => async () =>
-    Response.json({
-      model_name: 'Linear Regression',
-      raw_estimated_days: days,
-      ai_estimate_days: days,
-      estimated_days: days,
-      estimate_source: 'ai',
-    });
+    Response.json({ estimated_days: days, model: 'Linear Regression', train_baseline_days: null });
 
   test('ADM-10: simpan nilai mentah, kembalikan saran berbatas dan updated_at baru', async () => {
     const fetchMock = stubAi(aiOk(4));
@@ -218,19 +213,15 @@ describe('estimasi AI (ADM-10, ADM-11, AUDIT D-04)', () => {
     expect(saved).toMatchObject({ ai_estimate_days: 4, estimated_days: null });
 
     const [url, init] = fetchMock.mock.calls[0];
-    expect(String(url)).toBe('http://ai.test/predict');
+    expect(String(url)).toBe('http://ai.test/predict/duration');
     expect(init.headers['X-Internal-Key']).toBe('test-internal-key');
     const sent = JSON.parse(init.body);
     expect(sent).toEqual({
-      primary_catalog_code: 'EXPRESS',
-      est_days_hint: 1,
-      total_pairs: 2,
-      addon_count: 0,
+      services: ['EXPRESS'],
+      addons: [],
       fulfillment: 'pickup',
-      shoe_material: 'canvas',
-      dirt_level: 'sedang',
-      active_queue_count: 0,
-      order_timestamp: order.scheduled_date.toISOString().slice(0, 10),
+      order_date: order.scheduled_date.toISOString().slice(0, 10),
+      pairs: 2,
     });
     // SEC-09: tidak ada data pribadi di fitur.
     expect(init.body).not.toMatch(/Budi|0812|\+62|Contoh/);
@@ -336,31 +327,29 @@ describe('ekstraksi chat WhatsApp & aftercare (ADM-16, ADM-17, ADM-18)', () => {
     return fetchMock;
   };
 
-  test('ADM-18: parse-chat memetakan respons /extract-chat dan menandai field belum pasti', async () => {
+  test('ADM-18: parse-chat memetakan respons /extract/order dan menandai field belum pasti', async () => {
     const fetchMock = stubAi(async () =>
       Response.json({
-        prompt_mode: 'few_shot',
-        model: 'gemini-3.5-flash-lite',
-        latency_sec: 0.8,
-        data: {
-          customer_name: 'Budi',
-          phone_number: '081234567890',
-          shoe_item: '2 pasang sepatu suede',
-          shoe_material: 'suede',
-          primary_catalog_code: 'DEEP',
-          addon_names: ['Unyellowing Treat'],
-          delivery_method: 'pickup',
-          target_date: null,
-          extra_notes: 'Dijemput di Sidoarjo pagi',
-        },
+        customer_name: 'Budi',
+        phone_number: '081234567890',
+        shoe_item: '2 pasang sepatu suede',
+        shoe_material: 'suede',
+        primary_catalog_code: 'DEEP',
+        addon_names: ['Unyellowing Treat'],
+        delivery_method: 'pickup',
+        target_date: null,
+        extra_notes: 'Dijemput di Sidoarjo pagi',
       }),
     );
 
-    const res = await api.post('/api/admin/orders/parse-chat').send({
-      text: 'Halo kak, mau cuci 2 pasang suede plus unyellowing, jemput Sidoarjo pagi atas nama Budi 081234567890',
-    });
+    const text =
+      'Halo kak, mau cuci 2 pasang suede plus unyellowing, jemput Sidoarjo pagi atas nama Budi 081234567890';
+    const res = await api.post('/api/admin/orders/parse-chat').send({ text });
     expect(res.status).toBe(200);
-    expect(String(fetchMock.mock.calls[0][0])).toBe('http://ai.test/extract-chat');
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(String(url)).toBe('http://ai.test/extract/order');
+    expect(init.headers['X-Internal-Key']).toBe('test-internal-key');
+    expect(JSON.parse(init.body)).toEqual({ text });
     expect(res.body).toEqual({
       fields: {
         customer: { name: 'Budi', phone: '+6281234567890' },
@@ -375,9 +364,54 @@ describe('ekstraksi chat WhatsApp & aftercare (ADM-16, ADM-17, ADM-18)', () => {
         customer_notes: 'Dijemput di Sidoarjo pagi · Bahan: suede',
       },
       uncertain_fields: ['scheduled_date'],
-      confidence: {},
+      confidence: {
+        'customer.name': 1,
+        'customer.phone': 1,
+        items: 1,
+        fulfillment: 1,
+        area: 1,
+        scheduled_date: 0,
+        scheduled_slot: 1,
+      },
       ambiguous: false,
     });
+  });
+
+  test.each([
+    ['satu pesanan', 'Cuci 1 pasang atas nama Budi 081200000000', false],
+    ['dua nomor berbeda', 'Budi 081200000000, lalu Sari 081300000000 juga mau cuci', true],
+    ['nomor sama diulang', '081200000000 ya kak, sekali lagi 081200000000', false],
+    ['dua nama', 'Nama: Budi, Deep Clean. Nama: Sari, Easy Clean', true],
+    ['kata "namanya" bukan penanda', 'Sepatu namanya Nike, atas nama Budi', false],
+  ])('EC-28 hasMultipleOrders: %s', (_n, text, expected) =>
+    expect(hasMultipleOrders(text)).toBe(expected),
+  );
+
+  test.each([
+    // Respons nyata model tim Gen AI untuk "2 pasang sepatu suede plus unyellowing".
+    ['suede', 'mau cuci 2 pasang sepatu suede plus unyellowing', ['SUEDE', 'UNYELLOWING'], []],
+    // Tanpa petunjuk bahan: layanan dasar kosong dan `items` ditandai tidak yakin.
+    [null, 'mau unyellowing 1 pasang', ['UNYELLOWING'], ['items']],
+  ])(
+    'ADM-18: model menjawab UNYELLOW (bahan %s) jadi layanan dasar + add-on',
+    async (material, text, codes, uncertainItems) => {
+      stubAi(async () =>
+        Response.json({ primary_catalog_code: 'UNYELLOW', shoe_material: material }),
+      );
+      const res = await api.post('/api/admin/orders/parse-chat').send({ text });
+      expect(res.body.fields.items.map((i) => i.catalog_code)).toEqual(codes);
+      expect(res.body.uncertain_fields.filter((f) => f === 'items')).toEqual(uncertainItems);
+    },
+  );
+
+  test('ADM-18: chat berisi beberapa pesanan ditandai ambiguous (EC-28)', async () => {
+    stubAi(async () => Response.json({ customer_name: 'Budi', phone_number: '081200000000' }));
+    const res = await api.post('/api/admin/orders/parse-chat').send({
+      text: 'Budi 081200000000 mau Deep Clean. Sari 081300000000 mau Easy Clean',
+    });
+    expect(res.status).toBe(200);
+    expect(res.body.ambiguous).toBe(true);
+    expect(res.body.fields.customer.name).toBe('Budi');
   });
 
   test('ADM-18: teks kosong 422, API AI gagal 503', async () => {
@@ -395,11 +429,7 @@ describe('ekstraksi chat WhatsApp & aftercare (ADM-16, ADM-17, ADM-18)', () => {
 
     await setStatus(order, 'done');
     const fetchMock = stubAi(async () =>
-      Response.json({
-        order_code: order.code,
-        message: 'Halo Budi, sepatu Anda sudah bersih!',
-        source: 'genai',
-      }),
+      Response.json({ message: 'Halo Budi, sepatu Anda sudah bersih!', model: 'genai' }),
     );
 
     const created = await api.post(`/api/admin/orders/${order.id}/aftercare`);
@@ -411,11 +441,16 @@ describe('ekstraksi chat WhatsApp & aftercare (ADM-16, ADM-17, ADM-18)', () => {
       copied_at: null,
     });
     const [url, init] = fetchMock.mock.calls[0];
-    expect(String(url)).toBe('http://ai.test/aftercare');
-    const sent = JSON.parse(init.body);
-    expect(sent.customer_name).toBe('Budi');
-    expect(sent.order_code).toBe(order.code);
-    expect(sent.addon_names).toEqual(['Unyellowing Treat']);
+    expect(String(url)).toBe('http://ai.test/generate/aftercare');
+    expect(init.headers['X-Internal-Key']).toBe('test-internal-key');
+    const items = await prisma.orderItem.findMany({ where: { order_id: order.id } });
+    expect(JSON.parse(init.body)).toEqual({
+      first_name: 'Budi',
+      services: items.filter((i) => i.item_type === 'service').map((i) => i.catalog_code),
+      material_notes: [],
+    });
+    // AC-06.3: tanpa telepon, catatan pembeli, atau kode pesanan.
+    expect(init.body).not.toMatch(/0812|\+62|LS-/);
 
     const patched = await api
       .patch(`/api/admin/aftercare/${created.body.id}`)
@@ -431,6 +466,48 @@ describe('ekstraksi chat WhatsApp & aftercare (ADM-16, ADM-17, ADM-18)', () => {
     const over = await api.post(`/api/admin/orders/${order.id}/aftercare`);
     expect(over.status).toBe(422);
     expect(over.body.error.details[0].field).toBe('aftercare');
+  });
+
+  test('ADM-16: dua klik bersamaan di draf ke-5 hanya menyimpan satu (AC-06.6)', async () => {
+    const order = await newOrder();
+    await setStatus(order, 'done');
+    await prisma.aftercareMessage.createMany({
+      data: Array.from({ length: 4 }, () => ({
+        order_id: order.id,
+        content: 'x',
+        model_name: 'm',
+      })),
+    });
+    // Penghalang: AI baru menjawab setelah kedua permintaan lolos pemeriksaan awal, supaya balapan
+    // benar-benar terjadi di langkah simpan.
+    let release;
+    const bothCalled = new Promise((resolve) => (release = resolve));
+    let calls = 0;
+    stubAi(async () => {
+      if (++calls === 2) release();
+      await bothCalled;
+      return Response.json({ message: 'Halo Budi', model: 'm' });
+    });
+    const results = await Promise.all([
+      api.post(`/api/admin/orders/${order.id}/aftercare`),
+      api.post(`/api/admin/orders/${order.id}/aftercare`),
+    ]);
+    expect(results.map((r) => r.status).sort()).toEqual([201, 422]);
+    expect(await prisma.aftercareMessage.count({ where: { order_id: order.id } })).toBe(5);
+  });
+
+  test('ADM-16: AI gagal 503 dengan pesan AC-06.6, tidak menyimpan', async () => {
+    const order = await newOrder();
+    await setStatus(order, 'done');
+    stubAi(async () => new Response('down', { status: 503 }));
+    const res = await api.post(`/api/admin/orders/${order.id}/aftercare`);
+    expect(res.status).toBe(503);
+    expect(res.body.error).toEqual({
+      code: 'AI_UNAVAILABLE',
+      message: 'Draft tidak tersedia saat ini.',
+      details: [],
+    });
+    expect(await prisma.aftercareMessage.count()).toBe(0);
   });
 });
 

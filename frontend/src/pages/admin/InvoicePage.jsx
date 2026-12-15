@@ -104,7 +104,7 @@ function Invoice({ order }) {
               <p>
                 <span className="text-muted-foreground">Kepada: </span>
                 <span className="font-medium">
-                  {order.customer.name} · {formatPhone(order.customer.phone)}
+                  {order.customer_name_snapshot} · {formatPhone(order.customer.phone)}
                 </span>
               </p>
               <p className="mt-1 text-muted-foreground">

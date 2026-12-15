@@ -1,3 +1,4 @@
+import { AREA_LABELS } from '@lavestreat/shared';
 import PDFDocument from 'pdfkit';
 import { jakartaDate } from '../../lib/time.js';
 import { estimatedDoneDate } from '../orders/dto.js';
@@ -61,7 +62,7 @@ export function buildInvoicePdf(order, photos, { includeContact }) {
   }
   const method =
     order.fulfillment === 'pickup'
-      ? `Dijemput kurir (${order.area ?? '-'})`
+      ? `Dijemput kurir (${AREA_LABELS[order.area] ?? '-'})`
       : 'Antar sendiri ke outlet';
   doc.text(`Metode: ${method}`);
   doc.moveDown();

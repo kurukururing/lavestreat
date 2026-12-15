@@ -11,20 +11,16 @@ const ORDERABLE_CODES = new Set(
   CATALOG.filter((c) => c.type === 'service' || c.type === 'addon').map((c) => c.code),
 );
 
-const extractChatResponseSchema = z.object({
-  model: z.string().optional(),
-  latency_sec: z.number().optional(),
-  data: z.object({
-    customer_name: z.string().nullish(),
-    phone_number: z.string().nullish(),
-    shoe_item: z.string().nullish(),
-    shoe_material: z.string().nullish(),
-    primary_catalog_code: z.string().nullish(),
-    addon_names: z.array(z.string()).default([]),
-    delivery_method: z.string().nullish(),
-    target_date: z.string().nullish(),
-    extra_notes: z.string().nullish(),
-  }),
+const extractOrderResponseSchema = z.object({
+  customer_name: z.string().nullish(),
+  phone_number: z.string().nullish(),
+  shoe_item: z.string().nullish(),
+  shoe_material: z.string().nullish(),
+  primary_catalog_code: z.string().nullish(),
+  addon_names: z.array(z.string()).default([]),
+  delivery_method: z.string().nullish(),
+  target_date: z.string().nullish(),
+  extra_notes: z.string().nullish(),
 });
 
 function inferQty(shoeItem, text) {
@@ -34,6 +30,17 @@ function inferQty(shoeItem, text) {
   return Math.min(Math.max(Number(match[1]), 1), 10);
 }
 
+/** Layanan keluarga Deep dari bahan atau kata di chat; null bila tidak ada petunjuk. */
+function deepVariant(mat, lower) {
+  if (mat === 'suede' || mat === 'nubuck' || /\bsuede\b/.test(lower)) return 'SUEDE';
+  if (mat === 'leather' || /\b(leather|kulit)\b/.test(lower)) return 'LEATHER';
+  if (/\bboots?\b/.test(lower)) return 'BOOTS';
+  if (/\b(white|putih)\b/.test(lower)) return 'WHITE';
+  if (/\bdeep\b/.test(lower)) return 'DEEP';
+  return null;
+}
+
+/** Kode layanan utama model (FAST/DEEP/EXPRESS/UNYELLOW) ke layanan katalog. */
 function mapPrimaryCatalogCode(code, shoeMaterial, text) {
   if (!code) return null;
   const lower = text.toLowerCase();
@@ -44,15 +51,13 @@ function mapPrimaryCatalogCode(code, shoeMaterial, text) {
       if (/\bmedium\b/.test(lower)) return 'MEDIUM';
       return 'EASY';
     case 'DEEP':
-      if (mat === 'suede' || mat === 'nubuck' || /\bsuede\b/.test(lower)) return 'SUEDE';
-      if (mat === 'leather' || /\b(leather|kulit)\b/.test(lower)) return 'LEATHER';
-      if (/\bboots?\b/.test(lower)) return 'BOOTS';
-      if (/\b(white|putih)\b/.test(lower)) return 'WHITE';
-      return 'DEEP';
+      return deepVariant(mat, lower) ?? 'DEEP';
     case 'EXPRESS':
       return 'EXPRESS';
     case 'UNYELLOW':
-      return 'UNYELLOWING';
+      // Di katalog Unyellowing adalah add-on (ditambahkan di mapItems); layanan dasarnya ditebak
+      // dari bahan. Tanpa petunjuk dibiarkan kosong agar `items` ditandai tidak yakin.
+      return deepVariant(mat, lower);
     default:
       return null;
   }
@@ -70,6 +75,7 @@ function mapItems(data, text) {
 
   const primary = mapPrimaryCatalogCode(data.primary_catalog_code, data.shoe_material, text);
   pushItem(primary);
+  if (data.primary_catalog_code === 'UNYELLOW') pushItem('UNYELLOWING');
 
   for (const addon of data.addon_names ?? []) {
     const lower = addon.toLowerCase();
@@ -77,12 +83,23 @@ function mapItems(data, text) {
     if (/fast|kilat|cepat/.test(lower) && !seen.has('EXPRESS')) pushItem('FASTTRACK');
   }
 
-  const ambiguous = Boolean(
-    data.primary_catalog_code &&
-    !primary &&
-    ['REPAINT', 'REGLUE'].includes(data.primary_catalog_code),
+  return items;
+}
+
+/**
+ * EC-28: chat memuat beberapa pesanan. API ekstraksi hanya mengembalikan pesanan pertama tanpa
+ * penanda, jadi Express menebak dari teks: lebih dari satu nomor WhatsApp berbeda, atau lebih dari
+ * satu penyebutan "nama"/"atas nama".
+ * shortcut: heuristik teks dan nomor harus tanpa spasi, ganti dengan penanda dari model bila API
+ * tim Gen AI menyediakannya.
+ * @param {string} text
+ */
+export function hasMultipleOrders(text) {
+  const phones = new Set(
+    (text.match(/(?:\+?62|0)8\d{7,12}\b/g) ?? []).map(normalizePhone).filter(Boolean),
   );
-  return { items, ambiguous };
+  const names = text.match(/\b(?:atas\s+nama|nama)\b\s*[:=]?\s*\S/gi) ?? [];
+  return phones.size > 1 || names.length > 1;
 }
 
 function mapFulfillment(deliveryMethod) {
@@ -126,17 +143,13 @@ function buildNotes(data) {
 }
 
 /**
- * ADM-18: Ekstrak teks chat WhatsApp menjadi field form pesanan melalui API Vercel (`POST /extract-chat`).
+ * ADM-18: Ekstrak teks chat WhatsApp menjadi field form pesanan melalui ai-service (`POST /extract/order`).
  * @param {string} text
  */
 export async function parseChatOrder(text) {
   const today = jakartaDate();
-  const res = await postAi(
-    '/extract-chat',
-    { chat_text: text, reference_date: today },
-    extractChatResponseSchema,
-  );
-  if (!res) {
+  const d = await postAi('/extract/order', { text }, extractOrderResponseSchema);
+  if (!d) {
     throw new AppError(
       503,
       'AI_UNAVAILABLE',
@@ -145,8 +158,7 @@ export async function parseChatOrder(text) {
     );
   }
 
-  const d = res.data;
-  const { items, ambiguous } = mapItems(d, text);
+  const items = mapItems(d, text);
   const fulfillment = mapFulfillment(d.delivery_method);
   const area = fulfillment === 'pickup' ? mapArea(d.extra_notes, text) : null;
   const scheduledDate = mapDate(d.target_date, today);
@@ -162,14 +174,21 @@ export async function parseChatOrder(text) {
   const customerName = d.customer_name?.trim().slice(0, 80) || null;
   const customerPhone = d.phone_number ? normalizePhone(d.phone_number) : null;
 
-  const uncertain = [];
-  if (!customerName) uncertain.push('customer.name');
-  if (!customerPhone) uncertain.push('customer.phone');
-  if (!items.some((i) => SERVICE_CODES.has(i.catalog_code))) uncertain.push('items');
-  if (!fulfillment) uncertain.push('fulfillment');
-  if (fulfillment === 'pickup' && !area) uncertain.push('area');
-  if (!scheduledDate) uncertain.push('scheduled_date');
-  if (!scheduledSlot) uncertain.push('scheduled_slot');
+  const checks = {
+    'customer.name': Boolean(customerName),
+    'customer.phone': Boolean(customerPhone),
+    items: items.some((i) => SERVICE_CODES.has(i.catalog_code)),
+    fulfillment: Boolean(fulfillment),
+    ...(fulfillment === 'pickup' ? { area: Boolean(area) } : {}),
+    scheduled_date: Boolean(scheduledDate),
+    scheduled_slot: Boolean(scheduledSlot),
+  };
+  const uncertain = Object.keys(checks).filter((field) => !checks[field]);
+  // Model tim Gen AI tidak memberi skor, jadi confidence biner: 1 = terisi dan lolos validasi
+  // Express (katalog, format nomor, jadwal), 0 = tidak yakin (sama dengan uncertain_fields).
+  const confidence = Object.fromEntries(
+    Object.entries(checks).map(([field, ok]) => [field, ok ? 1 : 0]),
+  );
 
   return {
     fields: {
@@ -182,7 +201,7 @@ export async function parseChatOrder(text) {
       customer_notes: buildNotes(d),
     },
     uncertain_fields: uncertain,
-    confidence: {},
-    ambiguous,
+    confidence,
+    ambiguous: hasMultipleOrders(text),
   };
 }

@@ -141,7 +141,9 @@ describe('Halaman 404 PG-5 dan privasi PG-6', () => {
   test('privasi menyebut prototype dan pihak ketiga (SEC-13, SEC-14)', () => {
     renderAt('/privasi', <PrivacyPage />);
     expect(screen.getByText('Ini prototype')).toBeInTheDocument();
-    expect(screen.getByText(/Google Gemini/)).toBeInTheDocument();
+    expect(screen.getByText(/Google Gemini tier gratis/)).toBeInTheDocument();
+    // AGENTS aturan 11: free tier memakai data untuk produk Google, jadi hanya data dummy.
+    expect(screen.getByText(/meningkatkan produknya/)).toBeInTheDocument();
     expect(screen.getByText(/OpenStreetMap/)).toBeInTheDocument();
   });
 });

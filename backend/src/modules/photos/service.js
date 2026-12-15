@@ -6,7 +6,8 @@ import { processPhotos, uploadInvalid } from './process.js';
 // Antarmuka kecil (save, read, delete) agar penyimpanan bisa dipindah ke object storage tanpa
 // menyentuh route (ARCHITECTURE 4.7). Daftar foto tidak pernah memuat bytea.
 
-const SUMMARY = {
+/** Kolom ringkasan foto tanpa bytea; dipakai juga oleh detail pesanan. */
+export const PHOTO_SUMMARY = {
   id: true,
   kind: true,
   mime: true,
@@ -47,7 +48,7 @@ export async function savePhotos(orderId, kind, files = []) {
           uploaded_by: 'admin',
           blob: { create: { data: p.data } },
         },
-        select: SUMMARY,
+        select: PHOTO_SUMMARY,
       }),
     ),
   );

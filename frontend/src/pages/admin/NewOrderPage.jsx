@@ -65,6 +65,7 @@ export function NewOrderPage() {
   const [chat, setChat] = useState('');
   const [parsing, setParsing] = useState(false);
   const [flagged, setFlagged] = useState(null);
+  const [ambiguous, setAmbiguous] = useState(false);
 
   const [preview, setPreview] = useState({ status: 'idle' });
   const [estimate, setEstimate] = useState({ days: null, source: null });
@@ -147,6 +148,7 @@ export function NewOrderPage() {
       }));
       if (f.customer_notes) setNotes(f.customer_notes);
       setFlagged(new Set(res.uncertain_fields));
+      setAmbiguous(Boolean(res.ambiguous));
       setErrors({});
       toast.success('Form terisi dari chat. Periksa sebelum menyimpan.');
     } catch (err) {
@@ -284,6 +286,12 @@ export function NewOrderPage() {
                 </span>
               )}
             </div>
+            {ambiguous && (
+              <Alert type="warning">
+                Chat berisi lebih dari satu pesanan. Form diisi dari pesanan pertama saja, buat
+                pesanan lain secara terpisah.
+              </Alert>
+            )}
           </Card>
 
           <Card className="flex flex-col gap-4">

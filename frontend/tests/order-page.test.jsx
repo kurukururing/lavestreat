@@ -84,6 +84,37 @@ describe('Form pemesanan PG-2 dan konfirmasi PG-3', () => {
     expect(screen.getAllByText(/Langkah 3 dari 4/)[0]).toBeInTheDocument();
   });
 
+  test('galat hilang begitu isiannya diubah; ongkir tetap tampil di langkah Data', async () => {
+    renderOrder();
+    click('Lanjutkan');
+    const noItems = 'Pilih minimal satu layanan atau produk.';
+    expect(screen.getAllByText(noItems)[0]).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole('button', { name: 'Tambah Easy Clean' }));
+    expect(screen.queryByText(noItems)).not.toBeInTheDocument();
+
+    click('Lanjutkan');
+    click('Lanjutkan');
+    const noMethod = 'Pilih dijemput kurir atau antar sendiri ke outlet.';
+    expect(screen.getByText(noMethod)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: /Dijemput kurir/ }));
+    expect(screen.queryByText(noMethod)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: /Sidoarjo/ }));
+    click('Lanjutkan');
+
+    // Ringkasan langkah Data merinci ongkir yang sudah masuk ke estimasi total.
+    const aside = within(screen.getByRole('complementary', { name: 'Ringkasan pesanan' }));
+    expect(aside.getByText(/Ongkir/)).toBeInTheDocument();
+    expect(aside.getByText('Rp5.000')).toBeInTheDocument();
+
+    click('Lanjutkan');
+    expect(screen.getByText('Periksa 5 isian yang ditandai di bawah.')).toBeInTheDocument();
+    type('Nama lengkap', 'Budi Contoh');
+    // Hanya galat nama yang hilang; banner tetap dengan jumlah isian yang masih salah.
+    expect(screen.queryByText('Nama minimal 2 karakter.')).not.toBeInTheDocument();
+    expect(screen.getByText(/Nomor WhatsApp tidak valid/)).toBeInTheDocument();
+    expect(screen.getByText('Periksa 4 isian yang ditandai di bawah.')).toBeInTheDocument();
+  });
+
   test('galat validasi server membawa pembeli ke field yang salah; body tanpa uang', async () => {
     let sent;
     server.use(

@@ -6,6 +6,7 @@ import { normalizePhone } from '../../lib/phone.js';
 import { prisma } from '../../lib/prisma.js';
 import { checkSchedule, toDbDate } from '../../lib/time.js';
 import { loadCatalog } from '../catalog/service.js';
+import { PHOTO_SUMMARY } from '../photos/service.js';
 import { generateCode, normalizeCode } from './code.js';
 import { calculate } from './pricing.js';
 
@@ -18,14 +19,7 @@ export const ADMIN_INCLUDE = {
   customer: true,
   items: { orderBy: { created_at: 'asc' } },
   photos: {
-    select: {
-      id: true,
-      kind: true,
-      mime: true,
-      size_bytes: true,
-      uploaded_by: true,
-      created_at: true,
-    },
+    select: PHOTO_SUMMARY,
     orderBy: { created_at: 'asc' },
   },
   status_history: { orderBy: { changed_at: 'asc' } },

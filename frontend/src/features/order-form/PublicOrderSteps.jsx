@@ -376,7 +376,13 @@ function ReviewCard({ title, onEdit, editLabel, children }) {
       <CardHeader>
         <CardTitle as="h3">{title}</CardTitle>
         {onEdit && (
-          <Button variant="link" className="h-auto text-sm" onClick={onEdit} aria-label={editLabel}>
+          <Button
+            variant="link"
+            // Target sentuh 44 px tanpa menambah tinggi header kartu.
+            className="-my-3 h-11 text-sm"
+            onClick={onEdit}
+            aria-label={editLabel}
+          >
             Ubah
           </Button>
         )}

@@ -63,6 +63,11 @@ const EMPTY_DATA = {
   website: '',
 };
 
+const checkMessage = (n) => `Periksa ${n} isian yang ditandai di bawah.`;
+
+/** Isian data yang kunci galatnya berawalan `customer.` (PRD 13.1, path penuh). */
+const CUSTOMER_KEYS = new Set(['name', 'phone', 'email']);
+
 /** Langkah tempat field galat server berada, agar pembeli diarahkan ke isian yang salah. */
 const stepOfField = (field) =>
   field.startsWith('items') ? 0 : ['fulfillment', 'area'].includes(field) ? 1 : 2;
@@ -122,6 +127,24 @@ export function OrderPage() {
     else if (target < step) navigate(target - step);
   }
 
+  // Galat sebuah isian hilang begitu isian itu diubah, tanpa menunggu Lanjutkan berikutnya.
+  // Banner ikut hilang bila tidak ada galat tersisa. Galat isian lain tetap tampil.
+  const lastInput = useRef({ qty, method, data });
+  useEffect(() => {
+    const prev = lastInput.current;
+    lastInput.current = { qty, method, data };
+    const changed = new Set(prev.qty === qty ? [] : ['items']);
+    for (const k of Object.keys(method)) if (prev.method[k] !== method[k]) changed.add(k);
+    for (const k of Object.keys(data)) {
+      if (prev.data[k] !== data[k]) changed.add(CUSTOMER_KEYS.has(k) ? `customer.${k}` : k);
+    }
+    const kept = Object.keys(errors).filter((k) => !changed.has(k));
+    if (kept.length === Object.keys(errors).length) return;
+    setErrors(Object.fromEntries(kept.map((k) => [k, errors[k]])));
+    if (!kept.length) setBanner('');
+    else if (/^Periksa \d+ isian/.test(banner)) setBanner(checkMessage(kept.length));
+  }, [qty, method, data, errors, banner]);
+
   function fail(nextErrors, message) {
     setErrors(nextErrors);
     setBanner(message);
@@ -146,7 +169,7 @@ export function OrderPage() {
       delete e.fulfillment;
       delete e.area;
       const n = Object.keys(e).length;
-      return n ? { errors: e, message: `Periksa ${n} isian yang ditandai di bawah.` } : null;
+      return n ? { errors: e, message: checkMessage(n) } : null;
     }
     return null;
   }
@@ -298,7 +321,8 @@ export function OrderPage() {
         ? { label: 'Total', value: total }
         : { label: 'Estimasi total', value: method.fulfillment ? total : subtotal };
 
-  const methodRows = step === 1 && method.fulfillment && (
+  // Langkah Data juga, karena "Estimasi total" di sana sudah termasuk ongkir.
+  const methodRows = (step === 1 || step === 2) && method.fulfillment && (
     <>
       <SummaryRow label="Subtotal" value={<Money value={subtotal} />} />
       <SummaryRow label={shippingLabel(method, orderType)} value={<Money value={shipping} />} />
@@ -327,6 +351,9 @@ export function OrderPage() {
         </div>
       </div>
       <Container className="flex flex-col gap-4 pt-4 pb-16 lg:gap-8 lg:pt-12 lg:pb-24">
+        {/* PageHeader (berisi h1) disembunyikan di ponsel sesuai Figma; h1 ini menggantikannya
+            untuk pembaca layar agar halaman tetap punya judul utama. */}
+        <h1 className="sr-only lg:hidden">Pesan cuci sepatu</h1>
         <PageHeader
           className="hidden lg:flex"
           crumbs={[{ label: 'Beranda', to: '/' }, { label: 'Pesan' }]}

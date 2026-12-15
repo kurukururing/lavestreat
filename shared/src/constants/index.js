@@ -31,6 +31,13 @@ export const SLOTS = [
   { code: 'evening', label: 'SORE', start: '16:00', end: '19:00' },
 ];
 
+/** Area layanan jemput (enum `service_area`) dan labelnya; dipakai form, detail, dan nota PDF. */
+export const AREAS = [
+  { value: 'sidoarjo', label: 'Sidoarjo' },
+  { value: 'surabaya', label: 'Surabaya' },
+];
+export const AREA_LABELS = Object.fromEntries(AREAS.map((a) => [a.value, a.label]));
+
 /** AC-01.4: jadwal paling jauh 30 hari ke depan. Dipakai form (klien) dan validasi server. */
 export const MAX_ADVANCE_DAYS = 30;
 

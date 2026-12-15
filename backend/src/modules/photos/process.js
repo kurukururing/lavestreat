@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { fileTypeFromBuffer } from 'file-type';
 import multer from 'multer';
 import sharp from 'sharp';
-import { PHOTO_MAX_BYTES } from '../../config/constants.js';
+import { MULTIPART_MAX_BYTES, PHOTO_MAX_BYTES } from '../../config/constants.js';
 import { AppError } from '../../lib/errors.js';
 
 const ACCEPTED = new Set(['image/jpeg', 'image/png', 'image/webp']);
@@ -57,7 +57,18 @@ export function multipartFiles(maxFiles) {
     limits: { fileSize: PHOTO_MAX_BYTES, files: maxFiles, fields: 10, fieldSize: 200 * 1024 },
   }).array('files[]', maxFiles);
 
-  return (req, res, next) =>
+  return (req, res, next) => {
+    // Batas total body multipart (AUDIT D-02); batas per berkas di atas tidak membatasi jumlahnya.
+    if (
+      req.is('multipart/form-data') &&
+      Number(req.headers['content-length']) > MULTIPART_MAX_BYTES
+    ) {
+      // Buang sisa body tanpa menyimpannya lalu jawab; menjawab lebih dulu memutus koneksi
+      // dan klien hanya melihat galat jaringan (pola yang sama dengan body-parser).
+      const err = uploadInvalid('Total ukuran unggahan lebih dari 16 MB.');
+      req.resume();
+      return req.once('end', () => next(err));
+    }
     upload(req, res, (err) => {
       if (!err) return next();
       if (err.code === 'LIMIT_FILE_SIZE')
@@ -67,4 +78,5 @@ export function multipartFiles(maxFiles) {
       }
       next(uploadInvalid('Unggahan tidak valid.'));
     });
+  };
 }

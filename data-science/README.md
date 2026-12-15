@@ -13,9 +13,10 @@ Data **dummy** untuk prototype LAVE STREAT: riwayat pesanan jasa cuci sepatu sel
 | `data/orders.csv`            | 3.000 pesanan                                                           |
 | `data/order_items.csv`       | 4.586 baris item (layanan, add-on, produk)                              |
 | `data/order_status_history.csv` | 14.594 baris riwayat perubahan status                                |
-| `scripts/generate_dummy.py`  | Generator semua CSV di atas, termasuk validasi integritas               |
-| `notebooks/`                 | Tempat notebook eksplorasi (belum ada isi)                              |
-| `requirements.txt`           | `pandas`, `numpy`                                                       |
+| `data/processed/duration_dataset.csv` | 2.440 baris data siap latih untuk model estimasi durasi, sudah dibagi train/test (dibuat oleh notebook) |
+| `scripts/generate_dummy.py`  | Generator keempat CSV mentah, termasuk validasi integritas              |
+| `notebooks/analisis_bisnis.ipynb` | Pertanyaan bisnis, data wrangling, analisis, pemeriksaan hasil, serta kesimpulan dan rekomendasi |
+| `requirements.txt`           | `pandas`, `numpy`, `matplotlib`, `jupyter`                              |
 
 ## Cara membuat ulang data
 
@@ -27,6 +28,43 @@ python -m venv .venv
 ```
 
 Generator memakai **seed tetap `20260101`**, jadi hasilnya selalu sama. Pada pandas 3.0.5 dan numpy 2.5.3, keempat CSV hasil generate ulang identik byte-per-byte dengan yang ada di repo. Sebelum menulis CSV, skrip menjalankan validasi integritas (`validate()`) dan berhenti dengan galat bila ada data yang tidak koheren. Di akhir, skrip mencetak ringkasan untuk sanity check.
+
+## Analisis bisnis
+
+Analisis lengkap ada di [`notebooks/analisis_bisnis.ipynb`](notebooks/analisis_bisnis.ipynb). Hasil dan grafiknya sudah tersimpan di notebook, jadi bisa dibaca langsung di GitHub. Untuk menjalankan ulang:
+
+```bash
+cd data-science/notebooks
+../.venv/bin/jupyter notebook analisis_bisnis.ipynb    # Windows: ..\.venv\Scripts\jupyter
+```
+
+Notebook ini sudah diuji dengan pandas 2.2.3 dan 3.1, dan menghasilkan `data/processed/duration_dataset.csv` yang identik di kedua versi.
+
+### Pertanyaan bisnis
+
+| No | Pertanyaan |
+|---|---|
+| P1 | Bagaimana tren jumlah pesanan dan pendapatan per bulan? |
+| P2 | Kapan pesanan paling banyak masuk, dan berapa lama pesanan publik menunggu konfirmasi? |
+| P3 | Layanan apa yang paling banyak dipesan dan paling besar menyumbang pendapatan? Seberapa sering add-on dan produk ikut dibeli? |
+| P4 | Bagaimana proporsi dijemput vs antar sendiri, dan per area? |
+| P5 | Seberapa tepat estimasi waktu selesai, dan sumber estimasi mana yang paling akurat? |
+| P6 | Berapa tingkat pembatalan, apa alasannya, dan di tahap mana terjadi? |
+| P7 | Seberapa besar peran pelanggan yang memesan berulang? |
+
+### Ringkasan temuan dan rekomendasi
+
+| Temuan | Rekomendasi |
+|---|---|
+| Pesanan naik ±2× dari Januari ke November, nilai per pesanan stabil di Rp69–79 ribu. | Siapkan kapasitas pengerjaan untuk volume yang terus naik. |
+| Akhir pekan ±32% lebih ramai; 45% pesanan treatment masuk pukul 17.00–22.59. Pesanan setelah pukul 20.00 menunggu konfirmasi ±12 jam (median), sedangkan di jam kerja ±1,8 jam. | Balasan otomatis atau perpanjang jam konfirmasi sampai pukul 21.00–22.00; promosi sore hari dan akhir pekan. |
+| Layanan premium (White, Leather, Suede, Boots) = 30% pasang tetapi 43% pendapatan layanan. Add-on dan produk hanya ikut dibeli pada 10–14% pesanan. | Tonjolkan layanan premium dan tawarkan Unyellowing atau produk perawatan di ringkasan pesanan. |
+| 61% pesanan memakai jemput, tetapi ongkir hanya 6% pendapatan. | Pertahankan jemput sebagai daya tarik; atur rute kurir per area. |
+| 52% pesanan selesai lebih lambat dari estimasi. Estimasi AI paling akurat (MAE 1,12 hari), manual paling meleset (1,70); koreksi admin memperbesar kesalahan dari 1,06 menjadi 1,70 hari. | Tambahkan cadangan +1 hari pada estimasi untuk pembeli; ubah saran AI hanya bila ada alasan jelas. |
+| 6,1% pesanan batal, terbanyak karena di luar area jemput; 42% batal sebelum dikonfirmasi; pesanan dari ekstraksi chat paling sering batal (10,8%). | Tampilkan batas area jemput sebelum pembeli mengisi alamat; periksa ulang hasil ekstraksi chat. |
+| 27% pelanggan memesan berulang dan menghasilkan 52% pesanan; 10% pelanggan teratas = 34% pendapatan. | Program loyalitas sederhana dan pesan aftercare. |
+
+Temuan ini mengikuti asumsi generator data dummy, bukan kondisi usaha sebenarnya (lihat [Keterbatasan](#keterbatasan)).
 
 ## Cara memakai data
 
@@ -44,8 +82,10 @@ orders = pd.read_csv(
 items = pd.read_csv("data/order_items.csv", **TS)
 history = pd.read_csv("data/order_status_history.csv", parse_dates=["changed_at", "created_at"])
 
-# Durasi aktual pengerjaan (hari kalender WIB) untuk pesanan treatment yang sudah selesai.
-done = orders[(orders.order_type == "treatment") & orders.done_at.notna()].copy()
+# Durasi aktual pengerjaan (hari kalender WIB) untuk pesanan treatment yang selesai dan tidak batal.
+done = orders[
+    (orders.order_type == "treatment") & orders.done_at.notna() & (orders.status != "cancelled")
+].copy()
 wib = lambda s: s.dt.tz_convert("Asia/Jakarta").dt.normalize()
 done["actual_days"] = (wib(done.done_at) - wib(done.received_at)).dt.days
 ```
@@ -56,8 +96,8 @@ Hal yang perlu diperhatikan:
 - **Nilai kosong.** Sel kosong berarti `NULL`. Kolom bilangan bulat yang bisa kosong (`estimated_days`, `ai_estimate_days`) terbaca sebagai `float` oleh pandas; pakai `dtype={"estimated_days": "Int64", "ai_estimate_days": "Int64"}` bila perlu.
 - **Relasi.** `orders.customer_id → customers.id`, `order_items.order_id → orders.id`, `order_status_history.order_id → orders.id`. Semua relasi dijamin valid oleh generator.
 - **Himpunan untuk dasbor.** Dasbor admin menghitung pendapatan dari pesanan berstatus `received`, `processing`, `done`, dan `completed` (2.810 pesanan, omzet Rp206.595.000). Pesanan `pending_confirmation` dan `cancelled` tidak dihitung.
-- **Target model estimasi durasi.** Gunakan `actual_days` di atas sebagai label, hanya untuk pesanan `treatment` yang punya `done_at` (2.463 pesanan). Kolom `estimated_days` dan `ai_estimate_days` adalah estimasi yang tercatat saat pesanan diterima, sehingga **jangan dipakai sebagai fitur** karena akan membocorkan informasi.
-- **Pembagian train/test.** Karena data berurutan waktu dan volume pesanan naik sepanjang tahun, bagi berdasarkan `created_at` (misalnya Jan–Sep untuk latih, Okt–Des untuk uji), bukan secara acak.
+- **Untuk model estimasi durasi, pakai `data/processed/duration_dataset.csv`.** Isinya pesanan `treatment` yang sudah selesai dan tidak batal (2.440 pesanan), dengan label `durasi_aktual`. Kolom `estimated_days`, `ai_estimate_days`, dan `estimate_source` sengaja **tidak disertakan** karena merupakan keluaran estimasi lama dan akan membocorkan informasi.
+- **Pembagian train/test berdasarkan waktu.** Kolom `split` sudah membagi data: pesanan yang diterima sebelum 1 Oktober 2026 menjadi `train` (1.853), sisanya `test` (587). Pembagian acak tidak dipakai karena model memprediksi pesanan masa depan dan volume pesanan naik sepanjang tahun.
 
 ## Kamus data
 
@@ -173,6 +213,26 @@ Sama dengan `shared/src/constants/catalog.js`.
 | `FASTTRACK`      | addon   | Fast Track        | 15.000     |
 | `SHOE_CLEANER`   | product | Shoe Cleaner      | 15.000     |
 | `SHOE_REFRESHER` | product | Shoe Refresher    | 20.000     |
+
+### `processed/duration_dataset.csv`
+
+Dibuat oleh bagian 7 notebook. Satu baris per pesanan `treatment` yang sudah selesai dikerjakan dan tidak batal. Semua fitur adalah informasi yang sudah diketahui saat pesanan diterima.
+
+| Kolom | Tipe | Keterangan |
+| --- | --- | --- |
+| `code` | teks | ID pesanan, untuk penelusuran. **Bukan fitur** |
+| `received_at` | timestamp (WIB) | Waktu pesanan dikonfirmasi, dasar pembagian train/test. **Bukan fitur** |
+| `split` | `train` / `test` | `train` bila diterima sebelum 1 Oktober 2026 |
+| `durasi_aktual` | bilangan bulat | **Label.** Selisih hari kalender WIB antara `done_at` dan `received_at` (1–10) |
+| `total_pasang` | bilangan bulat | Jumlah pasang dari semua layanan |
+| `jenis_layanan` | bilangan bulat | Jumlah jenis layanan berbeda dalam pesanan (1–2) |
+| `pasang_easy` … `pasang_express` | bilangan bulat | Jumlah pasang per layanan, 9 kolom (`easy`, `medium`, `deep`, `white`, `leather`, `suede`, `boots`, `kids`, `express`) |
+| `unyellowing`, `fast_track` | 0 / 1 | Ada add-on tersebut atau tidak |
+| `fulfillment` | `pickup` / `dropoff` | Dijemput kurir atau antar sendiri |
+| `area` | `sidoarjo` / `surabaya` / `dropoff` | Area jemput; `dropoff` untuk antar sendiri |
+| `hari_terima` | 0–6 | Hari saat diterima, 0 = Senin |
+| `jam_terima` | 0–23 | Jam saat diterima (WIB) |
+| `bulan_terima` | 1–12 | Bulan saat diterima |
 
 ## Cara data dibuat
 

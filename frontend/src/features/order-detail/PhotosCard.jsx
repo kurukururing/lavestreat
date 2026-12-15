@@ -16,7 +16,13 @@ import {
 } from '@/components/ui/dialog';
 import { LazyImage } from '@/components/ui/lazy-image';
 import { UploadItem } from '@/components/ui/photo-upload';
-import { PHOTO_MAX_BYTES, PHOTO_TYPES, formatBytes, shrinkPhoto } from '@/lib/image';
+import {
+  PHOTO_MAX_BYTES,
+  PHOTO_TYPES,
+  PHOTO_UPLOAD_MAX_BYTES,
+  formatBytes,
+  shrinkPhoto,
+} from '@/lib/image';
 import { isFinal } from '@/lib/status';
 import { cn, newId } from '@/lib/utils';
 
@@ -43,6 +49,13 @@ export function PhotosCard({ order, onPhotosChange, className }) {
     patchUpload(upload.key, { status: 'uploading', progress: 0 });
     try {
       const file = await shrinkPhoto(upload.file);
+      if (file.size > PHOTO_UPLOAD_MAX_BYTES) {
+        patchUpload(upload.key, {
+          status: 'failed',
+          message: 'Foto tidak bisa diperkecil otomatis. Coba foto lain.',
+        });
+        return;
+      }
       const res = await uploadPhoto(order.id, upload.kind, file, (progress) =>
         patchUpload(upload.key, { progress }),
       );

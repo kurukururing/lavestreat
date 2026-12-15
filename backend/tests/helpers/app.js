@@ -1,12 +1,20 @@
+import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
 import { prisma } from '../../src/lib/prisma.js';
 import { addDays, jakartaDate } from '../../src/lib/time.js';
 
-/** App uji: satu proxy dipercaya agar tiap tes bisa memakai IP sendiri lewat X-Forwarded-For. */
+/**
+ * App uji: satu proxy dipercaya agar tiap tes bisa memakai IP sendiri lewat X-Forwarded-For.
+ * Prefix rate limit acak agar hitungan di tabel `rate_limits` tidak terbawa antar berkas dan run.
+ */
 export const makeApp = () =>
-  createApp({ distDir: path.resolve(import.meta.dirname, '../fixtures/spa'), trustProxyHops: 1 });
+  createApp({
+    distDir: path.resolve(import.meta.dirname, '../fixtures/spa'),
+    trustProxyHops: 1,
+    rateLimitPrefix: `t-${randomUUID()}`,
+  });
 
 let ipCounter = 0;
 /** IP unik per panggilan agar rate limit per IP tidak memengaruhi tes lain. */

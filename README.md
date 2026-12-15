@@ -31,7 +31,7 @@ Dokumen: `docs/` (mulai dari `AGENTS.md`, lalu `docs/PRD.md`).
   <img alt="Prisma" src="https://img.shields.io/badge/Prisma_7-2D3748?logo=prisma&logoColor=white" />
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL_(Neon)-4169E1?logo=postgresql&logoColor=white" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
-  <img alt="Render" src="https://img.shields.io/badge/Render-46E3B7?logo=render&logoColor=black" />
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white" />
 </p>
 
 <p>
@@ -63,7 +63,7 @@ Dokumen: `docs/` (mulai dari `AGENTS.md`, lalu `docs/PRD.md`).
 - [Variabel lingkungan](#-variabel-lingkungan)
 - [Perintah yang tersedia](#-perintah-yang-tersedia)
 - [Pengujian & kualitas kode](#-pengujian--kualitas-kode)
-- [Deployment (Render)](#-deployment-render)
+- [Deployment (Vercel)](#-deployment-vercel)
 - [Status pengembangan](#-status-pengembangan)
 - [Tim](#-tim)
 - [Lisensi](#-lisensi)
@@ -85,8 +85,8 @@ Dokumen: `docs/` (mulai dari `AGENTS.md`, lalu `docs/PRD.md`).
 
 | | Tautan |
 | --- | --- |
-| 🌐 Aplikasi (produksi) | _`https://<isi-url-render-anda>.onrender.com`_ |
-| 🔐 Panel admin | _`https://<isi-url-render-anda>.onrender.com/admin`_ |
+| 🌐 Aplikasi (produksi) | _`https://<isi-url-vercel-anda>.vercel.app`_ |
+| 🔐 Panel admin | _`https://<isi-url-vercel-anda>.vercel.app/admin`_ |
 | 🎥 Video demo (opsional) | _`<isi-tautan-video>`_ |
 
 Untuk mencoba **tanpa back-end dan database**, jalankan front-end dalam [mode mock](#mode-mock-front-end-tanpa-back-end):
@@ -207,12 +207,12 @@ flowchart LR
         A[🧑‍💼 Pemilik<br/>panel admin]
     end
 
-    subgraph R1[Render · Service 1]
+    subgraph R1[Vercel · Proyek 1]
         FE[Front-end<br/>React + Vite<br/><i>build statis</i>]
         BE[Back-end API<br/>Express 5]
     end
 
-    subgraph R2[Render · Service 2]
+    subgraph R2[Vercel · Proyek 2]
         AI[AI service<br/>FastAPI]
     end
 
@@ -247,7 +247,7 @@ flowchart LR
 | **Data science** | pandas, scikit-learn, joblib, Jupyter Notebook |
 | **Pengujian** | Vitest, Testing Library, MSW (mock API), Supertest, Playwright (E2E), pytest |
 | **Kualitas kode** | ESLint, Prettier, Ruff, gitleaks |
-| **CI/CD & hosting** | GitHub Actions, Render |
+| **CI/CD & hosting** | GitHub Actions, Vercel |
 | **Desain** | Figma (hi-fi), font Poppins & Inter |
 
 ---
@@ -383,7 +383,7 @@ Salin `.env.example` ke `backend/.env` (back-end + skrip) dan ke `ai-service/.en
 | `IP_HASH_SALT` | _string acak_ | Salt untuk hash IP (rate limit tanpa menyimpan IP asli) |
 | `APP_ORIGIN` | `http://localhost:5173` | Origin aplikasi |
 | `FRONTEND_DIST_DIR` | `../frontend/dist` | Lokasi hasil build front-end yang disajikan Express |
-| `TRUST_PROXY_HOPS` | `0` (lokal) / `1` (Render) | Jumlah proxy tepercaya, agar `req.ip` benar |
+| `TRUST_PROXY_HOPS` | `0` (lokal) / `1` (Vercel) | Jumlah proxy tepercaya, agar `req.ip` benar |
 | `AI_SERVICE_URL` | `http://localhost:8000` | URL AI service |
 | `AI_INTERNAL_KEY` | _string acak_ | Kunci internal back-end ↔ AI service (harus sama di keduanya) |
 | `AI_TIMEOUT_MS` | `10000` | Batas waktu panggilan ke AI service |
@@ -454,14 +454,21 @@ Setiap _pull request_ dan _push_ ke `main` menjalankan [GitHub Actions](.github/
 
 ---
 
-## ☁️ Deployment (Render)
+## ☁️ Deployment (Vercel)
 
-| Service | Root | Build command | Start command |
-| --- | --- | --- | --- |
-| **1. Web + API** (Express menyajikan front-end) | `/` | `npm ci --include=dev && npm run build -w frontend && npm run db:generate -w backend` | `npm run db:deploy -w backend && node backend/src/server.js` |
-| **2. AI service** (FastAPI) | `ai-service` | `pip install -r requirements.txt` | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
+Dua proyek Vercel dari repo yang sama:
 
-Jangan lupa mengisi variabel lingkungan di dashboard Render, termasuk `TRUST_PROXY_HOPS=1` dan `NODE_ENV=production`.
+| Proyek | Root Directory | Konfigurasi |
+| --- | --- | --- |
+| **1. Web + API** | `/` | `vercel.json`: build front-end ke CDN, migrasi database saat build, `/api/*` ke Express (`api/index.js`) |
+| **2. AI service** (FastAPI) | `ai-service` | Terdeteksi otomatis dari `app/main.py` dan `requirements.txt` |
+
+Variabel lingkungan proyek 1: `DATABASE_URL` (pooled), `DIRECT_URL`, `SESSION_SECRET`, `IP_HASH_SALT`, `APP_ORIGIN` (URL Vercel), `TRUST_PROXY_HOPS=1`, `NODE_ENV=production`, `AI_SERVICE_URL` (URL proyek 2), `AI_INTERNAL_KEY`. Proyek 2: `AI_INTERNAL_KEY`, `ML_ESTIMATOR_URL`, `GEMINI_MODEL`.
+
+Batasan Vercel yang memengaruhi aplikasi:
+- Body permintaan maksimal 4,5 MB, jadi unggahan dibatasi 4 MB per permintaan. Browser memampatkan tiap foto ke ≤ 1,2 MB sebelum dikirim.
+- Rate limit disimpan di tabel `rate_limits` karena memori tidak dibagi antar-instance fungsi.
+- Migrasi (`prisma migrate deploy`) hanya berjalan pada build Production, tidak pada preview deployment.
 
 ---
 
@@ -502,11 +509,8 @@ Tim capstone **A26-CS119** · **Asah 2026**
 Semua panggilan `/api` dijawab MSW dari `frontend/src/mocks/` (data dummy, hilang saat halaman dimuat ulang). Login admin mock: `owner` / `dummy-owner`. Belum dimock: unduh foto dan nota (PUB-04, PUB-05, ADM-14, ADM-15) serta fitur P1 (ADM-16 s.d. ADM-18). Tes front-end memakai handler yang sama.
 _Tentukan lisensi proyek ini, misalnya MIT, atau tulis "Hak cipta © 2026 Tim A26-CS119. Seluruh hak dilindungi." bila tidak open source._
 
-## Produksi (Render)
 Foto produk dan logo LAVE STREAT adalah milik UMKM LAVE STREAT dan hanya digunakan untuk keperluan prototype ini.
 
-- Service 1 (Express + front-end). Build: `npm ci --include=dev && npm run build -w frontend && npm run db:generate -w backend`. Start: `npm run db:deploy -w backend && node backend/src/server.js`.
-- Service 2 (FastAPI, root `ai-service`). Build: `pip install -r requirements.txt`. Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 <div align="center">
   <br />
   <sub>Dibuat dengan 💙 oleh tim A26-CS119 untuk capstone Asah 2026.</sub>

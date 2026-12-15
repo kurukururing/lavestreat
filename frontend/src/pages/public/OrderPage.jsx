@@ -40,7 +40,13 @@ import {
   wording,
 } from '@/features/order-form/public-order';
 import { CatalogError, Money } from '@/features/public/Money';
-import { PHOTO_MAX_BYTES, PHOTO_TYPES, formatBytes, shrinkPhoto } from '@/lib/image';
+import {
+  PHOTO_MAX_BYTES,
+  PHOTO_TYPES,
+  PHOTO_UPLOAD_MAX_BYTES,
+  formatBytes,
+  shrinkPhoto,
+} from '@/lib/image';
 import { newId } from '@/lib/utils';
 
 const STEPS = ['Layanan', 'Metode', 'Data', 'Ringkasan'];
@@ -220,13 +226,23 @@ export function OrderPage() {
     setPhotoDetail(lastFail?.detail ?? '');
     for (const p of added.filter((x) => x.file)) {
       const small = await shrinkPhoto(p.file);
+      // Browser gagal mengompres (mis. format tak terbaca): berkas asli terlalu besar untuk dikirim.
+      const tooBig = small.size > PHOTO_UPLOAD_MAX_BYTES;
+      const failed = {
+        status: 'failed',
+        error: 'Terlalu besar',
+        detail: 'Foto tidak bisa diperkecil otomatis. Coba foto lain atau tangkapan layar.',
+      };
       setPhotos((list) =>
         list.map((x) =>
-          x.id === p.id
-            ? { ...x, file: small, status: 'success', size: formatBytes(small.size) }
-            : x,
+          x.id !== p.id
+            ? x
+            : tooBig
+              ? { ...x, ...failed, file: undefined }
+              : { ...x, file: small, status: 'success', size: formatBytes(small.size) },
         ),
       );
+      if (tooBig) setPhotoDetail(failed.detail);
     }
   }
 

@@ -5,8 +5,11 @@ export { MAX_ADVANCE_DAYS, SHIPPING, SLOTS } from '@lavestreat/shared';
 export const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 export const CUSTOMER_PHOTO_MAX = 3;
 export const ADMIN_PHOTO_MAX_PER_KIND = 5;
-/** Batas body multipart (AUDIT D-02): 3 × 5 MB ditambah field lain. */
-export const MULTIPART_MAX_BYTES = 16 * 1024 * 1024;
+/**
+ * Batas body multipart. Vercel menolak body fungsi di atas 4,5 MB sebelum sampai ke Express,
+ * jadi batasnya 4 MB; browser memampatkan tiap foto agar 3 foto muat (frontend lib/image.js).
+ */
+export const MULTIPART_MAX_BYTES = 4 * 1024 * 1024;
 
 /** Sesi admin 12 jam (SEC-05). */
 export const SESSION_COOKIE = 'ls_session';

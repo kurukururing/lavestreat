@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { publicOrderSchema } from '@lavestreat/shared/schemas';
 import { describe, expect, test } from 'vitest';
 import { normalizePhone, phoneFragment } from '../src/lib/phone.js';
@@ -114,20 +115,20 @@ describe('validasi Zod (API 1.2)', () => {
 });
 
 describe('pemblokir percobaan lacak (SEC-04)', () => {
-  test('lebih dari 15 gagal dalam jendela memblokir IP itu saja', () => {
-    const guard = createTrackGuard();
+  test('lebih dari 15 gagal dalam jendela memblokir IP itu saja', async () => {
+    const guard = createTrackGuard({ prefix: `t-${randomUUID()}:` });
     const req = { ip: '203.0.113.9' };
     const other = { ip: '203.0.113.10' };
-    const pass = (r) => {
+    const pass = async (r) => {
       let error;
-      guard.middleware(r, {}, (e) => (error = e));
+      await guard.middleware(r, {}, (e) => (error = e));
       return !error;
     };
-    for (let i = 0; i < 15; i++) guard.miss(req);
-    expect(pass(req)).toBe(true);
-    guard.miss(req);
-    expect(pass(req)).toBe(false);
-    expect(pass(other)).toBe(true);
+    for (let i = 0; i < 15; i++) await guard.miss(req);
+    expect(await pass(req)).toBe(true);
+    await guard.miss(req);
+    expect(await pass(req)).toBe(false);
+    expect(await pass(other)).toBe(true);
   });
 });
 

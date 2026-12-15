@@ -12,11 +12,11 @@ import { adminRouter } from './modules/admin/routes.js';
 import { publicRouter } from './modules/orders/publicRoutes.js';
 
 /**
- * @param {{ distDir: string, trustProxyHops: number }} options
+ * @param {{ distDir: string, trustProxyHops: number, rateLimitPrefix?: string }} options
  */
-export function createApp({ distDir, trustProxyHops }) {
+export function createApp({ distDir, trustProxyHops, rateLimitPrefix }) {
   const app = express();
-  // Tanpa ini req.ip selalu IP proxy Render, rate limit dan hash IP jadi salah.
+  // Tanpa ini req.ip selalu IP proxy Vercel, rate limit dan hash IP jadi salah.
   app.set('trust proxy', trustProxyHops);
   app.disable('x-powered-by');
   // requestId (X-Request-Id) dan log tanpa PII (NFR-09).
@@ -37,8 +37,8 @@ export function createApp({ distDir, trustProxyHops }) {
   app.use(express.json());
   app.use(cookieParser());
 
-  // Limiter dibuat per instance agar hitungan tidak bocor antar instance (dan antar tes).
-  const limiters = createLimiters();
+  // Hitungan ada di database, dibagi semua instance fungsi Vercel dengan prefix yang sama.
+  const limiters = createLimiters({ prefix: rateLimitPrefix });
   app.use('/api/public', publicRouter(limiters));
   app.use('/api/admin', adminRouter(limiters));
 

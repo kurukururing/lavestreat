@@ -40,7 +40,7 @@ export function publicRouter(limiters) {
   const loadTracked = async (req) => {
     const order = await findPublicOrder(req.params.code);
     if (!order) {
-      limiters.trackGuard.miss(req);
+      await limiters.trackGuard.miss(req);
       throw new AppError(404, 'NOT_FOUND', TRACK_NOT_FOUND);
     }
     return order;

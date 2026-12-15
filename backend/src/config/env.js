@@ -26,16 +26,16 @@ if (!parsed.success) {
   throw new Error(`Environment tidak valid: ${names}`);
 }
 
-// Tanpa ini semua pengunjung di Render terlihat ber-IP proxy yang sama: rate limit dan blokir
+// Tanpa ini semua pengunjung di Vercel terlihat ber-IP proxy yang sama: rate limit dan blokir
 // lacak menjadi global (satu orang bisa memblokir semua). Gagal saat start, bukan diam-diam.
 if (parsed.data.NODE_ENV === 'production' && parsed.data.TRUST_PROXY_HOPS === 0) {
-  throw new Error('Environment tidak valid: TRUST_PROXY_HOPS wajib >= 1 di produksi (Render: 1).');
+  throw new Error('Environment tidak valid: TRUST_PROXY_HOPS wajib >= 1 di produksi (Vercel: 1).');
 }
 
 export const env = {
   ...parsed.data,
   // Dibandingkan persis dengan header Origin, jadi buang garis miring atau path di belakang.
   APP_ORIGIN: new URL(parsed.data.APP_ORIGIN).origin,
-  // Relatif terhadap backend/, bukan cwd, karena Render menjalankan dari root repo.
+  // Relatif terhadap backend/, bukan cwd, karena server bisa dijalankan dari root repo.
   FRONTEND_DIST_DIR: path.resolve(backendRoot, parsed.data.FRONTEND_DIST_DIR),
 };

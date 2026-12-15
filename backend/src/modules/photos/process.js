@@ -58,14 +58,14 @@ export function multipartFiles(maxFiles) {
   }).array('files[]', maxFiles);
 
   return (req, res, next) => {
-    // Batas total body multipart (AUDIT D-02); batas per berkas di atas tidak membatasi jumlahnya.
+    // Batas total body multipart (batas body Vercel); batas per berkas tidak membatasi jumlahnya.
     if (
       req.is('multipart/form-data') &&
       Number(req.headers['content-length']) > MULTIPART_MAX_BYTES
     ) {
       // Buang sisa body tanpa menyimpannya lalu jawab; menjawab lebih dulu memutus koneksi
       // dan klien hanya melihat galat jaringan (pola yang sama dengan body-parser).
-      const err = uploadInvalid('Total ukuran unggahan lebih dari 16 MB.');
+      const err = uploadInvalid('Total ukuran unggahan lebih dari 4 MB.');
       req.resume();
       return req.once('end', () => next(err));
     }

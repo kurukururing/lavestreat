@@ -1,3 +1,16 @@
+# Vercel membaca pyproject.toml lebih dulu dan mengabaikan requirements.txt bila file ini ada.
+# Tanpa [project].dependencies, FastAPI tidak ter-install dan fungsi gagal start
+# (500 FUNCTION_INVOCATION_FAILED). Samakan dengan requirements.txt (dipakai CI).
+[project]
+name = "lavestreat-ai"
+version = "0.0.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.54.0",
+    "pydantic==2.14.4",
+]
+
 [tool.ruff]
 target-version = "py313"
 line-length = 100

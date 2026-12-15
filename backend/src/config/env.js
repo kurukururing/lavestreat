@@ -14,7 +14,7 @@ const schema = z.object({
   // Penanda tangan token sesi admin (jose HS256): minimal 32 karakter agar kunci cukup kuat.
   SESSION_SECRET: z.string().min(32),
   IP_HASH_SALT: z.string().min(16),
-  AI_SERVICE_URL: z.url().default('https://api-estimasi-cuci-sepatu-lava-stree.vercel.app'),
+  AI_SERVICE_URL: z.url().default('http://localhost:8000'),
   AI_INTERNAL_KEY: z.string().default(''),
   AI_TIMEOUT_MS: z.coerce.number().int().positive().default(10_000),
 });

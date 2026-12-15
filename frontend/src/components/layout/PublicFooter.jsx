@@ -30,7 +30,8 @@ function IconLine({ icon: Icon, children }) {
   return (
     <p className="flex items-start gap-2 text-sm text-inverse-muted-foreground">
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-      <span className="min-w-0">{children}</span>
+      {/* Email tanpa spasi melebihi kolom 2-grid di 360 px; izinkan pecah di mana saja. */}
+      <span className="min-w-0 wrap-anywhere">{children}</span>
     </p>
   );
 }
@@ -82,7 +83,11 @@ export function PublicFooter({ compact = false }) {
           </Column>
           <Column title="Kontak">
             <IconLine icon={Phone}>WhatsApp {BUSINESS.whatsapp}</IconLine>
-            <IconLine icon={Mail}>{BUSINESS.email}</IconLine>
+            <IconLine icon={Mail}>
+              {/* Titik putus setelah @ agar di 360 px terbaca "lavestreat@ / gmail.com". */}
+              {BUSINESS.email.split('@')[0]}@<wbr />
+              {BUSINESS.email.split('@')[1]}
+            </IconLine>
             <IconLine icon={AtSign}>{BUSINESS.instagram}</IconLine>
           </Column>
           <div className="col-span-2 lg:col-span-1">

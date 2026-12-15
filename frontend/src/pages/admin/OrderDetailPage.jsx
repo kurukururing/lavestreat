@@ -207,7 +207,7 @@ function OrderDetail({ order, setOrder, reload }) {
     } catch (err) {
       toast.error(
         errorCode(err) === 'AI_UNAVAILABLE'
-          ? 'Layanan AI tidak tersedia. Coba lagi nanti.'
+          ? 'Draft tidak tersedia saat ini. Coba lagi nanti.'
           : errorMessage(err, 'Draf gagal dibuat.'),
       );
     } finally {

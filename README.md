@@ -243,7 +243,7 @@ flowchart LR
 | **Front-end** | React 19, React Router 8, Vite 8, Tailwind CSS 4, Radix UI (pola shadcn/ui), Lucide Icons, Recharts, Sonner, Axios |
 | **Back-end** | Node.js 24, Express 5, Prisma 7 (`@prisma/adapter-pg`), Zod, Helmet, compression |
 | **Database** | PostgreSQL (Neon) |
-| **AI service** | Python 3.13, FastAPI, Pydantic, Uvicorn, Google Gemini (`google-genai`), scikit-learn |
+| **AI service** | Python 3.13, FastAPI, Pydantic, Uvicorn, API tim Gen AI di Vercel (model estimasi dan Google Gemini) |
 | **Data science** | pandas, scikit-learn, joblib, Jupyter Notebook |
 | **Pengujian** | Vitest, Testing Library, MSW (mock API), Supertest, Playwright (E2E), pytest |
 | **Kualitas kode** | ESLint, Prettier, Ruff, gitleaks |
@@ -401,8 +401,7 @@ Salin `.env.example` ke `backend/.env` (back-end + skrip) dan ke `ai-service/.en
 | `PORT` | `8000` | Port FastAPI |
 | `AI_INTERNAL_KEY` | _sama dengan back-end_ | Memverifikasi panggilan dari back-end |
 | `ML_ESTIMATOR_URL` | _URL `/predict` tim Gen AI_ | Model estimasi durasi. Kosong atau mati: Express memakai baseline |
-| `GEMINI_API_KEY` | _API key_ | Kunci Google Gemini |
-| `GEMINI_MODEL` | _nama model_ | Model Gemini yang dipakai |
+| `GEMINI_MODEL` | _nama model_ | Label model yang dicatat pada draf after-care. Kunci Gemini ada di proyek Vercel tim Gen AI |
 | `DOCS_ENABLED` | `false` | `true` untuk mengaktifkan `/docs` (Swagger) |
 
 </details>

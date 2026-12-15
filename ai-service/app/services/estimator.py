@@ -1,10 +1,7 @@
-"""Penerjemah kontrak PRD 13.4 ke model estimasi tim Gen AI (ML_ESTIMATOR_URL)."""
-
-import json
-import os
-import urllib.request
+"""Penerjemah kontrak PRD 13.4 ke API tim Gen AI (host ML_ESTIMATOR_URL)."""
 
 from app.schemas.predict import DurationRequest, UpstreamResponse
+from app.services import upstream
 
 # Kode katalog → (kode model, est_days_hint, bahan sepatu). Model hanya mengenal
 # FAST/DEEP/EXPRESS/UNYELLOW/REPAINT/REGLUE, jadi layanan lain dipetakan ke yang terdekat.
@@ -22,21 +19,35 @@ SERVICE_MAP: dict[str, tuple[str, int, str]] = {
     "EXPRESS": ("EXPRESS", 1, "canvas"),
 }
 
-# Di bawah AI_TIMEOUT_MS Express (10 detik) agar Express menerima 503, bukan timeout sendiri.
-UPSTREAM_TIMEOUT_S = 8
+# Nama tampilan dari shared/src (CATALOG) agar draf after-care menyebut layanan asli (AC-06.3),
+# bukan kode model seperti DEEP.
+SERVICE_NAMES: dict[str, str] = {
+    "EASY": "Easy Clean",
+    "MEDIUM": "Medium Clean",
+    "KIDS": "Kids Shoes",
+    "DEEP": "Deep Clean",
+    "WHITE": "White Clean",
+    "LEATHER": "Leather Clean",
+    "SUEDE": "Suede Clean",
+    "BOOTS": "Boots Clean",
+    "EXPRESS": "Express Clean",
+}
 
 
 class UnknownService(ValueError):
     pass
 
 
-def to_model_input(req: DurationRequest) -> dict:
-    """Pilih layanan dengan hint terlama sebagai layanan utama (model hanya terima satu)."""
-    unknown = [s for s in req.services if s not in SERVICE_MAP]
+def primary_service(services: list[str]) -> tuple[str, int, str]:
+    """Layanan dengan hint terlama menjadi layanan utama (model hanya terima satu)."""
+    unknown = [s for s in services if s not in SERVICE_MAP]
     if unknown:
         raise UnknownService(unknown[0])
-    primary = max(req.services, key=lambda s: SERVICE_MAP[s][1])
-    code, hint, material = SERVICE_MAP[primary]
+    return SERVICE_MAP[max(services, key=lambda s: SERVICE_MAP[s][1])]
+
+
+def to_model_input(req: DurationRequest) -> dict:
+    code, hint, material = primary_service(req.services)
     # dirt_level dan active_queue_count tidak ada di PRD, jadi memakai default model.
     return {
         "primary_catalog_code": code,
@@ -51,13 +62,5 @@ def to_model_input(req: DurationRequest) -> dict:
 
 
 def call_model(payload: dict) -> UpstreamResponse:
-    """POST ke ML_ESTIMATOR_URL. Galat jaringan, status non-2xx, atau respons tak valid melempar."""
-    url = os.environ["ML_ESTIMATOR_URL"]
-    request = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=UPSTREAM_TIMEOUT_S) as res:
-        return UpstreamResponse.model_validate_json(res.read())
+    """POST /predict. Galat jaringan, status non-2xx, atau respons tak valid melempar."""
+    return UpstreamResponse.model_validate_json(upstream.post("predict", payload))

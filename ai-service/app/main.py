@@ -2,7 +2,7 @@ import os
 
 from fastapi import FastAPI
 
-from app.routers import health, predict
+from app.routers import genai, health, predict
 
 # /docs hanya aktif bila DOCS_ENABLED=true (PRD 13.4).
 _docs = os.getenv("DOCS_ENABLED", "false").lower() == "true"
@@ -16,3 +16,4 @@ app = FastAPI(
 
 app.include_router(health.router)
 app.include_router(predict.router)
+app.include_router(genai.router)

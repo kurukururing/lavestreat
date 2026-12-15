@@ -202,6 +202,21 @@ describe('PUB-02 POST /api/public/orders', () => {
     expect(await prisma.order.count()).toBe(0);
   });
 
+  test('body multipart lebih dari 16 MB ditolak sebelum diurai (AUDIT D-02)', async () => {
+    let req = request(app).post('/api/public/orders').set('X-Forwarded-For', freshIp());
+    req = req.field('data', JSON.stringify(orderBody()));
+    // Tiap berkas di bawah 5 MB; totalnya ±18 MB.
+    for (let i = 0; i < 4; i++)
+      req = req.attach('files[]', Buffer.alloc(4.5 * 1024 * 1024), `f${i}.jpg`);
+    const res = await req;
+    expect(res.status).toBe(422);
+    expect(res.body.error).toMatchObject({
+      code: 'UPLOAD_INVALID',
+      message: 'Total ukuran unggahan lebih dari 16 MB.',
+    });
+    expect(await prisma.order.count()).toBe(0);
+  });
+
   test('rate limit 5 per jam per IP, IP lain tidak terpengaruh (SEC-04, trust proxy)', async () => {
     const ip = freshIp();
     const send = (from) =>

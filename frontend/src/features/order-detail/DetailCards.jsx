@@ -44,12 +44,14 @@ function orderSummary(order) {
 
 export function CustomerCard({ order, summary = false, className }) {
   const { customer } = order;
+  // Nama yang ditulis pada pesanan ini; customer.name berganti ke nama pesanan terbaru (BR-06).
+  const name = order.customer_name_snapshot;
   return (
     <Card className={cn('flex flex-col gap-3 sm:flex-row sm:items-center', className)}>
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <Avatar name={customer.name} />
+        <Avatar name={name} />
         <div className="min-w-0">
-          <h2 className="font-heading text-base font-semibold">{customer.name}</h2>
+          <h2 className="font-heading text-base font-semibold">{name}</h2>
           <p className="text-sm text-muted-foreground">
             {summary
               ? orderSummary(order)

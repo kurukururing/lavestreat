@@ -460,7 +460,15 @@ function parseChatText(text) {
   if (fulfillment === 'pickup' && !area) uncertain.push('area');
   uncertain.push('scheduled_date');
   if (!slot) uncertain.push('scheduled_slot');
-  return { fields, uncertain_fields: uncertain, confidence: {}, ambiguous: false };
+  // Bentuk sama dengan backend: confidence biner per field, ambiguous dari heuristik teks (EC-28).
+  const checked = ['customer.name', 'customer.phone', 'items', 'fulfillment'];
+  if (fulfillment === 'pickup') checked.push('area');
+  checked.push('scheduled_date', 'scheduled_slot');
+  const confidence = Object.fromEntries(checked.map((f) => [f, uncertain.includes(f) ? 0 : 1]));
+  const phones = new Set(text.match(/(?:\+?62|0)8\d{7,12}\b/g)?.map(normalizePhone) ?? []);
+  const names = text.match(/\b(?:atas\s+nama|nama)\b\s*[:=]?\s*\S/gi) ?? [];
+  const ambiguous = phones.size > 1 || names.length > 1;
+  return { fields, uncertain_fields: uncertain, confidence, ambiguous };
 }
 
 // Handler

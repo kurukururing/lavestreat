@@ -75,8 +75,8 @@ export function PublicHeader({ mobile = 'default', title }) {
           to="/"
           aria-label="Lave Streat, beranda"
           className={cn(
-            'rounded-md focus-visible:focus-ring',
-            mobile === 'back' && 'hidden lg:block',
+            'flex min-h-11 items-center rounded-md focus-visible:focus-ring',
+            mobile === 'back' && 'hidden lg:flex',
           )}
         >
           <Logo />

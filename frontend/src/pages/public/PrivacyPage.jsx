@@ -18,7 +18,7 @@ const SECTIONS = [
   {
     icon: Sparkles,
     title: 'Pihak ketiga',
-    text: 'Bila fitur AI aktif, sebagian teks pesanan dikirim ke Google Gemini. Bila peta aktif, peramban Anda menghubungi OpenStreetMap.',
+    text: 'Bila fitur AI aktif, nama depan, nama layanan, dan teks chat yang ditempel pemilik dikirim ke layanan AI tim pengembang (berjalan di Vercel) yang memakai Google Gemini tier gratis. Google dapat memakai data tersebut untuk meningkatkan produknya, karena itu prototype ini hanya memakai data dummy. Bila peta aktif, peramban Anda menghubungi OpenStreetMap.',
   },
   {
     icon: Trash2,
@@ -31,6 +31,9 @@ const SECTIONS = [
 export function PrivacyPage() {
   return (
     <Container className="flex flex-col gap-6 pt-6 pb-16 lg:gap-8 lg:pt-12 lg:pb-24">
+      {/* PageHeader (berisi h1) disembunyikan di ponsel sesuai Figma; h1 ini menggantikannya
+          untuk pembaca layar agar halaman tetap punya judul utama. */}
+      <h1 className="sr-only lg:hidden">Kebijakan privasi</h1>
       <PageHeader
         className="hidden lg:flex"
         crumbs={[{ label: 'Beranda', to: '/' }, { label: 'Privasi' }]}
@@ -41,7 +44,7 @@ export function PrivacyPage() {
         <aside className="flex flex-col gap-4 lg:order-last">
           <div>
             <h2 className="font-heading text-h1 text-brand-900 lg:text-h2">Catatan privasi</h2>
-            <p className="text-sm text-muted-foreground">Diperbarui 20 Nov 2026</p>
+            <p className="text-sm text-muted-foreground">Diperbarui 15 Des 2026</p>
           </div>
           <Alert type="warning" title="Ini prototype">
             Aplikasi ini adalah prototype tugas Asah 2026. Jangan memasukkan data pribadi asli.

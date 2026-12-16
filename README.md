@@ -1,6 +1,10 @@
+<a name="readme-top"></a>
+
 <div align="center">
 
 <img src=".github/readme/banner.webp" alt="LAVE STREAT: Sepatu bersih lagi, tanpa keluar rumah." width="100%" />
+
+<br />
 
 # LAVE STREAT
 
@@ -9,32 +13,39 @@ Pembeli memesan dan melacak dari ponsel. Pemilik usaha mengelola antrean, foto, 
 
 <p>
   <a href="https://github.com/kurukururing/lavestreat/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/kurukururing/lavestreat/actions/workflows/ci.yml/badge.svg" /></a>
-  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white" />
-  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white" />
-  <img alt="Status: prototype" src="https://img.shields.io/badge/status-prototype-F59E0B" />
-  <img alt="Data: dummy" src="https://img.shields.io/badge/data-dummy-64748B" />
+  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white&style=flat-square" />
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white&style=flat-square" />
+  <img alt="Status: prototype" src="https://img.shields.io/badge/status-prototype-F59E0B?style=flat-square" />
+  <img alt="Data: dummy" src="https://img.shields.io/badge/data-dummy-64748B?style=flat-square" />
 </p>
 
 <p>
-  <img alt="React" src="https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB" />
-  <img alt="Vite" src="https://img.shields.io/badge/Vite_8-646CFF?logo=vite&logoColor=white" />
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS_4-0F172A?logo=tailwindcss&logoColor=38BDF8" />
-  <img alt="Express" src="https://img.shields.io/badge/Express_5-000000?logo=express&logoColor=white" />
-  <img alt="Prisma" src="https://img.shields.io/badge/Prisma_7-2D3748?logo=prisma&logoColor=white" />
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL_(Neon)-4169E1?logo=postgresql&logoColor=white" />
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
-  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white" />
-  <img alt="Google Gemini" src="https://img.shields.io/badge/Gen_AI-Gemini-8E75B2?logo=googlegemini&logoColor=white" />
-  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white" />
+  <img alt="React" src="https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB&style=flat-square" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite_8-646CFF?logo=vite&logoColor=white&style=flat-square" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS_4-0F172A?logo=tailwindcss&logoColor=38BDF8&style=flat-square" />
+  <img alt="Express" src="https://img.shields.io/badge/Express_5-000000?logo=express&logoColor=white&style=flat-square" />
+  <img alt="Prisma" src="https://img.shields.io/badge/Prisma_7-2D3748?logo=prisma&logoColor=white&style=flat-square" />
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL_(Neon)-4169E1?logo=postgresql&logoColor=white&style=flat-square" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square" />
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white&style=flat-square" />
+  <img alt="Google Gemini" src="https://img.shields.io/badge/Gen_AI-Gemini-8E75B2?logo=googlegemini&logoColor=white&style=flat-square" />
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white&style=flat-square" />
 </p>
 
 <p>
-  <a href="#-tentang-proyek"><b>Tentang</b></a> ·
-  <a href="#-tampilan"><b>Tampilan</b></a> ·
-  <a href="#-fitur-utama"><b>Fitur</b></a> ·
-  <a href="#-fitur-ai-dan-gen-ai"><b>AI</b></a> ·
-  <a href="#-memulai"><b>Memulai</b></a> ·
-  <a href="#-dokumentasi-api"><b>API</b></a>
+  <img alt="9 layanan cuci" src="https://img.shields.io/badge/Layanan_cuci-9-2563EB?labelColor=0B3A5F&style=for-the-badge" />
+  <img alt="3 fitur AI" src="https://img.shields.io/badge/Fitur_AI-3-7C3AED?labelColor=0B3A5F&style=for-the-badge" />
+  <img alt="4 langkah pesan" src="https://img.shields.io/badge/Langkah_pesan-4-2563EB?labelColor=0B3A5F&style=for-the-badge" />
+  <img alt="MAE model 0,35 hari" src="https://img.shields.io/badge/MAE_model-0%2C35_hari-16A34A?labelColor=0B3A5F&style=for-the-badge" />
+</p>
+
+<p>
+  <a href="#-tentang-proyek"><b>💡 Tentang</b></a> &nbsp;·&nbsp;
+  <a href="#-tampilan"><b>🚀 Tampilan</b></a> &nbsp;·&nbsp;
+  <a href="#-fitur-utama"><b>✨ Fitur</b></a> &nbsp;·&nbsp;
+  <a href="#-fitur-ai-dan-gen-ai"><b>🤖 AI</b></a> &nbsp;·&nbsp;
+  <a href="#-memulai"><b>🏁 Memulai</b></a> &nbsp;·&nbsp;
+  <a href="#-dokumentasi-api"><b>📚 API</b></a>
 </p>
 
 </div>
@@ -48,15 +59,18 @@ README disusun dari yang paling umum ke yang paling teknis. Berhenti di bagian y
 
 | Anda adalah... | Baca bagian |
 | --- | --- |
-| **Penilai atau orang yang baru melihat proyek** | [Tentang proyek](#-tentang-proyek) → [Tampilan](#-tampilan) → [Fitur utama](#-fitur-utama) → [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai) |
-| **Pemilik usaha atau admin** | [Tampilan](#-tampilan) → [Fitur utama](#-fitur-utama) → [Alur status pesanan](#-alur-status-pesanan) |
-| **Developer yang ingin menjalankan aplikasi** | [Memulai](#-memulai) → [Variabel lingkungan](#-variabel-lingkungan) → [Perintah yang tersedia](#-perintah-yang-tersedia) |
-| **Developer yang ingin memahami AI** | [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai) → [Dokumentasi API](#-dokumentasi-api) → [Arsitektur](#-arsitektur) |
-| **Yang akan men-deploy** | [Deployment](#-deployment-vercel) |
+| 🎓 **Penilai atau orang yang baru melihat proyek** | [Tentang proyek](#-tentang-proyek) → [Tampilan](#-tampilan) → [Fitur utama](#-fitur-utama) → [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai) |
+| 🧑‍💼 **Pemilik usaha atau admin** | [Tampilan](#-tampilan) → [Fitur utama](#-fitur-utama) → [Alur status pesanan](#-alur-status-pesanan) |
+| 💻 **Developer yang ingin menjalankan aplikasi** | [Memulai](#-memulai) → [Variabel lingkungan](#-variabel-lingkungan) → [Perintah yang tersedia](#-perintah-yang-tersedia) |
+| 🤖 **Developer yang ingin memahami AI** | [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai) → [Dokumentasi API](#-dokumentasi-api) → [Arsitektur](#-arsitektur) |
+| 🚢 **Yang akan men-deploy** | [Deployment](#-deployment-vercel) |
 
 ---
 
 ## 📑 Daftar isi
+
+<details open>
+<summary><b>Tampilkan / sembunyikan daftar isi</b></summary>
 
 1. [Tentang proyek](#-tentang-proyek)
 2. [Tampilan](#-tampilan)
@@ -80,6 +94,10 @@ README disusun dari yang paling umum ke yang paling teknis. Berhenti di bagian y
 16. [Pemenuhan kriteria capstone](#-pemenuhan-kriteria-capstone)
 17. [Sumber dan referensi](#-sumber-dan-referensi)
 
+</details>
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## 💡 Tentang proyek
@@ -101,6 +119,8 @@ Ada tiga masalah konkret yang mendasari fitur AI di aplikasi ini.
 
 Detail solusinya ada di [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai).
 
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## 🚀 Tampilan
@@ -111,6 +131,7 @@ Untuk mencoba **tanpa back-end dan database**, jalankan front-end dalam [mode mo
 | --- | --- |
 | `owner` / `dummy-owner` | `LS-7K3M9QW2` (menunggu konfirmasi) · `LS-H4TR8WN5` (diterima) · `LS-P2XN5DK7` (diproses) · `LS-B9CF3KA4` (selesai) · `LS-M6VJ2ET8` (diambil/diantar) · `LS-R8YT4AZ3` (dibatalkan) |
 
+> [!NOTE]
 > Semua screenshot di bawah diambil dari **mode mock** dengan data dummy.
 
 ### Portal pembeli (responsif, dirancang untuk ponsel)
@@ -144,43 +165,48 @@ Untuk mencoba **tanpa back-end dan database**, jalankan front-end dalam [mode mo
   </tr>
 </table>
 
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## ✨ Fitur utama
 
 ### 👟 Portal pembeli
 
-- **Katalog layanan dan tarif**: 9 layanan (Easy, Medium, Deep, White, Leather, Suede, Boots, Kids, Express), 2 add-on (Unyellowing, Fast Track), dan 2 produk perawatan.
-- **Pesan online dalam 4 langkah**: pilih layanan → metode (**dijemput kurir** atau **antar sendiri**) → data diri → ringkasan, termasuk unggah foto kondisi sepatu.
-- **Ongkir flat per area**: Sidoarjo Rp5.000, Surabaya Rp10.000, antar sendiri gratis. Total final selalu dihitung ulang oleh server.
-- **Lacak pesanan dengan ID** (`LS-XXXXXXXX`): linimasa status, estimasi selesai, ringkasan biaya, foto sebelum/sesudah, dan nota.
-- **Galeri sebelum-sesudah** dengan slider perbandingan.
-- Halaman **Cara kerja**, **Kontak**, dan **Privasi**.
+- 📋 **Katalog layanan dan tarif**: 9 layanan (Easy, Medium, Deep, White, Leather, Suede, Boots, Kids, Express), 2 add-on (Unyellowing, Fast Track), dan 2 produk perawatan.
+- 🛒 **Pesan online dalam 4 langkah**: pilih layanan → metode (**dijemput kurir** atau **antar sendiri**) → data diri → ringkasan, termasuk unggah foto kondisi sepatu.
+- 🚚 **Ongkir flat per area**: Sidoarjo Rp5.000, Surabaya Rp10.000, antar sendiri gratis. Total final selalu dihitung ulang oleh server.
+- 🔎 **Lacak pesanan dengan ID** (`LS-XXXXXXXX`): linimasa status, estimasi selesai, ringkasan biaya, foto sebelum/sesudah, dan nota.
+- 🖼️ **Galeri sebelum-sesudah** dengan slider perbandingan.
+- 📄 Halaman **Cara kerja**, **Kontak**, dan **Privasi**.
 
 ### 🧑‍💼 Panel admin
 
-- **Login pemilik** berbasis sesi.
-- **Antrean pesanan** dengan filter status, pencarian ID/nama/nomor, dan paginasi.
-- **Konfirmasi dan ubah status** maju atau mundur satu langkah (mundur wajib disertai catatan), serta pembatalan.
-- **Pesanan baru manual** dan **isi otomatis dari teks chat WhatsApp** dengan AI; hasilnya tetap diperiksa admin sebelum disimpan. 🤖
-- **Estimasi durasi pengerjaan (AI)** yang bisa dikoreksi manual (1–14 hari). 🤖
-- **Foto sebelum dan sesudah** per pesanan, serta **nota** yang bisa dipratinjau dan diunduh.
-- **Draf pesan aftercare** (tips perawatan setelah selesai) untuk disalin ke WhatsApp. 🤖
-- **Data pelanggan** beserta riwayat pesanannya.
-- **Dasbor bisnis**: total pesanan, pendapatan, sebaran status, periode tersibuk per hari dan per jam, rasio jemput vs antar, layanan terlaris, dan akurasi estimasi.
+- 🔐 **Login pemilik** berbasis sesi.
+- 📥 **Antrean pesanan** dengan filter status, pencarian ID/nama/nomor, dan paginasi.
+- 🔁 **Konfirmasi dan ubah status** maju atau mundur satu langkah (mundur wajib disertai catatan), serta pembatalan.
+- ✍️ **Pesanan baru manual** dan **isi otomatis dari teks chat WhatsApp** dengan AI; hasilnya tetap diperiksa admin sebelum disimpan. 🤖
+- ⏱️ **Estimasi durasi pengerjaan (AI)** yang bisa dikoreksi manual (1–14 hari). 🤖
+- 📸 **Foto sebelum dan sesudah** per pesanan, serta **nota** yang bisa dipratinjau dan diunduh.
+- 💬 **Draf pesan aftercare** (tips perawatan setelah selesai) untuk disalin ke WhatsApp. 🤖
+- 👥 **Data pelanggan** beserta riwayat pesanannya.
+- 📊 **Dasbor bisnis**: total pesanan, pendapatan, sebaran status, periode tersibuk per hari dan per jam, rasio jemput vs antar, layanan terlaris, dan akurasi estimasi.
 
 ### ⚡ Kualitas
 
-- **Mobile-first** dan responsif, dengan bilah aksi lengket di ponsel.
-- **Performa**: halaman dimuat secara _lazy_, gambar WebP dimuat saat terlihat, _prefetch_ saat kursor mengarah ke tautan, kompresi gzip, dan cache aset jangka panjang.
-- **Keamanan**: `helmet` (CSP), IP disimpan dalam bentuk hash, rate limit, kunci internal antar-layanan, dan pemindaian rahasia `gitleaks` di CI.
-- **Aksesibilitas**: kontras warna diperiksa (≥ 4,5 : 1) dan navigasi papan ketik.
+- 📱 **Mobile-first** dan responsif, dengan bilah aksi lengket di ponsel.
+- ⚡ **Performa**: halaman dimuat secara _lazy_, gambar WebP dimuat saat terlihat, _prefetch_ saat kursor mengarah ke tautan, kompresi gzip, dan cache aset jangka panjang.
+- 🛡️ **Keamanan**: `helmet` (CSP), IP disimpan dalam bentuk hash, rate limit, kunci internal antar-layanan, dan pemindaian rahasia `gitleaks` di CI.
+- ♿ **Aksesibilitas**: kontras warna diperiksa (≥ 4,5 : 1) dan navigasi papan ketik.
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
 
 ---
 
 ## 🔄 Alur status pesanan
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B3A5F","primaryBorderColor":"#2563EB","lineColor":"#475569","secondaryColor":"#EFF6FF","tertiaryColor":"#F8FAFC","noteBkgColor":"#FEF3C7","noteTextColor":"#78350F","actorBkg":"#DBEAFE","actorBorder":"#2563EB","actorTextColor":"#0B3A5F","signalColor":"#475569"}}}%%
 stateDiagram-v2
     direction LR
     [*] --> pending_confirmation: Pesanan dari portal publik
@@ -208,11 +234,14 @@ stateDiagram-v2
 
 Item, jadwal, dan alamat hanya bisa diubah sebelum status **Diproses**. Status **Diambil/Diantar** dan **Dibatalkan** bersifat final. Estimasi AI hanya bisa dihitung saat status **Menunggu konfirmasi** atau **Diterima**, dan draf aftercare hanya bisa dibuat saat status **Selesai**.
 
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## 🧩 Arsitektur
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B3A5F","primaryBorderColor":"#2563EB","lineColor":"#475569","secondaryColor":"#EFF6FF","tertiaryColor":"#F8FAFC","noteBkgColor":"#FEF3C7","noteTextColor":"#78350F","actorBkg":"#DBEAFE","actorBorder":"#2563EB","actorTextColor":"#0B3A5F","signalColor":"#475569"}}}%%
 flowchart LR
     subgraph U[Pengguna]
         B[👟 Pembeli<br/>ponsel / browser]
@@ -250,6 +279,8 @@ flowchart LR
 - **`shared/`**: konstanta bersama (katalog, ongkir, label status) dipakai oleh front-end, back-end, dan mock.
 - **`data-science/`**: data dummy, notebook analisis bisnis, dan skrip pembuat data.
 
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## 🤖 Fitur AI dan Gen AI
@@ -262,7 +293,8 @@ flowchart LR
 | 2 | **Isi form dari teks chat WhatsApp** | **Gen AI** (Gemini) | Admin | `POST /api/admin/orders/parse-chat` | `POST /extract/order` | Admin mengisi form manual |
 | 3 | **Draf pesan aftercare** | **Gen AI** (Gemini) | Admin → pelanggan | `POST /api/admin/orders/:id/aftercare` | `POST /generate/aftercare` | Draf tidak dibuat; tidak ada template yang disimpan |
 
-Fitur 2 dan 3 memanfaatkan **API model proprietary Google Gemini** yang dibungkus oleh API tim Gen AI. Kunci Gemini ada di proyek Vercel tim Gen AI, tidak ada di repo ini.
+> [!NOTE]
+> Fitur 2 dan 3 memanfaatkan **API model proprietary Google Gemini** yang dibungkus oleh API tim Gen AI. Kunci Gemini ada di proyek Vercel tim Gen AI, tidak ada di repo ini.
 
 ---
 
@@ -277,6 +309,7 @@ Ini adalah masalah **regresi**: input berupa layanan, jumlah pasang, add-on, bah
 #### Alur kerja model
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B3A5F","primaryBorderColor":"#2563EB","lineColor":"#475569","secondaryColor":"#EFF6FF","tertiaryColor":"#F8FAFC","noteBkgColor":"#FEF3C7","noteTextColor":"#78350F","actorBkg":"#DBEAFE","actorBorder":"#2563EB","actorTextColor":"#0B3A5F","signalColor":"#475569"}}}%%
 flowchart LR
     D[Data riwayat pesanan<br/>dummy, 2.000 baris] --> F[Filter: treatment<br/>dan selesai<br/>1.713 baris]
     F --> E[Feature engineering<br/>express vs reguler]
@@ -298,7 +331,8 @@ flowchart LR
 | [`data-science/data/`](data-science/README.md) | 3.000 pesanan, 1.923 pelanggan, 4.586 item, dan 14.594 riwayat status (1 Januari s.d. 3 Desember 2026) | **Data dummy** buatan [`generate_dummy.py`](data-science/scripts/generate_dummy.py) dengan seed tetap. Dipakai untuk analisis bisnis dan dasbor |
 | [`data-science/data/processed/duration_dataset.csv`](data-science/data/processed/duration_dataset.csv) | 2.440 baris siap latih, dibagi `train`/`test` berdasarkan waktu (sebelum 1 Oktober 2026 = latih) | Kolom estimasi lama sengaja dibuang agar tidak terjadi kebocoran label |
 
-Semua data adalah buatan, jadi tidak ada data pribadi orang sungguhan.
+> [!NOTE]
+> Semua data adalah buatan, jadi tidak ada data pribadi orang sungguhan.
 
 #### Preprocessing
 
@@ -355,6 +389,7 @@ Model terbaik disimpan sebagai satu artefak `.joblib` berisi nama model, `Pipeli
 #### Penyajian model lewat FastAPI
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B3A5F","primaryBorderColor":"#2563EB","lineColor":"#475569","secondaryColor":"#EFF6FF","tertiaryColor":"#F8FAFC","noteBkgColor":"#FEF3C7","noteTextColor":"#78350F","actorBkg":"#DBEAFE","actorBorder":"#2563EB","actorTextColor":"#0B3A5F","signalColor":"#475569"}}}%%
 sequenceDiagram
     autonumber
     actor Admin
@@ -406,10 +441,12 @@ Dua fitur memakai **model bahasa proprietary (Google Gemini)** lewat API tim Gen
 
 #### B1. Isi form pesanan dari teks chat WhatsApp
 
-**Masalah:** admin menyalin informasi pesanan dari chat ke form secara manual.
-**Solusi:** admin menempel teks chat (maksimal 2.000 karakter), lalu AI mengekstrak datanya.
+| 😖 Masalah | 💡 Solusi |
+| --- | --- |
+| Admin menyalin informasi pesanan dari chat ke form secara manual. | Admin menempel teks chat (maksimal 2.000 karakter), lalu AI mengekstrak datanya. |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#0B3A5F","primaryBorderColor":"#2563EB","lineColor":"#475569","secondaryColor":"#EFF6FF","tertiaryColor":"#F8FAFC","noteBkgColor":"#FEF3C7","noteTextColor":"#78350F","actorBkg":"#DBEAFE","actorBorder":"#2563EB","actorTextColor":"#0B3A5F","signalColor":"#475569"}}}%%
 sequenceDiagram
     autonumber
     actor Admin
@@ -436,8 +473,9 @@ Yang dilakukan setiap lapisan:
 
 #### B2. Draf pesan aftercare
 
-**Masalah:** tips perawatan setelah sepatu selesai perlu disesuaikan dengan layanan dan bahan, dan menulisnya satu per satu memakan waktu.
-**Solusi:** saat status **Selesai**, admin menekan tombol buat draf; AI menulis pesan ramah yang bisa diedit dan disalin ke WhatsApp.
+| 😖 Masalah | 💡 Solusi |
+| --- | --- |
+| Tips perawatan setelah sepatu selesai perlu disesuaikan dengan layanan dan bahan, dan menulisnya satu per satu memakan waktu. | Saat status **Selesai**, admin menekan tombol buat draf; AI menulis pesan ramah yang bisa diedit dan disalin ke WhatsApp. |
 
 | Aturan | Nilai |
 | --- | --- |
@@ -469,12 +507,15 @@ Prompt dan pemanggilan Gemini berada di layanan tim Gen AI, bukan di repo ini (f
 
 ### Keterbatasan fitur AI
 
-- **Akurasi berasal dari data dummy.** Data durasi dibuat dari rumus, sehingga model pada dasarnya mempelajari ulang rumus itu. Angka seperti R² 93% **tidak boleh dibaca sebagai kinerja pada pesanan nyata**, yang juga dipengaruhi hal yang tidak tercatat.
-- **Dua fitur belum tersedia di form.** `dirt_level` dan `active_queue_count` dipakai model tetapi belum diisi dari aplikasi, jadi memakai nilai bawaan.
-- **Pemetaan layanan ke kode model masih manual.** Tabel di `ai-service/app/services/estimator.py` harus diubah bila katalog atau model berubah.
-- **Ekstraksi chat hanya mengembalikan satu pesanan** dan keyakinannya biner, bukan skor.
-- **Ketergantungan pihak ketiga.** Fitur AI bergantung pada API tim Gen AI dan kuota Gemini mereka.
-- **Pembagian data acak.** Notebook model memakai pembagian acak 80:20. Untuk menilai prediksi pesanan masa depan, pembagian berdasarkan waktu (seperti pada `duration_dataset.csv`) lebih jujur.
+> [!WARNING]
+> - **Akurasi berasal dari data dummy.** Data durasi dibuat dari rumus, sehingga model pada dasarnya mempelajari ulang rumus itu. Angka seperti R² 93% **tidak boleh dibaca sebagai kinerja pada pesanan nyata**, yang juga dipengaruhi hal yang tidak tercatat.
+> - **Dua fitur belum tersedia di form.** `dirt_level` dan `active_queue_count` dipakai model tetapi belum diisi dari aplikasi, jadi memakai nilai bawaan.
+> - **Pemetaan layanan ke kode model masih manual.** Tabel di `ai-service/app/services/estimator.py` harus diubah bila katalog atau model berubah.
+> - **Ekstraksi chat hanya mengembalikan satu pesanan** dan keyakinannya biner, bukan skor.
+> - **Ketergantungan pihak ketiga.** Fitur AI bergantung pada API tim Gen AI dan kuota Gemini mereka.
+> - **Pembagian data acak.** Notebook model memakai pembagian acak 80:20. Untuk menilai prediksi pesanan masa depan, pembagian berdasarkan waktu (seperti pada `duration_dataset.csv`) lebih jujur.
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
 
 ---
 
@@ -482,21 +523,26 @@ Prompt dan pemanggilan Gemini berada di layanan tim Gen AI, bukan di repo ini (f
 
 | Lapisan | Teknologi |
 | --- | --- |
-| **Front-end** | React 19, React Router 8, Vite 8, Tailwind CSS 4, Radix UI (pola shadcn/ui), Lucide Icons, Recharts, Sonner, Axios |
-| **Back-end** | Node.js 24, Express 5, Prisma 7 (`@prisma/adapter-pg`), Zod, Helmet, compression |
-| **Database** | PostgreSQL (Neon) |
-| **AI service** | Python 3.13, FastAPI, Pydantic, Uvicorn (hanya stdlib untuk memanggil API tim Gen AI) |
-| **Model ML** | pandas, NumPy, scikit-learn (`Pipeline`, `ColumnTransformer`, Linear Regression, Random Forest), joblib, matplotlib, seaborn |
-| **Gen AI** | Google Gemini lewat API tim Gen AI |
-| **Data science** | pandas, NumPy, matplotlib, Jupyter Notebook |
-| **Pengujian** | Vitest, Testing Library, MSW (mock API), Supertest, Playwright (E2E), pytest |
-| **Kualitas kode** | ESLint, Prettier, Ruff, gitleaks |
-| **CI/CD dan hosting** | GitHub Actions, Vercel |
-| **Desain** | Figma (hi-fi), font Poppins dan Inter |
+| 🎨 **Front-end** | React 19, React Router 8, Vite 8, Tailwind CSS 4, Radix UI (pola shadcn/ui), Lucide Icons, Recharts, Sonner, Axios |
+| ⚙️ **Back-end** | Node.js 24, Express 5, Prisma 7 (`@prisma/adapter-pg`), Zod, Helmet, compression |
+| 🗄️ **Database** | PostgreSQL (Neon) |
+| 🧠 **AI service** | Python 3.13, FastAPI, Pydantic, Uvicorn (hanya stdlib untuk memanggil API tim Gen AI) |
+| 📈 **Model ML** | pandas, NumPy, scikit-learn (`Pipeline`, `ColumnTransformer`, Linear Regression, Random Forest), joblib, matplotlib, seaborn |
+| ✨ **Gen AI** | Google Gemini lewat API tim Gen AI |
+| 🔬 **Data science** | pandas, NumPy, matplotlib, Jupyter Notebook |
+| 🧪 **Pengujian** | Vitest, Testing Library, MSW (mock API), Supertest, Playwright (E2E), pytest |
+| 🧹 **Kualitas kode** | ESLint, Prettier, Ruff, gitleaks |
+| 🚀 **CI/CD dan hosting** | GitHub Actions, Vercel |
+| 🎯 **Desain** | Figma (hi-fi), font Poppins dan Inter |
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
 
 ---
 
 ## 📁 Struktur folder
+
+<details open>
+<summary><b>Lihat struktur lengkap</b></summary>
 
 ```text
 lavestreat/
@@ -535,6 +581,10 @@ lavestreat/
 ├── .env.example
 └── playwright.config.js
 ```
+
+</details>
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
 
 ---
 
@@ -599,7 +649,8 @@ pip install -r requirements-dev.txt
 uvicorn app.main:app --reload      # http://localhost:8000
 ```
 
-Pastikan `AI_INTERNAL_KEY` **sama** di `backend/.env` dan `ai-service/.env`, dan `AI_SERVICE_URL` di back-end menunjuk ke `http://localhost:8000`.
+> [!IMPORTANT]
+> Pastikan `AI_INTERNAL_KEY` **sama** di `backend/.env` dan `ai-service/.env`, dan `AI_SERVICE_URL` di back-end menunjuk ke `http://localhost:8000`.
 
 > [!TIP]
 > Tanpa `ML_ESTIMATOR_URL` (URL API tim Gen AI), aplikasi tetap berjalan penuh. Tombol estimasi AI dan isi-otomatis akan menampilkan pesan "isi manual", dan estimasi memakai angka baseline.
@@ -611,11 +662,16 @@ curl http://localhost:8000/health
 # {"status":"ok"}
 ```
 
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## 🔑 Variabel lingkungan
 
-Salin `.env.example` ke `backend/.env` (back-end dan skrip) dan ke `ai-service/.env` (layanan AI). **Jangan pernah commit nilai asli.**
+Salin `.env.example` ke `backend/.env` (back-end dan skrip) dan ke `ai-service/.env` (layanan AI).
+
+> [!CAUTION]
+> **Jangan pernah commit nilai asli.**
 
 <details>
 <summary><b>Back-end</b> (<code>backend/.env</code>)</summary>
@@ -662,6 +718,8 @@ Salin `.env.example` ke `backend/.env` (back-end dan skrip) dan ke `ai-service/.
 
 </details>
 
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## 📚 Dokumentasi API
@@ -690,7 +748,8 @@ Semua rute ada di `/api`. Rute `/api/admin/*` memerlukan sesi login admin; rute 
 
 ### API `ai-service` (FastAPI, internal)
 
-Hanya dipanggil oleh Express. Semua endpoint selain `/health` memerlukan header `X-Internal-Key`.
+> [!NOTE]
+> Hanya dipanggil oleh Express. Semua endpoint selain `/health` memerlukan header `X-Internal-Key`.
 
 | Metode | Rute | Fungsi | Galat |
 | --- | --- | --- | --- |
@@ -749,21 +808,40 @@ curl -X POST http://localhost:8000/generate/aftercare \
 
 Bila `DOCS_ENABLED=true`, skema lengkap tersedia di `http://localhost:8000/docs`.
 
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## 🔧 Perintah yang tersedia
+
+**🧹 Kualitas dan tes**
 
 | Perintah | Fungsi |
 | --- | --- |
 | `npm run lint` | ESLint + cek format Prettier (seluruh repo) |
 | `npm run format` | Rapikan format dengan Prettier |
 | `npm run test:e2e` | Tes end-to-end Playwright (viewport 360 px dan 1280 px) |
+
+**🎨 Front-end**
+
+| Perintah | Fungsi |
+| --- | --- |
 | `npm run dev -w frontend` | Server dev Vite |
 | `npm run dev -w frontend -- --mode mock` | Server dev Vite dengan mock API (MSW) |
 | `npm run build -w frontend` | Build produksi front-end |
 | `npm run test -w frontend` | Tes unit/komponen front-end (Vitest) |
+
+**⚙️ Back-end**
+
+| Perintah | Fungsi |
+| --- | --- |
 | `npm run dev -w backend` | Express dengan auto-reload |
 | `npm run test -w backend` | Tes back-end (Vitest + Supertest) |
+
+**🗄️ Database dan admin**
+
+| Perintah | Fungsi |
+| --- | --- |
 | `npm run db:generate -w backend` | Generate Prisma Client |
 | `npm run db:migrate -w backend` | Buat dan jalankan migrasi (dev) |
 | `npm run db:deploy -w backend` | Jalankan migrasi (produksi) |
@@ -775,6 +853,8 @@ Bila `DOCS_ENABLED=true`, skema lengkap tersedia di `http://localhost:8000/docs`
 AI service (dari folder `ai-service/`): `ruff check .`, `ruff format .`, `pytest`.
 
 Data science (dari folder `data-science/`): lihat [`data-science/README.md`](data-science/README.md) untuk membuat ulang data dan menjalankan notebook.
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
 
 ---
 
@@ -788,7 +868,10 @@ Setiap _pull request_ dan _push_ ke `main` menjalankan [GitHub Actions](.github/
 | **ai-service** | `pip install` → `ruff check` → `ruff format --check` → `pytest` |
 | **secrets** | Pemindaian seluruh riwayat git dengan **gitleaks** |
 
-Tes back-end membutuhkan database uji. Jalankan `backend/docker-compose.test.yml` dan atur `TEST_DATABASE_URL` (contoh ada di berkas CI).
+> [!TIP]
+> Tes back-end membutuhkan database uji. Jalankan `backend/docker-compose.test.yml` dan atur `TEST_DATABASE_URL` (contoh ada di berkas CI).
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
 
 ---
 
@@ -801,14 +884,20 @@ Dua proyek Vercel dari repo yang sama:
 | **1. Web + API** | `/` | `vercel.json`: build front-end ke CDN, migrasi database saat build Production, `/api/*` ke Express (`api/index.js`) |
 | **2. AI service** (FastAPI) | `ai-service` | Terdeteksi otomatis dari `app/main.py` dan `requirements.txt`; `ai-service/vercel.json` mencegah Vercel memakai konfigurasi root |
 
-Variabel lingkungan proyek 1: `DATABASE_URL` (pooled), `DIRECT_URL`, `SESSION_SECRET`, `IP_HASH_SALT`, `APP_ORIGIN` (URL Vercel), `TRUST_PROXY_HOPS=1`, `NODE_ENV=production`, `AI_SERVICE_URL` (URL proyek 2), `AI_INTERNAL_KEY`.
-Proyek 2: `AI_INTERNAL_KEY`, `ML_ESTIMATOR_URL`, `GEMINI_MODEL`.
+**Variabel lingkungan**
 
-Batasan Vercel yang memengaruhi aplikasi:
+| Proyek | Variabel |
+| --- | --- |
+| **1. Web + API** | `DATABASE_URL` (pooled), `DIRECT_URL`, `SESSION_SECRET`, `IP_HASH_SALT`, `APP_ORIGIN` (URL Vercel), `TRUST_PROXY_HOPS=1`, `NODE_ENV=production`, `AI_SERVICE_URL` (URL proyek 2), `AI_INTERNAL_KEY` |
+| **2. AI service** | `AI_INTERNAL_KEY`, `ML_ESTIMATOR_URL`, `GEMINI_MODEL` |
+
+**Batasan Vercel yang memengaruhi aplikasi**
 
 - Body permintaan maksimal 4,5 MB, jadi unggahan dibatasi 4 MB per permintaan. Browser memampatkan tiap foto ke ≤ 1,2 MB sebelum dikirim.
 - Rate limit disimpan di tabel `rate_limits` karena memori tidak dibagi antar-instance fungsi.
 - Migrasi (`prisma migrate deploy`) hanya berjalan pada build Production, tidak pada preview deployment.
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
 
 ---
 
@@ -827,6 +916,8 @@ Batasan Vercel yang memengaruhi aplikasi:
 | Tes end-to-end Playwright | ✅ Tersedia (`npm run test:e2e`) |
 | Pengujian model pada data nyata | ⏳ Menunggu data asli LAVE STREAT |
 
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
+
 ---
 
 ## ✅ Pemenuhan kriteria capstone
@@ -842,6 +933,8 @@ Pemetaan kriteria _Main Quest (Minimum Viable Product)_ ke bagian README ini:
 | Fitur tambahan generatif AI dengan API model proprietary | [B. Fitur generatif (Gen AI, Gemini)](#b-fitur-generatif-gen-ai-gemini) |
 | Membandingkan minimal 2 model dengan metrik sama, tabel, dan alasan pemilihan | [Perbandingan model](#perbandingan-model) dan [Model yang dipilih dan alasannya](#model-yang-dipilih-dan-alasannya) |
 | Kerja sama dengan Full-stack lewat REST API FastAPI untuk serving model | [Penyajian model lewat FastAPI](#penyajian-model-lewat-fastapi) dan [API `ai-service`](#api-ai-service-fastapi-internal) |
+
+<p align="right"><a href="#readme-top">↑ kembali ke atas</a></p>
 
 ---
 
@@ -873,5 +966,7 @@ Pemetaan kriteria _Main Quest (Minimum Viable Product)_ ke bagian README ini:
 
 <div align="center">
   <br />
+  <a href="#readme-top">↑ kembali ke atas</a>
+  <br /><br />
   <sub>Dibuat dengan 💙 oleh tim A26-CS119 untuk capstone Asah 2026.</sub>
 </div>

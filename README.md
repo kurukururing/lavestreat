@@ -30,12 +30,11 @@ Pembeli memesan dan melacak dari ponsel. Pemilik usaha mengelola antrean, foto, 
 
 <p>
   <a href="#-tentang-proyek"><b>Tentang</b></a> ·
-  <a href="#-demo-dan-tampilan"><b>Demo</b></a> ·
+  <a href="#-tampilan"><b>Tampilan</b></a> ·
   <a href="#-fitur-utama"><b>Fitur</b></a> ·
   <a href="#-fitur-ai-dan-gen-ai"><b>AI</b></a> ·
   <a href="#-memulai"><b>Memulai</b></a> ·
-  <a href="#-dokumentasi-api"><b>API</b></a> ·
-  <a href="#-tim"><b>Tim</b></a>
+  <a href="#-dokumentasi-api"><b>API</b></a>
 </p>
 
 </div>
@@ -49,8 +48,8 @@ README disusun dari yang paling umum ke yang paling teknis. Berhenti di bagian y
 
 | Anda adalah... | Baca bagian |
 | --- | --- |
-| **Penilai atau orang yang baru melihat proyek** | [Tentang proyek](#-tentang-proyek) → [Demo dan tampilan](#-demo-dan-tampilan) → [Fitur utama](#-fitur-utama) → [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai) |
-| **Pemilik usaha atau admin** | [Demo dan tampilan](#-demo-dan-tampilan) → [Fitur utama](#-fitur-utama) → [Alur status pesanan](#-alur-status-pesanan) |
+| **Penilai atau orang yang baru melihat proyek** | [Tentang proyek](#-tentang-proyek) → [Tampilan](#-tampilan) → [Fitur utama](#-fitur-utama) → [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai) |
+| **Pemilik usaha atau admin** | [Tampilan](#-tampilan) → [Fitur utama](#-fitur-utama) → [Alur status pesanan](#-alur-status-pesanan) |
 | **Developer yang ingin menjalankan aplikasi** | [Memulai](#-memulai) → [Variabel lingkungan](#-variabel-lingkungan) → [Perintah yang tersedia](#-perintah-yang-tersedia) |
 | **Developer yang ingin memahami AI** | [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai) → [Dokumentasi API](#-dokumentasi-api) → [Arsitektur](#-arsitektur) |
 | **Yang akan men-deploy** | [Deployment](#-deployment-vercel) |
@@ -60,7 +59,7 @@ README disusun dari yang paling umum ke yang paling teknis. Berhenti di bagian y
 ## 📑 Daftar isi
 
 1. [Tentang proyek](#-tentang-proyek)
-2. [Demo dan tampilan](#-demo-dan-tampilan)
+2. [Tampilan](#-tampilan)
 3. [Fitur utama](#-fitur-utama)
 4. [Alur status pesanan](#-alur-status-pesanan)
 5. [Arsitektur](#-arsitektur)
@@ -80,8 +79,6 @@ README disusun dari yang paling umum ke yang paling teknis. Berhenti di bagian y
 15. [Status pengembangan](#-status-pengembangan)
 16. [Pemenuhan kriteria capstone](#-pemenuhan-kriteria-capstone)
 17. [Sumber dan referensi](#-sumber-dan-referensi)
-18. [Tim](#-tim)
-19. [Lisensi](#-lisensi)
 
 ---
 
@@ -106,13 +103,7 @@ Detail solusinya ada di [Fitur AI dan Gen AI](#-fitur-ai-dan-gen-ai).
 
 ---
 
-## 🚀 Demo dan tampilan
-
-| | Tautan |
-| --- | --- |
-| 🌐 Aplikasi (produksi) | **[ISI: URL Vercel proyek 1]** |
-| 🔐 Panel admin | **[ISI: URL Vercel proyek 1]**`/admin` |
-| 🎥 Video demo | **[ISI: tautan video, opsional]** |
+## 🚀 Tampilan
 
 Untuk mencoba **tanpa back-end dan database**, jalankan front-end dalam [mode mock](#mode-mock-tercepat-tanpa-back-end-dan-database).
 
@@ -567,7 +558,7 @@ npm install
 npm run dev -w frontend -- --mode mock
 ```
 
-Buka `http://localhost:5173`. Semua panggilan `/api` dijawab oleh **MSW** dari `frontend/src/mocks/` (data dummy, hilang saat halaman dimuat ulang). Login admin: **`owner` / `dummy-owner`**. ID pesanan untuk halaman Lacak ada di [Demo dan tampilan](#-demo-dan-tampilan).
+Buka `http://localhost:5173`. Semua panggilan `/api` dijawab oleh **MSW** dari `frontend/src/mocks/` (data dummy, hilang saat halaman dimuat ulang). Login admin: **`owner` / `dummy-owner`**. ID pesanan untuk halaman Lacak ada di [Tampilan](#-tampilan).
 
 > [!NOTE]
 > Belum dimock: unduh foto dan nota (PUB-04, PUB-05, ADM-14, ADM-15) serta fitur P1 (ADM-16 s.d. ADM-18).
@@ -879,28 +870,6 @@ Pemetaan kriteria _Main Quest (Minimum Viable Product)_ ke bagian README ini:
 | Mock Service Worker | Mock API | <https://mswjs.io> |
 
 ---
-
-## 👥 Tim
-
-Tim capstone **A26-CS119** · **Asah 2026**
-
-| Foto | Nama | Peran | GitHub |
-| :---: | --- | --- | --- |
-| <img src="https://github.com/kurukururing.png" width="56" alt="" /> | **[ISI: nama]** | Project lead / Full-stack | [@kurukururing](https://github.com/kurukururing) |
-| <img src="https://github.com/identicons/anggota2.png" width="56" alt="" /> | **[ISI: nama]** | Front-end | **[ISI: @username]** |
-| <img src="https://github.com/identicons/anggota3.png" width="56" alt="" /> | **[ISI: nama]** | Back-end | **[ISI: @username]** |
-| <img src="https://github.com/identicons/anggota4.png" width="56" alt="" /> | **[ISI: nama]** | AI / Machine Learning (Gen AI) | **[ISI: @username]** |
-| <img src="https://github.com/identicons/anggota5.png" width="56" alt="" /> | **[ISI: nama]** | Data Science | **[ISI: @username]** |
-
-**Mitra UMKM:** LAVE STREAT, jasa cuci sepatu di Sidoarjo dan Surabaya.
-
----
-
-## 📄 Lisensi
-
-**[ISI: lisensi proyek, misalnya MIT, atau "Hak cipta © 2026 Tim A26-CS119. Seluruh hak dilindungi." bila tidak open source.]**
-
-Foto produk dan logo LAVE STREAT adalah milik UMKM LAVE STREAT dan hanya digunakan untuk keperluan prototype ini.
 
 <div align="center">
   <br />
